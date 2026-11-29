@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于雁浏览器 - 开发故事与媒体资料</title>
+<meta name="description" content="雁浏览器（Yan Browser）的开发故事、设计原则与媒体资料包：541KB 轻量安卓浏览器，免费、免注册，支持资源嗅探、扫一扫、语音输入。">
+<link rel="canonical" href="https://xyqapp.github.io/about.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="关于雁浏览器 - 开发故事与媒体资料">
+<meta property="og:description" content="541KB 轻量安卓浏览器，免费、免注册，支持资源嗅探、扫一扫、语音输入。">
+<meta property="og:url" content="https://xyqapp.github.io/about.html">
+<meta property="og:image" content="https://xyqapp.github.io/og.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--text:#1b2733;--sub:#6b7a8c;--line:#e9eff8;--accent:#2563eb;--soft:rgba(37,99,235,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1620;--card:#161f2b;--text:#e8eef7;--sub:#9aa9ba;--line:#243244;--accent:#5b9dff;--soft:rgba(91,157,255,.1)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 30px 26px;box-shadow:0 10px 30px rgba(30,60,110,.06)}
+@media(max-width:560px){.card{padding:22px 18px;border-radius:16px}}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--sub);font-size:13px}
+.top a{color:var(--accent);text-decoration:none}
+h1{font-size:26px;line-height:1.35;margin:4px 0 6px}
+.lead{color:var(--sub);margin:0 0 22px}
+h2{font-size:17px;margin:28px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h2:first-of-type{border-top:0;padding-top:0}
+p{margin:0 0 12px}
+.muted{color:var(--sub)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+.fact{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px}
+.fact b{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+.copybox{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin:10px 0}
+.copybox b{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.assets{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.assets a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none;font-size:13px}
+.assets a:hover{border-color:var(--accent);color:var(--accent)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
+.shots img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 20px;border-radius:12px;font-weight:700;margin-top:8px}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+.foot a{color:var(--accent);text-decoration:none}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all}
+</style>
+</head>
+<body>
+<main class="wrap">
+<article class="card">
+  <div class="top"><a href="/">← 返回雁浏览器官网</a><span>·</span><span>关于与媒体资料</span></div>
+  <h1>关于雁浏览器</h1>
+  <p class="lead">一个只有 541 KB 的安卓浏览器，免费、免注册，安装即用。</p>
+
+  <h2>为什么做这么小的浏览器</h2>
+  <p>很多手机浏览器越做越大，启动要等、后台常驻、首页塞满推荐。雁浏览器的出发点很简单：把“打开网页”这件事做回原样——装包小、启动快、界面干净，不登录也能用。</p>
+  <p>它保留了一个浏览器该有的东西：多标签、书签、历史、下载管理、搜索引擎切换和自定义主页；也加了几个日常会用到的工具：网页音视频嗅探、二维码扫描解析、语音搜索。界面提供简体中文、繁體中文和 English。</p>
+
+  <h2>设计原则</h2>
+  <p><b>小。</b>安装包 541 KB，不捆绑、不预装、不常驻后台更新。</p>
+  <p><b>快。</b>冷启动和切页优先，动画克制，低配机也能用。</p>
+  <p><b>干净。</b>没有账号体系、没有信息流推荐；主页背景可自定义，搜索栏就是主页的核心。</p>
+  <p><b>可控。</b>下载文件保存在本地，权限由系统安装时列出，用户可以按需授予。</p>
+
+  <h2>应用信息</h2>
+  <div class="facts">
+    <div class="fact"><b>应用名称</b>雁浏览器 / Yan Browser</div>
+    <div class="fact"><b>平台</b>Android</div>
+    <div class="fact"><b>版本</b>V1.4.0.0.111 SP1</div>
+    <div class="fact"><b>安装包</b>554,216 字节（约 541 KB）</div>
+    <div class="fact"><b>价格</b>免费，无账号</div>
+    <div class="fact"><b>界面语言</b>简体中文 / 繁體中文 / English</div>
+    <div class="fact"><b>包名</b>com.yan.browser</div>
+    <div class="fact"><b>发布</b>2026-11-29</div>
+  </div>
+  <p class="muted">SHA-256：<code>51db606b12397a1498a4e6c39c0b22689222569bcb71eed6dde57ad2a14cd35b</code></p>
+
+  <h2>可直接引用的简介</h2>
+  <div class="copybox"><b>一句话</b>雁浏览器——541 KB 的轻量安卓浏览器，支持资源嗅探、扫码与语音搜索。</div>
+  <div class="copybox"><b>50 字</b>雁浏览器是一款 541 KB 的轻量安卓浏览器，打开快、占用低，支持多标签、书签、下载、音视频嗅探、扫码和语音输入，免费免注册。</div>
+  <div class="copybox"><b>100 字</b>雁浏览器是一款只有 541 KB 的安卓浏览器，主打轻量和干净。它提供自定义主页、搜索引擎切换、标签页、书签、历史、下载管理和油猴脚本，还能嗅探网页音视频、扫描二维码和语音搜索；界面支持简中、繁中和英文，免费且不需要账号。</div>
+  <div class="copybox"><b>English (50 words)</b>Yan Browser is a 541 KB Android browser built for speed and simplicity. It offers a custom home page, switchable search engines, tabs, bookmarks, history, downloads and userscripts, plus media detection, QR scanning and voice search. Free, no account required.</div>
+
+  <h2>媒体素材</h2>
+  <p class="muted">以下资源可直接用于文章配图，无需额外授权；请勿修改应用界面内容。</p>
+  <div class="assets">
+    <a href="icon-512.png" download>应用图标 512×512 PNG</a>
+    <a href="og.png" download>分享图 1200×630 PNG</a>
+    <a href="https://github.com/xyqapp/yan-browser/releases/latest" rel="noopener">官方安装包</a>
+    <a href="https://github.com/xyqapp/yan-browser" rel="noopener">GitHub 仓库</a>
+  </div>
+  <div class="shots">
+    <img src="screen-home.jpg" alt="雁浏览器主页截图" loading="lazy">
+    <img src="screen-menu.jpg" alt="雁浏览器常用功能截图" loading="lazy">
+    <img src="screen-settings.jpg" alt="雁浏览器设置页截图" loading="lazy">
+    <img src="screen-language.jpg" alt="雁浏览器语言选择截图" loading="lazy">
+    <img src="screen-welcome.jpg" alt="雁浏览器欢迎页截图" loading="lazy">
+  </div>
+
+  <h2>联系</h2>
+  <p>选题、评测或收录合作：<a href="mailto:18388207685@163.com">18388207685@163.com</a></p>
+  <p class="muted">如果要在文章里引用数据，以官网「应用信息与校验」为准。</p>
+
+  <a class="btn" href="/">前往官网下载</a>
+  <div class="foot">© 2026 雁浏览器 · <a href="privacy.html">隐私说明</a> · <a href="/">官网首页</a></div>
+</article>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "关于雁浏览器 - 开发故事与媒体资料",
+  "url": "https://xyqapp.github.io/about.html",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "雁浏览器",
+    "alternateName": "Yan Browser",
+    "operatingSystem": "Android",
+    "applicationCategory": "BrowserApplication",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+    "downloadUrl": "https://github.com/xyqapp/yan-browser/releases/latest"
+  }
+}
+</script>
+</body>
+</html>
