@@ -34,6 +34,7 @@
 <script>
 (function(){
   var t = null;
+  document.documentElement.classList.add('js');
   try { t = localStorage.getItem('theme'); } catch(e){}
   if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', t);
@@ -221,6 +222,31 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
 
+  /* ---------- 视觉增强 ---------- */
+  .progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,#60a5fa,#2563eb);box-shadow:0 0 12px rgba(37,99,235,.55);transition:width .12s linear;pointer-events:none;}
+  .feat{transition:transform .18s ease,box-shadow .18s ease;}
+  @media (hover:hover){
+    .feat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,32,64,.1);}
+    .shot img{transition:transform .2s ease,box-shadow .2s ease;}
+    .shot img:hover{transform:translateY(-3px) scale(1.012);box-shadow:0 14px 32px rgba(16,32,64,.2);}
+  }
+  .sec h2{position:relative;padding-left:11px;}
+  .sec h2::before{content:"";position:absolute;left:0;top:50%;width:4px;height:14px;margin-top:-7px;border-radius:2px;background:linear-gradient(180deg,#60a5fa,#2563eb);}
+  html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+  html.js .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    html.js .reveal{opacity:1;transform:none;transition:none;}
+    .progress{display:none;}
+  }
+  .lbfig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .lbcap{color:#dbe6f5;font-size:12.5px;text-align:center;max-width:80vw;line-height:1.6;}
+  .lbnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;cursor:pointer;font-family:inherit;transition:background .15s ease;}
+  .lbnav:hover{background:rgba(255,255,255,.26);}
+  .lbprev{left:max(12px,calc(50% - 250px));}
+  .lbnext{right:max(12px,calc(50% - 250px));}
+  @media (max-width:640px){.lbnav{display:none;}}
+
+
   @media (max-width:640px){
     .dock{display:flex;}
     body{padding-bottom:94px;}
@@ -387,6 +413,7 @@
 </script>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
   <main class="card">
     <div class="topbar">
       <button class="icobtn txtbtn" id="langBtn" type="button" aria-label="Switch language" title="中文 / English">EN</button>
@@ -544,7 +571,12 @@
 
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="界面预览大图">
     <button class="lbclose" id="lbClose" type="button" aria-label="关闭">×</button>
-    <img id="lbImg" src="screen-home.jpg" alt="">
+    <button class="lbnav lbprev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+    <figure class="lbfig">
+      <img id="lbImg" src="screen-home.jpg" alt="">
+      <figcaption class="lbcap" id="lbCap"></figcaption>
+    </figure>
+    <button class="lbnav lbnext" id="lbNext" type="button" aria-label="下一张">›</button>
   </div>
 
 <script>
@@ -792,9 +824,28 @@
   /* ---------- 界面预览大图 ---------- */
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
-  function openLb(src, alt){
-    lbImg.src = src || '';
-    lbImg.alt = alt || '';
+  var lbCap = document.getElementById('lbCap');
+  var shotList = [];
+  var shots = document.querySelectorAll('.shot img');
+  for (var si = 0; si < shots.length; si++){
+    (function(img, idx){
+      var fig = img.parentNode;
+      var cap = fig && fig.querySelector ? fig.querySelector('span') : null;
+      shotList.push({src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', cap: cap ? cap.textContent : ''});
+      img.addEventListener('click', function(){ openLb(idx); });
+    })(shots[si], si);
+  }
+  var lbIndex = 0;
+  function renderLb(){
+    if (!shotList.length) return;
+    var item = shotList[lbIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    lbCap.textContent = item.cap;
+  }
+  function openLb(i){
+    lbIndex = Math.max(0, Math.min(shotList.length - 1, i || 0));
+    renderLb();
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -802,15 +853,54 @@
     lb.classList.remove('open');
     document.body.style.overflow = '';
   }
-  var shots = document.querySelectorAll('.shot img');
-  for (var si = 0; si < shots.length; si++){
-    (function(img){
-      img.addEventListener('click', function(){ openLb(img.getAttribute('src'), img.getAttribute('alt')); });
-    })(shots[si]);
+  function stepLb(d){
+    if (!shotList.length) return;
+    lbIndex = (lbIndex + d + shotList.length) % shotList.length;
+    renderLb();
   }
   document.getElementById('lbClose').addEventListener('click', closeLb);
-  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+  document.getElementById('lbPrev').addEventListener('click', function(){ stepLb(-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ stepLb(1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target === lbCap) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') stepLb(-1);
+    if (e.key === 'ArrowRight') stepLb(1);
+  });
+  var touchX = 0;
+  lb.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) stepLb(dx > 0 ? -1 : 1);
+  }, {passive:true});
+
+  /* ---------- 滚动进度与入场动画 ---------- */
+  var prog = document.getElementById('progress');
+  function onProgress(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    prog.style.width = (max > 0 ? (doc.scrollTop / max * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onProgress, {passive:true});
+  window.addEventListener('resize', onProgress);
+  onProgress();
+
+  var revealEls = document.querySelectorAll('.sec, details.fold, .links');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      for (var n = 0; n < entries.length; n++){
+        if (entries[n].isIntersecting){
+          entries[n].target.classList.add('in');
+          io.unobserve(entries[n].target);
+        }
+      }
+    }, {threshold: 0.08, rootMargin: '0px 0px -30px 0px'});
+    for (var ri = 0; ri < revealEls.length; ri++){
+      revealEls[ri].classList.add('reveal');
+      io.observe(revealEls[ri]);
+    }
+  }
 
   /* ---------- 动态版本信息（失败保留静态兜底，结果缓存 1 小时） ---------- */
   var CACHE_KEY = 'yan_rel_v2';
