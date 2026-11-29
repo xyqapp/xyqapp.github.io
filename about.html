@@ -60,6 +60,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
 .progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .12s linear;pointer-events:none}
 html.js [data-reveal]{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
 html.js [data-reveal].in{opacity:1;transform:none;will-change:auto}
+@supports (animation-timeline: view()){
+  html.js [data-reveal]{animation:reveal-loop linear both;animation-timeline:view();animation-range:cover 0% cover 100%;transition:none}
+  @keyframes reveal-loop{0%{opacity:0;transform:translateY(30px) scale(.985)}14%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22px) scale(.985)}}
+}
 .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);background:rgba(17,24,39,.92);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;z-index:120;transition:opacity .22s ease,transform .22s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .lb{position:fixed;inset:0;background:rgba(8,13,22,.92);display:none;align-items:center;justify-content:center;padding:20px;z-index:110}
@@ -73,7 +77,7 @@ html.js [data-reveal].in{opacity:1;transform:none;will-change:auto}
 .lbprev{left:max(12px,calc(50% - 250px))}
 .lbnext{right:max(12px,calc(50% - 250px))}
 @media(max-width:640px){.lbnav{display:none}}
-@media (prefers-reduced-motion:reduce){html.js [data-reveal]{opacity:1;transform:none;transition:none}.progress{display:none}.btn:hover,.fact:hover,.shots img:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){html.js [data-reveal]{opacity:1 !important;transform:none !important;transition:none !important;animation:none !important}.progress{display:none}.btn:hover,.fact:hover,.shots img:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -232,34 +236,28 @@ html.js [data-reveal].in{opacity:1;transform:none;will-change:auto}
   onScroll();
 
   var els = document.querySelectorAll('[data-reveal]');
-  function showEl(el){ el.classList.add('in'); }
-  function isInView(el){
-    var r = el.getBoundingClientRect();
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    return r.top < vh * 0.96 && r.bottom > 0;
-  }
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      for (var k = 0; k < entries.length; k++){
-        if (entries[k].isIntersecting){
-          showEl(entries[k].target);
-          io.unobserve(entries[k].target);
+  var nativeScrollAnim = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (!nativeScrollAnim){
+    var queued = false;
+    function updateReveal(){
+      queued = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      for (var k = 0; k < els.length; k++){
+        var el = els[k], r = el.getBoundingClientRect();
+        if (el.classList.contains('in')){
+          if (r.top > vh - 24 || r.bottom < 24) el.classList.remove('in');
+        } else {
+          if (r.top < vh - 48 && r.bottom > 48) el.classList.add('in');
         }
       }
-    }, {threshold: 0, rootMargin: '0px 0px -30px 0px'});
-    for (var m = 0; m < els.length; m++){ io.observe(els[m]); }
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        for (var n = 0; n < els.length; n++){
-          if (isInView(els[n])){ showEl(els[n]); io.unobserve(els[n]); }
-        }
-      });
-    });
-    setTimeout(function(){
-      for (var p = 0; p < els.length; p++){ if (isInView(els[p])) showEl(els[p]); }
-    }, 800);
-  } else {
-    for (var q = 0; q < els.length; q++){ showEl(els[q]); }
+    }
+    function queueReveal(){
+      if (!queued){ queued = true; requestAnimationFrame(updateReveal); }
+    }
+    window.addEventListener('scroll', queueReveal, {passive:true});
+    window.addEventListener('resize', queueReveal);
+    requestAnimationFrame(function(){ requestAnimationFrame(updateReveal); });
+    setTimeout(updateReveal, 600);
   }
 })();
 </script>
