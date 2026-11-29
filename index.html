@@ -439,6 +439,18 @@
   :root[data-theme="dark"] .toTop{background:rgba(21,29,39,.9);box-shadow:0 6px 20px rgba(0,0,0,.35);}
   @media (max-width:640px){.toTop{display:none;}}
 
+  /* ---------- 视觉升级 5 ---------- */
+  .chip{display:inline-flex;align-items:center;gap:6px;}
+  .chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.45;flex:none;}
+  .chips .chip:nth-child(2)::before{background:#22c55e;opacity:.65;}
+  .chips .chip:nth-child(3)::before{background:#94a3b8;opacity:.55;}
+  details.fold summary{justify-content:flex-start;gap:10px;padding:12px 2px;color:var(--text);}
+  .dico{width:28px;height:28px;border-radius:9px;background:rgba(37,99,235,.09);display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none;}
+  .dico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  :root[data-theme="dark"] .dico{background:rgba(91,147,248,.14);}
+  details.fold summary .arrow{margin-left:auto;margin-right:2px;color:var(--accent);}
+  details.fold summary:hover,details.fold[open] summary{color:var(--accent);}
+
   @media (prefers-reduced-motion: reduce){
     .btn,.icobtn,.dock,.toast{transition:none !important;}
     .btn:hover{transform:none;}
@@ -599,7 +611,7 @@
     </section>
 
     <details class="fold" data-reveal>
-      <summary><span class="arrow"></span><span data-i18n="updTitle">本次更新内容</span></summary>
+      <summary><span class="dico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span><span data-i18n="updTitle">本次更新内容</span><span class="arrow"></span></summary>
       <ul>
         <li data-i18n="u1">主页设置 UI 大改</li>
         <li data-i18n="u2">新增搜索页</li>
@@ -616,14 +628,14 @@
     </details>
 
     <details class="fold" data-reveal>
-      <summary><span class="arrow"></span><span data-i18n="histTitle">全部版本</span></summary>
+      <summary><span class="dico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i18n="histTitle">全部版本</span><span class="arrow"></span></summary>
       <div class="hist" id="histList">
         <div><span>V1.4.0.0.111 SP1</span><a href="https://github.com/xyqapp/yan-browser/releases">2026-11-29</a></div>
       </div>
     </details>
 
     <details class="fold" data-reveal>
-      <summary><span class="arrow"></span><span data-i18n="fileTitle">应用信息与校验</span></summary>      <div class="kv">
+      <summary><span class="dico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span data-i18n="fileTitle">应用信息与校验</span><span class="arrow"></span></summary>      <div class="kv">
         <div><span data-i18n="kVer">版本</span><i id="kvVer">V1.4.0.0.111 SP1</i></div>
         <div><span data-i18n="kPlat">支持平台</span><i>Android</i></div>
         <div><span data-i18n="kLang">界面语言</span><i id="kvLang">简体中文 / 繁體中文 / English</i></div>
@@ -635,7 +647,7 @@
     </details>
 
     <details class="fold" data-reveal>
-      <summary><span class="arrow"></span><span data-i18n="faqTitle">常见问题</span></summary>
+      <summary><span class="dico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 1.8-2.5 3.2M12 17h.01"/></svg></span><span data-i18n="faqTitle">常见问题</span><span class="arrow"></span></summary>
       <dl class="faq">
         <dt data-i18n="q1">安装时提示「未知来源应用」正常吗？</dt>
         <dd data-i18n="a1">正常。安卓对非应用商店的安装包都会提示，在系统设置里临时允许「安装未知来源应用」即可，装完能关掉这个权限。</dd>
