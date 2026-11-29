@@ -7,6 +7,14 @@
 <meta name="description" content="雁浏览器（Yan Browser）官方下载站。轻量级安卓手机浏览器，APK 仅 541KB，免费下载最新版本 V1.4.0.0.111 SP1。">
 <meta name="keywords" content="雁浏览器,Yan Browser,安卓浏览器,手机浏览器,APK下载">
 <meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://xyqapp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="雁浏览器">
+<meta property="og:title" content="雁浏览器 - 安卓手机浏览器官方下载">
+<meta property="og:description" content="轻量级安卓手机浏览器，安装包仅 541KB，免费下载最新版本 V1.4.0.0.111 SP1。">
+<meta property="og:url" content="https://xyqapp.github.io/">
+<meta property="og:image" content="https://xyqapp.github.io/icon.png">
+<meta name="twitter:card" content="summary">
 <link rel="preload" as="image" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -131,8 +139,9 @@
     padding:10px 0;user-select:none;
   }
   details.fold summary::-webkit-details-marker{display:none;}
-  details.fold summary .arrow{display:inline-block;font-size:10px;transition:transform .2s ease;}
-  details.fold[open] summary .arrow{transform:rotate(90deg);}
+  details.fold summary .arrow{display:inline-block;font-size:10px;line-height:1;color:var(--accent);}
+  details.fold summary .arrow::before{content:"▶";}
+  details.fold[open] summary .arrow::before{content:"▼";}
   details.fold ul{
     margin-top:4px;padding:14px 0 4px 18px;
     border-top:1px solid var(--line);
@@ -148,6 +157,23 @@
 
   footer{margin-top:16px;font-size:11.5px;color:var(--sub);opacity:.85;line-height:1.7;}
 
+  .feats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px;text-align:left;}
+  .feat{background:rgba(37,99,235,.055);border-radius:12px;padding:11px 13px;}
+  .feat b{display:block;font-size:12.5px;font-weight:600;color:var(--text);}
+  .feat span{display:block;margin-top:3px;font-size:11.5px;line-height:1.55;color:var(--sub);}
+  @media (prefers-color-scheme: dark){ .feat{background:rgba(91,147,248,.11);} }
+
+  .kv{margin-top:4px;padding:13px 0 4px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);}
+  .kv div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;}
+  .kv span{flex:none;}
+  .kv i{font-style:normal;color:var(--text);opacity:.82;text-align:right;word-break:break-all;}
+  .kv code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;opacity:.8;}
+
+  .faq{margin-top:4px;padding:13px 0 4px;border-top:1px solid var(--line);font-size:13px;line-height:1.85;color:var(--sub);}
+  .faq dt{color:var(--text);font-weight:600;margin-top:12px;}
+  .faq dt:first-child{margin-top:0;}
+  .faq dd{margin:3px 0 0;}
+
   .toast{
     position:fixed;left:50%;bottom:40px;
     transform:translate(-50%,14px);
@@ -158,6 +184,21 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "雁浏览器",
+  "alternateName": "Yan Browser",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android",
+  "softwareVersion": "1.4.0.0.111",
+  "fileSize": "554216",
+  "url": "https://xyqapp.github.io/",
+  "downloadUrl": "https://github.com/xyqapp/yan-browser/releases/download/v1.4.0.0.111/YanBrowser_V1.4.0.0.111_SP1.apk",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
 </head>
 <body>
   <main class="card">
@@ -174,15 +215,22 @@
     </div>
 
     <a class="btn" id="apkBtn" href="https://github.com/xyqapp/yan-browser/releases/download/v1.4.0.0.111/YanBrowser_V1.4.0.0.111_SP1.apk">下载 APK</a>
-    <p class="meta">最新版本 V1.4.0.0.111 SP1 · <button class="copybtn" id="copyBtn" type="button">复制下载链接</button></p>
+    <p class="meta">最新版本 V1.4.0.0.111 SP1 · <button class="copybtn" id="copyBtn" type="button" data-copy="https://github.com/xyqapp/yan-browser/releases/download/v1.4.0.0.111/YanBrowser_V1.4.0.0.111_SP1.apk">复制下载链接</button></p>
+
+    <div class="feats">
+      <div class="feat"><b>541 KB 轻量</b><span>安装包极简，启动和切页都快</span></div>
+      <div class="feat"><b>资源嗅探</b><span>自动识别网页音视频，一键下载</span></div>
+      <div class="feat"><b>扫一扫解析</b><span>扫二维码直接取链接并打开</span></div>
+      <div class="feat"><b>语音输入</b><span>说一句话就能发起搜索</span></div>
+    </div>
 
     <div class="qrbox">
-      <img src="data:image/png;base64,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" alt="扫码下载雁浏览器 APK" width="132" height="132" loading="lazy">
+      <img src="data:image/png;base64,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" alt="扫码下载雁浏览器 APK" width="132" height="132">
       <p>手机扫码直接下载</p>
     </div>
 
     <details class="fold">
-      <summary><span class="arrow">▶</span>安装步骤</summary>
+      <summary><span class="arrow"></span>安装步骤</summary>
       <ul>
         <li>在手机上下载 APK 文件</li>
         <li>打开文件，按提示允许「安装未知来源应用」</li>
@@ -191,7 +239,7 @@
     </details>
 
     <details class="fold">
-      <summary><span class="arrow">▶</span>本次更新内容</summary>
+      <summary><span class="arrow"></span>本次更新内容</summary>
       <ul>
         <li>主页设置 UI 大改</li>
         <li>新增搜索页</li>
@@ -207,19 +255,43 @@
       </ul>
     </details>
 
+    <details class="fold">
+      <summary><span class="arrow"></span>文件与校验</summary>
+      <div class="kv">
+        <div><span>文件名</span><i>YanBrowser_V1.4.0.0.111_SP1.apk</i></div>
+        <div><span>文件大小</span><i>554,216 字节 / 541 KB</i></div>
+        <div><span>更新时间</span><i>2026-11-29</i></div>
+        <div><span>SHA-256</span><i><code>51db606b…14cd35b</code> <button class="copybtn" type="button" data-copy="51db606b12397a1498a4e6c39c0b22689222569bcb71eed6dde57ad2a14cd35b">复制</button></i></div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span class="arrow"></span>常见问题</summary>
+      <dl class="faq">
+        <dt>安装时提示「未知来源应用」正常吗？</dt>
+        <dd>正常。安卓对非应用商店的安装包都会提示，在系统设置里临时允许「安装未知来源应用」即可，装完能关掉这个权限。</dd>
+        <dt>要收费吗？</dt>
+        <dd>免费下载、免费使用，下载按钮直接指向 GitHub Releases 上的官方安装包。</dd>
+        <dt>怎么确认下到的是官方包？</dt>
+        <dd>展开上面的「文件与校验」，比对 SHA-256 与页面显示的一致，一致就说明文件没被改动过。</dd>
+        <dt>新版本怎么获取？</dt>
+        <dd>本页始终指向最新版，「全部版本」里能看到历史版本和每次的更新说明。</dd>
+      </dl>
+    </details>
+
     <p class="links">
       <a href="https://github.com/xyqapp/yan-browser/releases/latest">全部版本</a>
       <a href="https://github.com/xyqapp/yan-browser">GitHub 仓库</a>
+      <a href="https://github.com/xyqapp/yan-browser/issues">问题反馈</a>
     </p>
 
-    <footer>© 2026 雁浏览器 · 安装时请允许“安装未知来源应用”</footer>
+    <footer>© 2026 雁浏览器 · 更新于 2026-11-29 · 安装时请允许“安装未知来源应用”</footer>
   </main>
 
   <div class="toast" id="toast">链接已复制</div>
 
   <script>
   (function(){
-    var APK = document.getElementById('apkBtn').getAttribute('href');
     var toast = document.getElementById('toast');
     var timer = null;
 
@@ -230,9 +302,9 @@
       timer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
     }
 
-    function legacyCopy(){
+    function legacyCopy(text, okMsg){
       var ta = document.createElement('textarea');
-      ta.value = APK;
+      ta.value = text;
       ta.style.position = 'fixed';
       ta.style.top = '-1000px';
       document.body.appendChild(ta);
@@ -240,19 +312,28 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
       document.body.removeChild(ta);
-      show(ok ? '下载链接已复制' : '复制失败，请长按链接手动复制');
+      show(ok ? okMsg : '复制失败，请长按手动复制');
     }
 
-    document.getElementById('copyBtn').addEventListener('click', function(){
+    function copyText(text, okMsg){
       if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(APK).then(
-          function(){ show('下载链接已复制'); },
-          legacyCopy
+        navigator.clipboard.writeText(text).then(
+          function(){ show(okMsg); },
+          function(){ legacyCopy(text, okMsg); }
         );
       } else {
-        legacyCopy();
+        legacyCopy(text, okMsg);
       }
-    });
+    }
+
+    var btns = document.querySelectorAll('[data-copy]');
+    for (var i = 0; i < btns.length; i++){
+      (function(el){
+        var text = el.getAttribute('data-copy');
+        var okMsg = el.id === 'copyBtn' ? '下载链接已复制' : 'SHA-256 已复制';
+        el.addEventListener('click', function(){ copyText(text, okMsg); });
+      })(btns[i]);
+    }
   })();
   </script>
 </body>
