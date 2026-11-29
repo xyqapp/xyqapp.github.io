@@ -239,6 +239,20 @@
   .sec h2::before{content:"";position:absolute;left:0;top:50%;width:4px;height:14px;margin-top:-7px;border-radius:2px;background:linear-gradient(180deg,#60a5fa,#2563eb);}
   html.js [data-reveal]{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
   html.js [data-reveal].in{opacity:1;transform:none;will-change:auto;}
+  @supports (animation-timeline: view()){
+    html.js [data-reveal]{
+      animation: reveal-loop linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+      transition: none;
+    }
+    @keyframes reveal-loop{
+      0%{opacity:0;transform:translateY(30px) scale(.985);}
+      14%{opacity:1;transform:none;}
+      86%{opacity:1;transform:none;}
+      100%{opacity:0;transform:translateY(-22px) scale(.985);}
+    }
+  }
   html.js .heroR[data-reveal]{transition-delay:.12s;}
   html.js .feats > [data-reveal]:nth-child(2){transition-delay:.07s;}
   html.js .feats > [data-reveal]:nth-child(3){transition-delay:.14s;}
@@ -253,7 +267,7 @@
   html.js .steps > [data-reveal]:nth-child(3){transition-delay:.16s;}
   html.js .altways > [data-reveal]:nth-child(2){transition-delay:.08s;}
   @media (prefers-reduced-motion: reduce){
-    html.js [data-reveal]{opacity:1;transform:none;transition:none;}
+    html.js [data-reveal]{opacity:1 !important;transform:none !important;transition:none !important;animation:none !important;}
     .progress{display:none;}
   }
   .lbfig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;}
@@ -905,36 +919,29 @@
   onProgress();
 
   var revealEls = document.querySelectorAll('[data-reveal]');
-  function showEl(el){ el.classList.add('in'); }
-  function isInView(el){
-    var r = el.getBoundingClientRect();
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    return r.top < vh * 0.96 && r.bottom > 0;
-  }
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      for (var n = 0; n < entries.length; n++){
-        if (entries[n].isIntersecting){
-          showEl(entries[n].target);
-          io.unobserve(entries[n].target);
+  var nativeScrollAnim = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (!nativeScrollAnim){
+    var revealQueued = false;
+    function updateReveal(){
+      revealQueued = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      for (var n = 0; n < revealEls.length; n++){
+        var el = revealEls[n];
+        var r = el.getBoundingClientRect();
+        if (el.classList.contains('in')){
+          if (r.top > vh - 24 || r.bottom < 24) el.classList.remove('in');
+        } else {
+          if (r.top < vh - 48 && r.bottom > 48) el.classList.add('in');
         }
       }
-    }, {threshold: 0, rootMargin: '0px 0px -36px 0px'});
-    for (var ri = 0; ri < revealEls.length; ri++){ io.observe(revealEls[ri]); }
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        for (var rj = 0; rj < revealEls.length; rj++){
-          if (isInView(revealEls[rj])){ showEl(revealEls[rj]); io.unobserve(revealEls[rj]); }
-        }
-      });
-    });
-    setTimeout(function(){
-      for (var rk = 0; rk < revealEls.length; rk++){
-        if (isInView(revealEls[rk])) showEl(revealEls[rk]);
-      }
-    }, 800);
-  } else {
-    for (var rm = 0; rm < revealEls.length; rm++){ showEl(revealEls[rm]); }
+    }
+    function queueReveal(){
+      if (!revealQueued){ revealQueued = true; requestAnimationFrame(updateReveal); }
+    }
+    window.addEventListener('scroll', queueReveal, {passive:true});
+    window.addEventListener('resize', queueReveal);
+    requestAnimationFrame(function(){ requestAnimationFrame(updateReveal); });
+    setTimeout(updateReveal, 600);
   }
 
   /* ---------- 动态版本信息（失败保留静态兜底，结果缓存 1 小时） ---------- */
