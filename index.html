@@ -433,8 +433,8 @@
   .shot img{border:0;border-radius:11px;box-shadow:none;}
   :root[data-theme="dark"] .shot img{box-shadow:none;}
   .shot span{padding:7px 5px 9px;margin-top:0;}
-  .toTop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--accent);font-size:17px;line-height:1;cursor:pointer;z-index:80;box-shadow:0 6px 20px rgba(16,32,64,.12);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,background .2s ease;}
-  .toTop.show{opacity:1;transform:none;pointer-events:auto;}
+  .toTop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--accent);font-size:17px;line-height:1;cursor:pointer;z-index:80;box-shadow:0 6px 20px rgba(16,32,64,.12);opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,background .2s ease,visibility .2s ease;}
+  .toTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;}
   .toTop:hover{background:var(--accent);color:#fff;}
   :root[data-theme="dark"] .toTop{background:rgba(21,29,39,.9);box-shadow:0 6px 20px rgba(0,0,0,.35);}
   @media (max-width:640px){.toTop{display:none;}}
