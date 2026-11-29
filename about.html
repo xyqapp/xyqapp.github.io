@@ -58,11 +58,11 @@ p{margin:0 0 12px}
 .foot a{color:var(--accent);text-decoration:none}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all}
 .progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .12s linear;pointer-events:none}
-html.js [data-reveal]{opacity:0;transform:translateY(44px) scale(.96);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+html.js [data-reveal]{opacity:0;transform:translateY(32px) scale(.982);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
 html.js [data-reveal].in{opacity:1;transform:none;will-change:auto}
 @supports (animation-timeline: view()){
   html.js [data-reveal]{animation:reveal-loop linear both;animation-timeline:view();animation-range:cover 0% cover 100%;transition:none}
-  @keyframes reveal-loop{0%{opacity:0;transform:translateY(60px) scale(.96)}14%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px) scale(.96)}}
+  @keyframes reveal-loop{0%{opacity:0;transform:translateY(36px) scale(.982)}14%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-26px) scale(.982)}}
 }
 .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);background:rgba(17,24,39,.92);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;z-index:120;transition:opacity .22s ease,transform .22s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -77,6 +77,20 @@ html.js [data-reveal].in{opacity:1;transform:none;will-change:auto}
 .lbprev{left:max(12px,calc(50% - 250px))}
 .lbnext{right:max(12px,calc(50% - 250px))}
 @media(max-width:640px){.lbnav{display:none}}
+/* 视觉升级 */
+.card{background:linear-gradient(180deg,#fff 0%,#fbfdff 100%)}
+@media (prefers-color-scheme:dark){.card{background:linear-gradient(180deg,#161f2b,#121922)}}
+.top{background:linear-gradient(160deg,rgba(37,99,235,.08),rgba(37,99,235,.03));border:1px solid rgba(37,99,235,.11);border-radius:999px;padding:7px 12px;width:fit-content}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1{background:linear-gradient(112deg,var(--text) 20%,#2563eb 108%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--text)}
+  @media (prefers-color-scheme:dark){h1{background:linear-gradient(112deg,#eef4fb 12%,#7fb1ff 108%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+}
+.fact{background:linear-gradient(155deg,rgba(37,99,235,.075),rgba(37,99,235,.03));border:1px solid rgba(37,99,235,.1)}
+@media (prefers-color-scheme:dark){.fact{background:linear-gradient(155deg,rgba(91,157,255,.12),rgba(91,157,255,.04));border-color:rgba(91,157,255,.16)}}
+.copybox{background:linear-gradient(160deg,rgba(37,99,235,.07),rgba(37,99,235,.025));border:1px solid rgba(37,99,235,.1)}
+@media (prefers-color-scheme:dark){.copybox{background:linear-gradient(160deg,rgba(91,157,255,.11),rgba(91,157,255,.035));border-color:rgba(91,157,255,.15)}}
+.assets a{background:var(--card);box-shadow:0 2px 8px rgba(30,60,110,.04)}
+.btn{box-shadow:0 10px 24px rgba(37,99,235,.3),inset 0 1px 0 rgba(255,255,255,.22)}
 @media (prefers-reduced-motion:reduce){html.js [data-reveal]{opacity:1 !important;transform:none !important;transition:none !important;animation:none !important}.progress{display:none}.btn:hover,.fact:hover,.shots img:hover{transform:none}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
