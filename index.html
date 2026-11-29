@@ -384,8 +384,10 @@
   .chip{background:linear-gradient(160deg,rgba(37,99,235,.11),rgba(37,99,235,.045));border:1px solid rgba(37,99,235,.13);box-shadow:0 2px 8px rgba(37,99,235,.06);}
   :root[data-theme="dark"] .chip{background:linear-gradient(160deg,rgba(91,147,248,.14),rgba(91,147,248,.05));border-color:rgba(91,147,248,.18);}
   .btn{box-shadow:0 10px 26px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.24);}
-  .heroR{border:1px solid rgba(37,99,235,.1);background:linear-gradient(165deg,rgba(37,99,235,.105),rgba(37,99,235,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
-  :root[data-theme="dark"] .heroR{border-color:rgba(91,147,248,.14);background:linear-gradient(165deg,rgba(91,147,248,.14),rgba(91,147,248,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.04);}
+  @media (min-width:900px){
+    .heroR{border:1px solid rgba(37,99,235,.1);background:linear-gradient(165deg,rgba(37,99,235,.105),rgba(37,99,235,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
+    :root[data-theme="dark"] .heroR{border-color:rgba(91,147,248,.14);background:linear-gradient(165deg,rgba(91,147,248,.14),rgba(91,147,248,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.04);}
+  }
 
   .feats{gap:12px;}
   .feat{background:linear-gradient(155deg,#fff,#f6faff);border:1px solid rgba(37,99,235,.1);border-radius:14px;padding:13px 48px 13px 15px;box-shadow:0 3px 12px rgba(16,32,64,.04);}
