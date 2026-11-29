@@ -1,0 +1,14 @@
+{
+  "name": "雁浏览器",
+  "short_name": "雁浏览器",
+  "description": "轻量级安卓手机浏览器，安装包仅 541KB，免费下载最新版本 V1.4.0.0.111 SP1。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#2563eb",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon.png", "sizes": "128x128", "type": "image/png", "purpose": "any" }
+  ]
+}
