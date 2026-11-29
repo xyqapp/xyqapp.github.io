@@ -265,7 +265,7 @@
     {
       "@type": "Question",
       "name": "怎么确认下载到的是官方包？",
-      "acceptedAnswer": { "@type": "Answer", "text": "展开页面上的「文件与校验」，比对 SHA-256 与页面显示的一致，一致就说明文件没被改动过。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "展开页面上的「应用信息与校验」，比对 SHA-256 与页面显示的一致，一致就说明文件没被改动过。" }
     },
     {
       "@type": "Question",
@@ -392,8 +392,11 @@
     </details>
 
     <details class="fold">
-      <summary><span class="arrow"></span><span data-i18n="fileTitle">文件与校验</span></summary>
+      <summary><span class="arrow"></span><span data-i18n="fileTitle">应用信息与校验</span></summary>
       <div class="kv">
+        <div><span data-i18n="kVer">版本</span><i id="kvVer">V1.4.0.0.111 SP1</i></div>
+        <div><span data-i18n="kPlat">支持平台</span><i>Android</i></div>
+        <div><span data-i18n="kLang">界面语言</span><i id="kvLang">简体中文 / 繁體中文 / English</i></div>
         <div><span data-i18n="kFile">文件名</span><i>YanBrowser_V1.4.0.0.111_SP1.apk</i></div>
         <div><span data-i18n="kSize">文件大小</span><i id="kvSize">554,216 字节 / 541 KB</i></div>
         <div><span data-i18n="kDate">更新时间</span><i id="kvDate">2026-11-29</i></div>
@@ -409,7 +412,7 @@
         <dt data-i18n="q2">要收费吗？</dt>
         <dd data-i18n="a2">免费下载、免费使用，下载按钮直接指向 GitHub Releases 上的官方安装包。</dd>
         <dt data-i18n="q3">怎么确认下到的是官方包？</dt>
-        <dd data-i18n="a3">展开上面的「文件与校验」，比对 SHA-256 与页面显示的一致，一致就说明文件没被改动过。</dd>
+        <dd data-i18n="a3">展开上面的「应用信息与校验」，比对 SHA-256 与页面显示的一致，一致就说明文件没被改动过。</dd>
         <dt data-i18n="q4">安装失败怎么办？</dt>
         <dd data-i18n="a4">先在设置里确认允许安装未知来源应用，再用文件管理器重新打开 APK；若提示签名冲突，先卸载旧版本再装。</dd>
         <dt data-i18n="q5">新版本怎么获取？</dt>
@@ -470,12 +473,14 @@
       s1t:'下载安装包', s1d:'点上方下载按钮，或用手机扫描二维码',
       s2t:'允许安装', s2d:'在系统设置里临时允许「安装未知来源应用」',
       s3t:'完成安装', s3d:'回到桌面打开雁浏览器即可使用',
-      updTitle:'本次更新内容', histTitle:'全部版本', fileTitle:'文件与校验', faqTitle:'常见问题',
+      updTitle:'本次更新内容', histTitle:'全部版本', fileTitle:'应用信息与校验', faqTitle:'常见问题',
       u1:'主页设置 UI 大改', u2:'新增搜索页', u3:'完善资源嗅探功能，支持下载视频',
       u4:'新增扫一扫解析', u5:'支持自定义主页壁纸', u6:'支持修改语言',
       u7:'优化包体大小', u8:'支持语音输入', u9:'增加部分动画与圆角',
       u10:'修复大量 bug，提升稳定性', u11:'修复部分安全漏洞',
       kFile:'文件名', kSize:'文件大小', kDate:'更新时间', bytesUnit:'字节',
+      kVer:'版本', kPlat:'支持平台', kLang:'界面语言',
+      langValue:'简体中文 / 繁體中文 / English',
       q1:'安装时提示「未知来源应用」正常吗？',
       a1:'正常。安卓对非应用商店的安装包都会提示，在系统设置里临时允许「安装未知来源应用」即可，装完能关掉这个权限。',
       q2:'要收费吗？', a2:'免费下载、免费使用，下载按钮直接指向 GitHub Releases 上的官方安装包。',
@@ -516,16 +521,18 @@
       s1t:'Get the APK', s1d:'Tap the button above, or scan the QR code with your phone',
       s2t:'Allow installation', s2d:'Temporarily allow "Install unknown apps" in system settings',
       s3t:'Install and open', s3d:'Return to the home screen and open Yan Browser',
-      updTitle:"What's new", histTitle:'All versions', fileTitle:'File & checksum', faqTitle:'FAQ',
+      updTitle:"What's new", histTitle:'All versions', fileTitle:'App info & checksum', faqTitle:'FAQ',
       u1:'Redesigned home settings UI', u2:'New search page', u3:'Media sniffer can now download videos',
       u4:'Added QR scan parsing', u5:'Custom home wallpaper', u6:'Interface language switching',
       u7:'Smaller package size', u8:'Voice input', u9:'More animations and rounded corners',
       u10:'Many bug fixes and better stability', u11:'Security fixes',
       kFile:'File name', kSize:'Size', kDate:'Updated', bytesUnit:'bytes',
+      kVer:'Version', kPlat:'Platform', kLang:'Languages',
+      langValue:'Simplified Chinese / Traditional Chinese / English',
       q1:'Is the "unknown sources" warning normal?',
       a1:'Yes. Android shows it for any app outside an app store. Allow "Install unknown apps" temporarily in settings, then revoke it after installing.',
       q2:'Is it free?', a2:'Free to download and free to use. The button points to the official package on GitHub Releases.',
-      q3:'How do I verify the official package?', a3:'Open "File & checksum" above and compare the SHA-256 with the one shown here. If they match, the file is unmodified.',
+      q3:'How do I verify the official package?', a3:'Open "App info & checksum" above and compare the SHA-256 with the one shown here. If they match, the file is unmodified.',
       q4:'What if installation fails?', a4:'Make sure unknown sources are allowed, then open the APK again from a file manager. If it reports a signature conflict, uninstall the old version first.',
       q5:'How do I get new versions?', a5:'This page always points to the latest build; "All versions" lists every release with notes.',
       q6:'Does this site collect my data?', a6:'This is only a download page and collects nothing. App permissions are listed by the system at install time; grant only what you need.',
@@ -573,6 +580,8 @@
     document.getElementById('langBtn').textContent = l === 'zh' ? 'EN' : '中';
     var kvs = document.getElementById('kvSize');
     if (kvs && RAW_SIZE) kvs.textContent = RAW_SIZE.toLocaleString('en-US') + ' ' + t('bytesUnit') + ' / ' + APK_SIZE;
+    var kvl = document.getElementById('kvLang');
+    if (kvl) kvl.textContent = t('langValue');
     document.title = t('docTitle');
     var desc = t('docDesc').replace('{size}', APK_SIZE).replace('{ver}', VER_TEXT);
     var md = document.querySelector('meta[name="description"]');
@@ -748,6 +757,8 @@
     if (ver){
       document.getElementById('chipVer').textContent = ver;
       document.getElementById('metaVer').textContent = ver;
+      var kvv = document.getElementById('kvVer');
+      if (kvv) kvv.textContent = ver;
     }
     var date = fmtDate(latest.published_at || latest.created_at);
     if (date){
