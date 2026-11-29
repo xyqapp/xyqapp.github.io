@@ -66,7 +66,7 @@
   .card{
     position:relative;z-index:1;background:var(--card);border:1px solid var(--card-border);
     border-radius:26px;box-shadow:var(--shadow);padding:44px 32px 30px;
-    max-width:430px;width:100%;text-align:center;
+    max-width:430px;width:100%;text-align:center;min-width:0;
   }
 
   .topbar{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:2;}
@@ -131,8 +131,15 @@
   .shot{flex:0 0 auto;width:160px;scroll-snap-align:start;margin:0;}
   .shot img{display:block;width:100%;height:auto;border-radius:13px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(16,32,64,.13);cursor:zoom-in;background:#fff;}
   :root[data-theme="dark"] .shot img{box-shadow:0 8px 22px rgba(0,0,0,.45);}
-  .shot span{display:block;margin-top:8px;font-size:11.5px;line-height:1.55;color:var(--sub);}
+  .shot span{display:block;margin-top:8px;font-size:11px;line-height:1.55;color:var(--sub);}
   .shotnote{margin-top:2px;font-size:11px;color:var(--sub);opacity:.8;text-align:center;}
+  .shotnote .d{display:none;}
+  @media (min-width:641px){
+    .shots{flex-wrap:wrap;overflow-x:visible;gap:10px;}
+    .shot{width:calc((100% - 20px) / 3);}
+    .shotnote .m{display:none;}
+    .shotnote .d{display:inline;}
+  }
 
   .lb{position:fixed;inset:0;background:rgba(8,13,22,.9);display:none;align-items:center;justify-content:center;padding:20px;z-index:120;}
   .lb.open{display:flex;}
@@ -219,6 +226,83 @@
     .stats{gap:16px;}
     .card{padding:40px 20px 26px;}
   }
+  @media (max-width:440px){
+    body{padding:20px 14px;}
+    .card{padding:38px 18px 26px;border-radius:20px;}
+    h1{font-size:26px;}
+    .en{font-size:10.5px;letter-spacing:1.6px;}
+    .chips{flex-wrap:wrap;gap:6px;}
+    .chips span{font-size:11px;padding:4px 8px;}
+    .meta{font-size:12px;}
+    .btn{font-size:15px;padding:14px 0;}
+    .stats{gap:28px;}
+  }
+  @media (min-width:900px){
+    body{padding:26px;align-items:flex-start;}
+    .card{max-width:1320px;width:100%;padding:56px 62px 38px;border-radius:30px;text-align:left;}
+    .topbar{top:18px;right:20px;}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:46px;align-items:center;}
+    .heroL{text-align:left;}
+    .logo{width:78px;height:78px;margin:0 0 22px;}
+    h1{font-size:38px;letter-spacing:.3px;}
+    .en{margin-top:10px;font-size:13px;}
+    .intro{margin-top:18px;font-size:16px;line-height:1.75;max-width:540px;}
+    .chips{justify-content:flex-start;margin-top:20px;}
+    .btn{max-width:370px;margin-top:26px;text-align:center;}
+    .meta{text-align:left;}
+    .heroR{text-align:center;background:var(--accent-soft);border-radius:20px;padding:24px 22px 18px;}
+    .heroR .qrbox{margin:0 auto;padding:14px 14px 10px;box-shadow:none;}
+    .heroR .qrbox img{width:168px;height:168px;}
+    .heroR .stats{flex-direction:column;align-items:flex-start;gap:12px;margin-top:18px;padding-top:16px;text-align:left;}
+    .heroR .stats span{text-align:left;}
+    .sec{margin-top:36px;padding-top:28px;}
+    .feats{grid-template-columns:repeat(3,1fr);gap:14px;}
+    .feat{padding:15px 17px;border-radius:14px;}
+    .feat b{font-size:13.5px;}
+    .feat span{font-size:12.5px;}
+    .shots{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;overflow:visible;padding:0;}
+    .shot{width:auto;}
+    .shot span{font-size:12px;}
+    .shotnote{text-align:left;margin-top:8px;}
+    .shotnote .m{display:none;}
+    .shotnote .d{display:inline;}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+    .steps li{margin-bottom:0;padding-left:34px;font-size:13.5px;}
+    .steps li b{font-size:14px;}
+    .fold{max-width:940px;margin:0 auto 12px;background:var(--accent-soft);border-radius:14px;padding:0 22px 6px;}
+    details.fold:first-of-type{margin-top:26px;}
+    details.fold summary{font-size:14px;padding:14px 0;}
+    details.fold ul{border-top:1px solid var(--line);}
+    .kv{font-size:13.5px;}
+    .faq{font-size:13.5px;}
+    .links{margin-top:30px;padding-top:22px;text-align:center;}
+    .links a{margin:0 14px;}
+    footer{margin-top:18px;font-size:12px;text-align:center;}
+  }
+
+  @media (min-width:641px) and (max-width:899px){
+    .card{max-width:720px;width:calc(100% - 8px);padding:46px 40px 32px;border-radius:26px;}
+    .feats{grid-template-columns:repeat(3,1fr);}
+    .shots{gap:12px;}
+    .shot{width:calc((100% - 24px) / 3);}
+  }
+
+  @media (min-width:1500px){
+    body{padding:26px 24px;}
+    .card{max-width:1560px;padding:60px 72px 42px;}
+    .hero{grid-template-columns:minmax(0,1fr) 340px;gap:60px;}
+    .intro{max-width:620px;font-size:16.5px;}
+    .feat b{font-size:14.5px;}
+    .feat span{font-size:13px;}
+    .shot span{font-size:12.5px;}
+    .steps li{font-size:14px;}
+    .steps li b{font-size:14.5px;}
+    .fold{max-width:1080px;}
+    details.fold summary{font-size:14.5px;}
+    .kv,.faq{font-size:14px;}
+    footer{font-size:12.5px;}
+  }
+
   @media (prefers-reduced-motion: reduce){
     .btn,.icobtn,.dock,.toast{transition:none !important;}
     .btn:hover{transform:none;}
@@ -309,6 +393,8 @@
       </button>
     </div>
 
+    <div class="hero">
+      <div class="heroL">
     <img class="logo" src="icon.png" alt="雁浏览器图标" width="64" height="64">
 
     <h1 data-i18n="name">雁浏览器</h1>
@@ -323,7 +409,9 @@
 
     <a class="btn" id="apkBtn" href="https://github.com/xyqapp/yan-browser/releases/download/v1.4.0.0.111/YanBrowser_V1.4.0.0.111_SP1.apk" data-i18n="dl">下载 APK</a>
     <p class="meta"><span data-i18n="latest">最新版本</span> <span id="metaVer">V1.4.0.0.111 SP1</span> · <button class="copybtn" id="copyBtn" type="button" data-copy="https://github.com/xyqapp/yan-browser/releases/download/v1.4.0.0.111/YanBrowser_V1.4.0.0.111_SP1.apk" data-i18n="copy">复制下载链接</button></p>
+      </div>
 
+      <div class="heroR">
     <div class="qrbox">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACg0lEQVR42u1bwW7DUAizp/7/L3sHA+/lsMM0eljlplKbhJODjDGEwi8+X0h0ov9T9Aug/wmECIEiAAGgQN+oiCC4gDcEYIClBIiA4ffNjgiCG3gbaxCACEKi6OQWeJ5GEFzCG80XoCiAcoZjyCYIviGaRpcQWTxCiQyCy/mtB+aumPMz1TMILkRDGjb5+ejQIPjXaOpKbWtA60GfTMEMgnv5rUl0yYleWS0Ikvp+8nsFb4MsFcAXn59nUdAHwR09qCKWJhON6na/yboUBBeip5cUREGQFeG0lazOMwiu1Ete3gnA+kWXTfpIf7kX7c5dAg034fQuHi8Znvxe0oPOcdOIHiqRQ+2+EgSX+LtzWdXUk9VqimViBcE1PXgrP1zSu+W4uQbR31v9pb0SMzeaWfoBXGwTBBf5W0duTxNvRj/nQXAt+p7j0F+zC3lM8CC4Nt8ZZeKJw+iSZnBmfrnmn9yma1fJqpqd9y6YQXBHD8pzNEmtSbrZdIcPEIp/shdtWNlNjiW4alQ/DkoQXNMnleFnC4KtDXEpliC4Em1rsNrKyfEidkIU088v5vfRhGezqlTK3fkEwT3/BJJAV0XjzOsRkPG/V/fZbHCrimWtQmC2fgSGv/fmxffoUv3FQ4Ej+xCrehCepKmIw04sz/BY0d/r/gkFyv28Rzq+Wj5K+Ht3/6RSuFYj9Fxzyz7EXr1swNlL4BoD62zMMghuv9+gswLhfU2UCC/3O/y9FG2LsKY43WvOsL4USvh7lb+PAGwZiPEKD70Hwd3oXrMacXIp8fiD2++TzNpaAW6LkMUs6S/XojXE0fvHHIy9hVKtfRBcf7/hIpH+k/1vvOP9hmCS6I+L/gZirN0V1pyFtQAAAABJRU5ErkJggg==" alt="扫码下载雁浏览器 APK" width="132" height="132">
       <p data-i18n="scan">手机扫码直接下载</p>
@@ -332,6 +420,8 @@
     <div class="stats">
       <span><b id="updDate">2026-11-29</b><i data-i18n="statUpd">更新时间</i></span>
       <span><b id="statSizeVal">541 KB</b><i data-i18n="statSize">安装包</i></span>
+    </div>
+      </div>
     </div>
 
     <section class="sec">
@@ -349,13 +439,13 @@
     <section class="sec">
       <h2 data-i18n="shotTitle">界面预览</h2>
       <div class="shots">
-        <figure class="shot"><img src="screen-home.jpg" alt="雁浏览器主页" decoding="async" width="600" height="1335"><span data-i18n="sh1">主页 · 搜索、多引擎与快捷入口</span></figure>
-        <figure class="shot"><img src="screen-menu.jpg" alt="雁浏览器常用功能" decoding="async" width="600" height="1335"><span data-i18n="sh2">常用功能 · 收藏、历史、下载、标签页、脚本拓展</span></figure>
-        <figure class="shot"><img src="screen-settings.jpg" alt="雁浏览器设置页" decoding="async" width="600" height="1335"><span data-i18n="sh3">设置 · 语言、外观、隐私与性能</span></figure>
-        <figure class="shot"><img src="screen-language.jpg" alt="雁浏览器语言选择" decoding="async" width="600" height="1335"><span data-i18n="sh4">首次启动 · 选择界面语言</span></figure>
-        <figure class="shot"><img src="screen-welcome.jpg" alt="雁浏览器欢迎页" decoding="async" width="600" height="1335"><span data-i18n="sh5">欢迎页 · 轻量纯净的浏览体验</span></figure>
+        <figure class="shot"><img src="screen-home.jpg" alt="雁浏览器主页" decoding="sync" width="600" height="1335"><span data-i18n="sh1">主页 · 搜索、多引擎与快捷入口</span></figure>
+        <figure class="shot"><img src="screen-menu.jpg" alt="雁浏览器常用功能" decoding="sync" width="600" height="1335"><span data-i18n="sh2">常用功能 · 收藏、历史、下载、标签页、脚本拓展</span></figure>
+        <figure class="shot"><img src="screen-settings.jpg" alt="雁浏览器设置页" decoding="sync" width="600" height="1335"><span data-i18n="sh3">设置 · 语言、外观、隐私与性能</span></figure>
+        <figure class="shot"><img src="screen-language.jpg" alt="雁浏览器语言选择" decoding="sync" width="600" height="1335"><span data-i18n="sh4">首次启动 · 选择界面语言</span></figure>
+        <figure class="shot"><img src="screen-welcome.jpg" alt="雁浏览器欢迎页" decoding="sync" width="600" height="1335"><span data-i18n="sh5">欢迎页 · 轻量纯净的浏览体验</span></figure>
       </div>
-      <p class="shotnote" data-i18n="shotNote">左右滑动查看更多，点图片可放大</p>
+      <p class="shotnote"><span class="m" data-i18n="shotNote">左右滑动查看更多，点图片可放大</span><span class="d" data-i18n="shotNoteD">界面截图，点图片可放大查看</span></p>
     </section>
 
     <section class="sec">
@@ -392,8 +482,7 @@
     </details>
 
     <details class="fold">
-      <summary><span class="arrow"></span><span data-i18n="fileTitle">应用信息与校验</span></summary>
-      <div class="kv">
+      <summary><span class="arrow"></span><span data-i18n="fileTitle">应用信息与校验</span></summary>      <div class="kv">
         <div><span data-i18n="kVer">版本</span><i id="kvVer">V1.4.0.0.111 SP1</i></div>
         <div><span data-i18n="kPlat">支持平台</span><i>Android</i></div>
         <div><span data-i18n="kLang">界面语言</span><i id="kvLang">简体中文 / 繁體中文 / English</i></div>
@@ -466,7 +555,7 @@
       f5t:'自定义壁纸', f5d:'主页背景可以随意更换',
       f6t:'多语言', f6d:'支持简体中文、繁體中文与 English',
       installTitle:'安装步骤',
-      shotTitle:'界面预览', shotNote:'左右滑动查看更多，点图片可放大',
+      shotTitle:'界面预览', shotNote:'左右滑动查看更多，点图片可放大', shotNoteD:'界面截图，点图片可放大查看',
       sh1:'主页 · 搜索、多引擎与快捷入口', sh2:'常用功能 · 收藏、历史、下载、标签页、脚本拓展',
       sh3:'设置 · 语言、外观、隐私与性能', sh4:'首次启动 · 选择界面语言',
       sh5:'欢迎页 · 轻量纯净的浏览体验',
@@ -484,7 +573,7 @@
       q1:'安装时提示「未知来源应用」正常吗？',
       a1:'正常。安卓对非应用商店的安装包都会提示，在系统设置里临时允许「安装未知来源应用」即可，装完能关掉这个权限。',
       q2:'要收费吗？', a2:'免费下载、免费使用，下载按钮直接指向 GitHub Releases 上的官方安装包。',
-      q3:'怎么确认下到的是官方包？', a3:'展开上面的「文件与校验」，比对 SHA-256 与页面显示的一致，一致就说明文件没被改动过。',
+      q3:'怎么确认下到的是官方包？', a3:'展开上面的「应用信息与校验」，比对 SHA-256 与页面显示的一致，一致就说明文件没被改动过。',
       q4:'安装失败怎么办？', a4:'先在设置里确认允许安装未知来源应用，再用文件管理器重新打开 APK；若提示签名冲突，先卸载旧版本再装。',
       q5:'新版本怎么获取？', a5:'本页始终指向最新版，「全部版本」里能看到历史版本和每次的更新说明。',
       q6:'官网会收集我的信息吗？', a6:'这个页面只是下载页，不收集任何信息。应用所需权限在安装时由系统列出，你可以按需授予。',
@@ -514,7 +603,7 @@
       f5t:'Custom wallpaper', f5d:'Change the home background as you like',
       f6t:'Multi-language', f6d:'Simplified Chinese, Traditional Chinese and English',
       installTitle:'How to install',
-      shotTitle:'Screenshots', shotNote:'Swipe to see more, tap to enlarge',
+      shotTitle:'Screenshots', shotNote:'Swipe to see more, tap to enlarge', shotNoteD:'Tap a screenshot to enlarge',
       sh1:'Home · search, engine switch and shortcuts', sh2:'Quick actions · bookmarks, history, downloads, tabs, scripts',
       sh3:'Settings · language, appearance, privacy, performance', sh4:'First launch · choose your language',
       sh5:'Welcome · a clean, lightweight experience',
