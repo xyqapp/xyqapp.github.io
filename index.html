@@ -237,10 +237,23 @@
   }
   .sec h2{position:relative;padding-left:11px;}
   .sec h2::before{content:"";position:absolute;left:0;top:50%;width:4px;height:14px;margin-top:-7px;border-radius:2px;background:linear-gradient(180deg,#60a5fa,#2563eb);}
-  html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
-  html.js .reveal.in{opacity:1;transform:none;}
+  html.js [data-reveal]{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
+  html.js [data-reveal].in{opacity:1;transform:none;will-change:auto;}
+  html.js .heroR[data-reveal]{transition-delay:.12s;}
+  html.js .feats > [data-reveal]:nth-child(2){transition-delay:.07s;}
+  html.js .feats > [data-reveal]:nth-child(3){transition-delay:.14s;}
+  html.js .feats > [data-reveal]:nth-child(4){transition-delay:.07s;}
+  html.js .feats > [data-reveal]:nth-child(5){transition-delay:.14s;}
+  html.js .feats > [data-reveal]:nth-child(6){transition-delay:.21s;}
+  html.js .shots > [data-reveal]:nth-child(2){transition-delay:.06s;}
+  html.js .shots > [data-reveal]:nth-child(3){transition-delay:.12s;}
+  html.js .shots > [data-reveal]:nth-child(4){transition-delay:.18s;}
+  html.js .shots > [data-reveal]:nth-child(5){transition-delay:.24s;}
+  html.js .steps > [data-reveal]:nth-child(2){transition-delay:.08s;}
+  html.js .steps > [data-reveal]:nth-child(3){transition-delay:.16s;}
+  html.js .altways > [data-reveal]:nth-child(2){transition-delay:.08s;}
   @media (prefers-reduced-motion: reduce){
-    html.js .reveal{opacity:1;transform:none;transition:none;}
+    html.js [data-reveal]{opacity:1;transform:none;transition:none;}
     .progress{display:none;}
   }
   .lbfig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;}
@@ -432,7 +445,7 @@
     </div>
 
     <div class="hero">
-      <div class="heroL">
+      <div class="heroL" data-reveal>
     <img class="logo" src="icon.png" alt="雁浏览器图标" width="64" height="64">
 
     <h1 data-i18n="name">雁浏览器</h1>
@@ -449,7 +462,7 @@
     <p class="meta"><span data-i18n="latest">最新版本</span> <span id="metaVer">V1.4.0.0.111 SP1</span> · <button class="copybtn" id="copyBtn" type="button" data-copy="https://github.com/xyqapp/yan-browser/releases/download/v1.4.0.0.111/YanBrowser_V1.4.0.0.111_SP1.apk" data-i18n="copy">复制下载链接</button></p>
       </div>
 
-      <div class="heroR">
+      <div class="heroR" data-reveal>
     <div class="qrbox">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACg0lEQVR42u1bwW7DUAizp/7/L3sHA+/lsMM0eljlplKbhJODjDGEwi8+X0h0ov9T9Aug/wmECIEiAAGgQN+oiCC4gDcEYIClBIiA4ffNjgiCG3gbaxCACEKi6OQWeJ5GEFzCG80XoCiAcoZjyCYIviGaRpcQWTxCiQyCy/mtB+aumPMz1TMILkRDGjb5+ejQIPjXaOpKbWtA60GfTMEMgnv5rUl0yYleWS0Ikvp+8nsFb4MsFcAXn59nUdAHwR09qCKWJhON6na/yboUBBeip5cUREGQFeG0lazOMwiu1Ete3gnA+kWXTfpIf7kX7c5dAg034fQuHi8Znvxe0oPOcdOIHiqRQ+2+EgSX+LtzWdXUk9VqimViBcE1PXgrP1zSu+W4uQbR31v9pb0SMzeaWfoBXGwTBBf5W0duTxNvRj/nQXAt+p7j0F+zC3lM8CC4Nt8ZZeKJw+iSZnBmfrnmn9yma1fJqpqd9y6YQXBHD8pzNEmtSbrZdIcPEIp/shdtWNlNjiW4alQ/DkoQXNMnleFnC4KtDXEpliC4Em1rsNrKyfEidkIU088v5vfRhGezqlTK3fkEwT3/BJJAV0XjzOsRkPG/V/fZbHCrimWtQmC2fgSGv/fmxffoUv3FQ4Ej+xCrehCepKmIw04sz/BY0d/r/gkFyv28Rzq+Wj5K+Ht3/6RSuFYj9Fxzyz7EXr1swNlL4BoD62zMMghuv9+gswLhfU2UCC/3O/y9FG2LsKY43WvOsL4USvh7lb+PAGwZiPEKD70Hwd3oXrMacXIp8fiD2++TzNpaAW6LkMUs6S/XojXE0fvHHIy9hVKtfRBcf7/hIpH+k/1vvOP9hmCS6I+L/gZirN0V1pyFtQAAAABJRU5ErkJggg==" alt="扫码下载雁浏览器 APK" width="132" height="132">
       <p data-i18n="scan">手机扫码直接下载</p>
@@ -465,23 +478,23 @@
     <section class="sec">
       <h2 data-i18n="featTitle">核心特性</h2>
       <div class="feats">
-        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><b data-i18n="f1t">极速轻量</b><span data-i18n="f1d">541 KB 安装包，冷启动与切页都很快</span></div>
-        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><b data-i18n="f2t">资源嗅探</b><span data-i18n="f2d">自动识别网页音视频，一键下载到本地</span></div>
-        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v3M14 21h3"/></svg></span><b data-i18n="f3t">扫一扫解析</b><span data-i18n="f3d">扫描二维码直接取出链接并打开</span></div>
-        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><b data-i18n="f4t">语音输入</b><span data-i18n="f4d">说话就能搜索，免去手动输入</span></div>
-        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg></span><b data-i18n="f5t">自定义壁纸</b><span data-i18n="f5d">主页背景可以随意更换</span></div>
-        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b data-i18n="f6t">多语言</b><span data-i18n="f6d">界面语言支持切换</span></div>
+        <div class="feat" data-reveal><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><b data-i18n="f1t">极速轻量</b><span data-i18n="f1d">541 KB 安装包，冷启动与切页都很快</span></div>
+        <div class="feat" data-reveal><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><b data-i18n="f2t">资源嗅探</b><span data-i18n="f2d">自动识别网页音视频，一键下载到本地</span></div>
+        <div class="feat" data-reveal><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v3M14 21h3"/></svg></span><b data-i18n="f3t">扫一扫解析</b><span data-i18n="f3d">扫描二维码直接取出链接并打开</span></div>
+        <div class="feat" data-reveal><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><b data-i18n="f4t">语音输入</b><span data-i18n="f4d">说话就能搜索，免去手动输入</span></div>
+        <div class="feat" data-reveal><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg></span><b data-i18n="f5t">自定义壁纸</b><span data-i18n="f5d">主页背景可以随意更换</span></div>
+        <div class="feat" data-reveal><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b data-i18n="f6t">多语言</b><span data-i18n="f6d">界面语言支持切换</span></div>
       </div>
     </section>
 
     <section class="sec">
       <h2 data-i18n="shotTitle">界面预览</h2>
       <div class="shots">
-        <figure class="shot"><img src="screen-home.jpg" alt="雁浏览器主页" decoding="sync" width="600" height="1335"><span data-i18n="sh1">主页 · 搜索、多引擎与快捷入口</span></figure>
-        <figure class="shot"><img src="screen-menu.jpg" alt="雁浏览器常用功能" decoding="sync" width="600" height="1335"><span data-i18n="sh2">常用功能 · 收藏、历史、下载、标签页、脚本拓展</span></figure>
-        <figure class="shot"><img src="screen-settings.jpg" alt="雁浏览器设置页" decoding="sync" width="600" height="1335"><span data-i18n="sh3">设置 · 语言、外观、隐私与性能</span></figure>
-        <figure class="shot"><img src="screen-language.jpg" alt="雁浏览器语言选择" decoding="sync" width="600" height="1335"><span data-i18n="sh4">首次启动 · 选择界面语言</span></figure>
-        <figure class="shot"><img src="screen-welcome.jpg" alt="雁浏览器欢迎页" decoding="sync" width="600" height="1335"><span data-i18n="sh5">欢迎页 · 轻量纯净的浏览体验</span></figure>
+        <figure class="shot" data-reveal><img src="screen-home.jpg" alt="雁浏览器主页" decoding="sync" width="600" height="1335"><span data-i18n="sh1">主页 · 搜索、多引擎与快捷入口</span></figure>
+        <figure class="shot" data-reveal><img src="screen-menu.jpg" alt="雁浏览器常用功能" decoding="sync" width="600" height="1335"><span data-i18n="sh2">常用功能 · 收藏、历史、下载、标签页、脚本拓展</span></figure>
+        <figure class="shot" data-reveal><img src="screen-settings.jpg" alt="雁浏览器设置页" decoding="sync" width="600" height="1335"><span data-i18n="sh3">设置 · 语言、外观、隐私与性能</span></figure>
+        <figure class="shot" data-reveal><img src="screen-language.jpg" alt="雁浏览器语言选择" decoding="sync" width="600" height="1335"><span data-i18n="sh4">首次启动 · 选择界面语言</span></figure>
+        <figure class="shot" data-reveal><img src="screen-welcome.jpg" alt="雁浏览器欢迎页" decoding="sync" width="600" height="1335"><span data-i18n="sh5">欢迎页 · 轻量纯净的浏览体验</span></figure>
       </div>
       <p class="shotnote"><span class="m" data-i18n="shotNote">左右滑动查看更多，点图片可放大</span><span class="d" data-i18n="shotNoteD">界面截图，点图片可放大查看</span></p>
     </section>
@@ -489,17 +502,17 @@
     <section class="sec">
       <h2 data-i18n="installTitle">安装步骤</h2>
       <ol class="steps">
-        <li><b data-i18n="s1t">下载安装包</b><span data-i18n="s1d">点上方下载按钮，或用手机扫描二维码</span></li>
-        <li><b data-i18n="s2t">允许安装</b><span data-i18n="s2d">在系统设置里临时允许「安装未知来源应用」</span></li>
-        <li><b data-i18n="s3t">完成安装</b><span data-i18n="s3d">回到桌面打开雁浏览器即可使用</span></li>
+        <li data-reveal><b data-i18n="s1t">下载安装包</b><span data-i18n="s1d">点上方下载按钮，或用手机扫描二维码</span></li>
+        <li data-reveal><b data-i18n="s2t">允许安装</b><span data-i18n="s2d">在系统设置里临时允许「安装未知来源应用」</span></li>
+        <li data-reveal><b data-i18n="s3t">完成安装</b><span data-i18n="s3d">回到桌面打开雁浏览器即可使用</span></li>
       </ol>
       <div class="altways">
-        <div class="altway"><b>Obtainium</b><span data-i18n="wayObtD">在 Obtainium 里添加这个仓库，新版本自动提示：</span><code>xyqapp/yan-browser</code></div>
-        <div class="altway"><b data-i18n="wayRepo">GitHub Releases</b><span data-i18n="wayRepoD">全部历史版本、SHA-256 与每次更新说明</span></div>
+        <div class="altway" data-reveal><b>Obtainium</b><span data-i18n="wayObtD">在 Obtainium 里添加这个仓库，新版本自动提示：</span><code>xyqapp/yan-browser</code></div>
+        <div class="altway" data-reveal><b data-i18n="wayRepo">GitHub Releases</b><span data-i18n="wayRepoD">全部历史版本、SHA-256 与每次更新说明</span></div>
       </div>
     </section>
 
-    <details class="fold">
+    <details class="fold" data-reveal>
       <summary><span class="arrow"></span><span data-i18n="updTitle">本次更新内容</span></summary>
       <ul>
         <li data-i18n="u1">主页设置 UI 大改</li>
@@ -516,14 +529,14 @@
       </ul>
     </details>
 
-    <details class="fold">
+    <details class="fold" data-reveal>
       <summary><span class="arrow"></span><span data-i18n="histTitle">全部版本</span></summary>
       <div class="hist" id="histList">
         <div><span>V1.4.0.0.111 SP1</span><a href="https://github.com/xyqapp/yan-browser/releases">2026-11-29</a></div>
       </div>
     </details>
 
-    <details class="fold">
+    <details class="fold" data-reveal>
       <summary><span class="arrow"></span><span data-i18n="fileTitle">应用信息与校验</span></summary>      <div class="kv">
         <div><span data-i18n="kVer">版本</span><i id="kvVer">V1.4.0.0.111 SP1</i></div>
         <div><span data-i18n="kPlat">支持平台</span><i>Android</i></div>
@@ -535,7 +548,7 @@
       </div>
     </details>
 
-    <details class="fold">
+    <details class="fold" data-reveal>
       <summary><span class="arrow"></span><span data-i18n="faqTitle">常见问题</span></summary>
       <dl class="faq">
         <dt data-i18n="q1">安装时提示「未知来源应用」正常吗？</dt>
@@ -557,7 +570,7 @@
       </dl>
     </details>
 
-    <p class="links">
+    <p class="links" data-reveal>
       <a href="https://github.com/xyqapp/yan-browser/releases/latest" data-i18n="linkAll">全部版本</a>
       <a href="https://github.com/xyqapp/yan-browser" data-i18n="linkRepo">GitHub 仓库</a>
       <a href="https://github.com/xyqapp/yan-browser/issues" data-i18n="linkIssue">问题反馈</a>
@@ -891,20 +904,37 @@
   window.addEventListener('resize', onProgress);
   onProgress();
 
-  var revealEls = document.querySelectorAll('.sec, details.fold, .links');
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  function showEl(el){ el.classList.add('in'); }
+  function isInView(el){
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    return r.top < vh * 0.96 && r.bottom > 0;
+  }
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       for (var n = 0; n < entries.length; n++){
         if (entries[n].isIntersecting){
-          entries[n].target.classList.add('in');
+          showEl(entries[n].target);
           io.unobserve(entries[n].target);
         }
       }
-    }, {threshold: 0.08, rootMargin: '0px 0px -30px 0px'});
-    for (var ri = 0; ri < revealEls.length; ri++){
-      revealEls[ri].classList.add('reveal');
-      io.observe(revealEls[ri]);
-    }
+    }, {threshold: 0, rootMargin: '0px 0px -36px 0px'});
+    for (var ri = 0; ri < revealEls.length; ri++){ io.observe(revealEls[ri]); }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        for (var rj = 0; rj < revealEls.length; rj++){
+          if (isInView(revealEls[rj])){ showEl(revealEls[rj]); io.unobserve(revealEls[rj]); }
+        }
+      });
+    });
+    setTimeout(function(){
+      for (var rk = 0; rk < revealEls.length; rk++){
+        if (isInView(revealEls[rk])) showEl(revealEls[rk]);
+      }
+    }, 800);
+  } else {
+    for (var rm = 0; rm < revealEls.length; rm++){ showEl(revealEls[rm]); }
   }
 
   /* ---------- 动态版本信息（失败保留静态兜底，结果缓存 1 小时） ---------- */
