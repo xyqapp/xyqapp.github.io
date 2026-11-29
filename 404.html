@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>页面不存在 · 雁浏览器</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="雁浏览器官网 404 页面。">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" href="/icon.png">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch(e){}
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  :root{
+    --bg:#f4f7fc;--card:#ffffff;--text:#1b2733;--sub:#6b7a8c;--line:#e9eff8;
+    --accent:#2563eb;--card-border:rgba(255,255,255,.7);
+    --shadow:0 2px 4px rgba(16,32,64,.04),0 12px 32px rgba(16,32,64,.08),0 36px 68px rgba(16,32,64,.06);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e131a;--card:#151d27;--text:#e8eef6;--sub:#8b9aac;--line:#232d3a;
+    --accent:#5b93f8;--card-border:rgba(255,255,255,.05);
+    --shadow:0 2px 4px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35),0 36px 68px rgba(0,0,0,.3);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:28px 20px;position:relative;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(72px);pointer-events:none;z-index:0;}
+  body::before{width:430px;height:430px;background:#8ab4ff;opacity:.5;top:-170px;left:-130px;}
+  body::after{width:490px;height:490px;background:#a9d3ff;opacity:.45;bottom:-210px;right:-160px;}
+  :root[data-theme="dark"] body::before{background:#1c3b6d;opacity:.55;}
+  :root[data-theme="dark"] body::after{background:#12325c;opacity:.5;}
+  .card{
+    position:relative;z-index:1;background:var(--card);border:1px solid var(--card-border);
+    border-radius:26px;box-shadow:var(--shadow);padding:46px 34px 34px;
+    max-width:400px;width:100%;text-align:center;
+  }
+  .logo{display:block;width:56px;height:56px;margin:0 auto 16px;filter:drop-shadow(0 4px 11px rgba(37,99,235,.16));}
+  h1{font-size:44px;font-weight:800;letter-spacing:2px;line-height:1.1;}
+  .en{margin-top:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);}
+  .intro{margin-top:16px;font-size:14px;line-height:1.8;color:var(--sub);}
+  .btn{
+    display:block;margin-top:24px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;
+    text-decoration:none;font-size:15px;font-weight:600;padding:14px 0;border-radius:13px;
+    box-shadow:0 8px 22px rgba(37,99,235,.28);
+  }
+  .links{margin-top:18px;font-size:13px;}
+  .links a{color:var(--accent);text-decoration:none;margin:0 9px;}
+  .links a:hover{text-decoration:underline;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/icon.png" alt="雁浏览器图标" width="56" height="56">
+    <h1>404</h1>
+    <p class="en">Page Not Found</p>
+    <p class="intro">这个页面不存在，或者已经被移动了。<br>回首页可以继续下载雁浏览器。</p>
+    <a class="btn" href="/">返回首页</a>
+    <p class="links">
+      <a href="https://github.com/xyqapp/yan-browser/releases/latest">全部版本</a>
+      <a href="https://github.com/xyqapp/yan-browser">GitHub 仓库</a>
+    </p>
+  </main>
+</body>
+</html>
