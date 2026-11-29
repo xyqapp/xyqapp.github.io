@@ -376,8 +376,6 @@
 
   .card{background:linear-gradient(180deg,#fff 0%,#fdfeff 45%,#fafcff 100%);}
   :root[data-theme="dark"] .card{background:linear-gradient(180deg,#161f2b,#121922);}
-  .heroL{background:radial-gradient(680px 360px at 0% 2%,rgba(96,165,250,.14),rgba(96,165,250,0) 68%);border-radius:24px;}
-  @media (max-width:899px){.heroL{background:radial-gradient(520px 320px at 50% 0%,rgba(96,165,250,.12),rgba(96,165,250,0) 70%);}}
   .logo{filter:drop-shadow(0 10px 26px rgba(37,99,235,.27));}
   @supports ((-webkit-background-clip:text) or (background-clip:text)){
     h1{background:linear-gradient(112deg,var(--text) 18%,#2563eb 108%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--text);}
@@ -402,8 +400,26 @@
 
   .shot{position:relative;}
   .dock{box-shadow:0 -10px 30px rgba(16,32,64,.08);}
-  @media (min-width:900px){.feat{padding:16px 50px 16px 18px;}.feats{gap:14px;}.heroL{border-radius:28px;}}
+  @media (min-width:900px){.feat{padding:16px 50px 16px 18px;}.feats{gap:14px;}}
   @media (min-width:1500px){.feat{padding:18px 52px 18px 20px;}}
+
+  /* ---------- 视觉升级 3 ---------- */
+  .card{counter-reset:sec;}
+  .sec{counter-increment:sec;}
+  .sec h2::after{content:"0" counter(sec);float:right;font-size:10px;font-weight:500;letter-spacing:.18em;color:var(--sub);opacity:.6;transform:translateY(1px);}
+  .links a{margin:0 5px;padding:6px 10px;border-radius:999px;border:1px solid transparent;transition:background .16s ease,border-color .16s ease,color .16s ease;}
+  @media (hover:hover){.links a:hover{background:var(--accent-soft);border-color:rgba(37,99,235,.14);color:var(--accent);text-decoration:none;}}
+  details.fold summary .arrow{width:8px;height:8px;position:relative;font-size:0;line-height:0;}
+  details.fold summary .arrow::before{content:"";position:absolute;left:1px;top:1px;width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .22s ease,top .22s ease;}
+  details.fold[open] summary .arrow::before{transform:rotate(-135deg);top:4px;}
+  .altway{border-left:3px solid rgba(37,99,235,.22);}
+  :root[data-theme="dark"] .altway{border-left-color:rgba(91,147,248,.28);}
+  .btn::before{content:"↓";display:inline-block;margin-right:7px;font-weight:500;transform:translateY(-1px);}
+  @media(max-width:899px){
+    .steps{position:relative;}
+    .steps::before{content:"";position:absolute;left:9px;top:8px;bottom:22px;width:1px;background:linear-gradient(180deg,rgba(37,99,235,.45),rgba(37,99,235,.08));pointer-events:none;}
+    .steps li::before{z-index:1;background:var(--card);box-shadow:0 0 0 4px var(--card);border:1px solid rgba(37,99,235,.16);}
+  }
 
   @media (prefers-reduced-motion: reduce){
     .btn,.icobtn,.dock,.toast{transition:none !important;}
