@@ -7,6 +7,8 @@
 <meta name="description" content="雁浏览器（Yan Browser）官方下载站。轻量级安卓手机浏览器，APK 仅 541KB，免费下载最新版本 V1.4.0.0.111 SP1。">
 <meta name="keywords" content="雁浏览器,Yan Browser,安卓浏览器,手机浏览器,APK下载">
 <meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
   :root{
     --bg:#f4f7fc;
@@ -73,14 +75,11 @@
   }
 
   .logo{
+    display:block;
     width:64px;height:64px;
     margin:0 auto 18px;
-    border-radius:18px;
-    background:linear-gradient(135deg,#5a95ff,#2563eb);
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 8px 22px rgba(37,99,235,.3);
+    filter:drop-shadow(0 6px 16px rgba(37,99,235,.28));
   }
-  .logo svg{width:33px;height:33px;}
 
   h1{font-size:28px;font-weight:700;letter-spacing:.5px;}
   .en{margin-top:9px;font-size:12.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--sub);}
@@ -161,12 +160,7 @@
 </head>
 <body>
   <main class="card">
-    <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 2 11 13"></path>
-        <path d="M22 2 15 22 11 13 2 9z"></path>
-      </svg>
-    </div>
+    <img class="logo" src="icon.png" alt="雁浏览器图标" width="64" height="64">
 
     <h1>雁浏览器</h1>
     <p class="en">Yan Browser · Android</p>
