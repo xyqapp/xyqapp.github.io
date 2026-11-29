@@ -224,7 +224,12 @@
 
   /* ---------- 视觉增强 ---------- */
   .progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,#60a5fa,#2563eb);box-shadow:0 0 12px rgba(37,99,235,.55);transition:width .12s linear;pointer-events:none;}
-  .feat{transition:transform .18s ease,box-shadow .18s ease;}
+  .feat{position:relative;padding-right:38px;transition:transform .18s ease,box-shadow .18s ease;}
+  .fico{position:absolute;top:10px;right:11px;width:18px;height:18px;color:var(--accent);opacity:.42;transition:opacity .18s ease,transform .18s ease;}
+  .fico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;}
+  @media (hover:hover){ .feat:hover .fico{opacity:.85;transform:scale(1.08);} }
+  .card::before{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(37,99,235,.32),transparent);pointer-events:none;}
+  :root[data-theme="dark"] .card::before{background:linear-gradient(90deg,transparent,rgba(91,147,248,.4),transparent);}
   @media (hover:hover){
     .feat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,32,64,.1);}
     .shot img{transition:transform .2s ease,box-shadow .2s ease;}
@@ -460,12 +465,12 @@
     <section class="sec">
       <h2 data-i18n="featTitle">核心特性</h2>
       <div class="feats">
-        <div class="feat"><b data-i18n="f1t">极速轻量</b><span data-i18n="f1d">541 KB 安装包，冷启动与切页都很快</span></div>
-        <div class="feat"><b data-i18n="f2t">资源嗅探</b><span data-i18n="f2d">自动识别网页音视频，一键下载到本地</span></div>
-        <div class="feat"><b data-i18n="f3t">扫一扫解析</b><span data-i18n="f3d">扫描二维码直接取出链接并打开</span></div>
-        <div class="feat"><b data-i18n="f4t">语音输入</b><span data-i18n="f4d">说话就能搜索，免去手动输入</span></div>
-        <div class="feat"><b data-i18n="f5t">自定义壁纸</b><span data-i18n="f5d">主页背景可以随意更换</span></div>
-        <div class="feat"><b data-i18n="f6t">多语言</b><span data-i18n="f6d">界面语言支持切换</span></div>
+        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><b data-i18n="f1t">极速轻量</b><span data-i18n="f1d">541 KB 安装包，冷启动与切页都很快</span></div>
+        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><b data-i18n="f2t">资源嗅探</b><span data-i18n="f2d">自动识别网页音视频，一键下载到本地</span></div>
+        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v3M14 21h3"/></svg></span><b data-i18n="f3t">扫一扫解析</b><span data-i18n="f3d">扫描二维码直接取出链接并打开</span></div>
+        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><b data-i18n="f4t">语音输入</b><span data-i18n="f4d">说话就能搜索，免去手动输入</span></div>
+        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg></span><b data-i18n="f5t">自定义壁纸</b><span data-i18n="f5d">主页背景可以随意更换</span></div>
+        <div class="feat"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b data-i18n="f6t">多语言</b><span data-i18n="f6d">界面语言支持切换</span></div>
       </div>
     </section>
 
