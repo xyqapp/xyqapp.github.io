@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐私说明 - 雁浏览器</title>
+<meta name="description" content="雁浏览器官网与安卓应用的隐私说明：官网只是下载页，不收集个人信息；应用权限由安卓系统在安装时逐项列出。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xyqapp.github.io/privacy.html">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root{
+    --bg:#f4f7fc;--card:#ffffff;--text:#1b2733;--sub:#6b7a8c;--line:#e9eff8;--accent:#2563eb;
+    --shadow:0 2px 4px rgba(16,32,64,.04),0 12px 32px rgba(16,32,64,.08),0 36px 68px rgba(16,32,64,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0e131a;--card:#151d27;--text:#e8eef6;--sub:#8b9aac;--line:#232d3a;--accent:#5b93f8;
+      --shadow:0 2px 4px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35),0 36px 68px rgba(0,0,0,.3);}
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:28px 20px;
+    position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  body::before{content:"";position:fixed;width:430px;height:430px;border-radius:50%;filter:blur(72px);background:#8ab4ff;opacity:.35;top:-170px;left:-130px;pointer-events:none;z-index:0;}
+  .card{position:relative;z-index:1;background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:40px 34px 28px;max-width:560px;width:100%;}
+  h1{font-size:23px;font-weight:700;letter-spacing:.4px;}
+  .sub{margin-top:8px;font-size:12.5px;color:var(--sub);letter-spacing:.3px;}
+  h2{margin-top:24px;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.4px;}
+  p,li{font-size:13.5px;line-height:1.9;color:var(--sub);}
+  p{margin-top:8px;}
+  ul{margin:8px 0 0 18px;}
+  li::marker{color:var(--accent);}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .back{display:inline-block;margin-top:26px;padding:9px 18px;border-radius:10px;background:rgba(37,99,235,.1);font-size:13px;}
+  .back:hover{text-decoration:none;background:rgba(37,99,235,.16);}
+  footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);opacity:.85;}
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>隐私说明</h1>
+    <p class="sub">雁浏览器 · Yan Browser · 更新日期 2026-11-29</p>
+
+    <h2>官网（xyqapp.github.io）</h2>
+    <ul>
+      <li>官网只是下载页：不设账号，不收集表单信息，不投放广告，不接入第三方统计。</li>
+      <li>页面会用浏览器本地存储记住「深/浅色」与「语言」两个偏好，只存在你自己的设备上，清除浏览器数据即可移除。</li>
+      <li>页面会向 GitHub 的公共接口请求版本号与下载次数，用于显示最新版本与累计下载量，请求不含任何个人信息。</li>
+      <li>下载按钮指向 GitHub Releases，实际下载与文件托管由 GitHub 提供，适用 GitHub 自身的隐私政策。</li>
+    </ul>
+
+    <h2>安卓应用</h2>
+    <ul>
+      <li>应用所需权限由安卓系统在安装时逐项列出，你可以按需授予，也可以拒绝。</li>
+      <li>具体会申请哪些权限、数据如何使用，以安装时的系统提示与应用内设置为准，本页不作超出实际的承诺。</li>
+      <li>本官网不提供任何绕过系统权限限制的方法。</li>
+    </ul>
+
+    <h2>第三方链接</h2>
+    <p>页面中的 GitHub 仓库、Releases、Issues 链接会把你带到 GitHub，离开本站后的信息处理遵循对应平台的政策。</p>
+
+    <h2>联系与反馈</h2>
+    <p>对隐私说明有疑问，或想反馈问题，可以在 <a href="https://github.com/xyqapp/yan-browser/issues">GitHub Issues</a> 留言。</p>
+
+    <a class="back" href="./">← 返回官网首页</a>
+
+    <footer>© 2026 雁浏览器 · 本页仅说明官网与应用的信息处理方式</footer>
+  </main>
+</body>
+</html>

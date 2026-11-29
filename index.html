@@ -161,6 +161,8 @@
   .links a:hover{text-decoration:underline;}
 
   footer{margin-top:16px;font-size:11.5px;color:var(--sub);opacity:.85;line-height:1.7;}
+  .flink{display:inline-block;margin-top:7px;font-size:11.5px;color:var(--sub);opacity:.85;text-decoration:none;letter-spacing:.3px;}
+  .flink:hover{color:var(--accent);opacity:1;text-decoration:underline;}
 
   .dock{
     display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;
@@ -189,6 +191,11 @@
     .dock{display:flex;}
     body{padding-bottom:94px;}
     .toast{bottom:96px;}
+  }
+  @media (max-width:360px){
+    .feats{grid-template-columns:1fr;}
+    .stats{gap:16px;}
+    .card{padding:40px 20px 26px;}
   }
   @media (prefers-reduced-motion: reduce){
     .btn,.icobtn,.dock,.toast{transition:none !important;}
@@ -367,7 +374,7 @@
       <a href="https://github.com/xyqapp/yan-browser/issues" data-i18n="linkIssue">问题反馈</a>
     </p>
 
-    <footer><span data-i18n="footer">© 2026 雁浏览器 · 安装时请允许「安装未知来源应用」</span></footer>
+    <footer><span data-i18n="footer">© 2026 雁浏览器 · 安装时请允许「安装未知来源应用」</span><br><a class="flink" href="privacy.html" data-i18n="privacy">隐私说明</a></footer>
   </main>
 
   <div class="dock" id="dock">
@@ -413,7 +420,7 @@
       q5:'新版本怎么获取？', a5:'本页始终指向最新版，「全部版本」里能看到历史版本和每次的更新说明。',
       q6:'官网会收集我的信息吗？', a6:'这个页面只是下载页，不收集任何信息。应用所需权限在安装时由系统列出，你可以按需授予。',
       linkAll:'全部版本', linkRepo:'GitHub 仓库', linkIssue:'问题反馈',
-      footer:'© 2026 雁浏览器 · 安装时请允许「安装未知来源应用」',
+      footer:'© 2026 雁浏览器 · 安装时请允许「安装未知来源应用」', privacy:'隐私说明',
       dockSub:'541 KB · Android · 免费',
       okLink:'下载链接已复制', okSha:'SHA-256 已复制', okPage:'页面链接已复制，粘贴给朋友即可',
       failCopy:'复制失败，请长按手动复制',
@@ -448,7 +455,7 @@
       q5:'How do I get new versions?', a5:'This page always points to the latest build; "All versions" lists every release with notes.',
       q6:'Does this site collect my data?', a6:'This is only a download page and collects nothing. App permissions are listed by the system at install time; grant only what you need.',
       linkAll:'All versions', linkRepo:'GitHub repo', linkIssue:'Feedback',
-      footer:'© 2026 Yan Browser · Allow "Install unknown apps" when installing',
+      footer:'© 2026 Yan Browser · Allow "Install unknown apps" when installing', privacy:'Privacy',
       dockSub:'541 KB · Android · Free',
       okLink:'Download link copied', okSha:'SHA-256 copied', okPage:'Page link copied, paste it to a friend',
       failCopy:'Copy failed, long-press to copy manually',
