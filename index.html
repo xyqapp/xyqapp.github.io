@@ -404,9 +404,8 @@
   @media (min-width:1500px){.feat{padding:18px 52px 18px 20px;}}
 
   /* ---------- 视觉升级 3 ---------- */
-  .card{counter-reset:sec;}
-  .sec{counter-increment:sec;}
-  .sec h2::after{content:"0" counter(sec);float:right;font-size:10px;font-weight:500;letter-spacing:.18em;color:var(--sub);opacity:.6;transform:translateY(1px);}
+  .sec h2{display:flex;align-items:center;gap:12px;}
+  .sec h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(37,99,235,.16),rgba(37,99,235,0));}
   .links a{margin:0 5px;padding:6px 10px;border-radius:999px;border:1px solid transparent;transition:background .16s ease,border-color .16s ease,color .16s ease;}
   @media (hover:hover){.links a:hover{background:var(--accent-soft);border-color:rgba(37,99,235,.14);color:var(--accent);text-decoration:none;}}
   details.fold summary .arrow{width:8px;height:8px;position:relative;font-size:0;line-height:0;}
