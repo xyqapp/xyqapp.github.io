@@ -392,19 +392,15 @@
   .feats{gap:12px;}
   .feat{background:linear-gradient(155deg,#fff,#f6faff);border:1px solid rgba(37,99,235,.1);border-radius:14px;padding:13px 48px 13px 15px;box-shadow:0 3px 12px rgba(16,32,64,.04);}
   :root[data-theme="dark"] .feat{background:linear-gradient(155deg,#1a2433,#151d27);border-color:rgba(91,147,248,.13);box-shadow:0 3px 12px rgba(0,0,0,.15);}
-  .feat > .fico{top:12px;right:12px;width:26px;height:26px;margin:0;border-radius:8px;background:#fff;box-shadow:0 3px 10px rgba(16,32,64,.08);color:var(--accent);opacity:.7;display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;}
+  .feat > .fico{top:12px;right:12px;width:26px;height:26px;margin:0;border-radius:8px;background:rgba(37,99,235,.09);box-shadow:none;color:var(--accent);opacity:.85;display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;}
   .feat > .fico svg{width:14px;height:14px;}
-  :root[data-theme="dark"] .feat > .fico{background:#1e2b3c;box-shadow:0 3px 10px rgba(0,0,0,.25);}
+  :root[data-theme="dark"] .feat > .fico{background:rgba(91,147,248,.14);}
   @media (hover:hover){
     .feat:hover{border-color:rgba(37,99,235,.22);box-shadow:0 14px 30px rgba(16,32,64,.1);}
     .feat:hover > .fico{background:var(--accent);color:#fff;opacity:1;box-shadow:0 6px 16px rgba(37,99,235,.3);}
   }
 
   .shot{position:relative;}
-  .shot::after{content:"↗";position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.88);color:#2563eb;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(16,32,64,.14);opacity:.7;pointer-events:none;transition:opacity .18s ease,transform .18s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
-  :root[data-theme="dark"] .shot::after{background:rgba(21,29,39,.9);color:#9cc3ff;}
-  @media (hover:hover){.shot:hover::after{opacity:1;transform:translateY(-1px) scale(1.05);}}
-
   .dock{box-shadow:0 -10px 30px rgba(16,32,64,.08);}
   @media (min-width:900px){.feat{padding:16px 50px 16px 18px;}.feats{gap:14px;}.heroL{border-radius:28px;}}
   @media (min-width:1500px){.feat{padding:18px 52px 18px 20px;}}
