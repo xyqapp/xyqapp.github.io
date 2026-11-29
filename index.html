@@ -156,6 +156,11 @@
     display:flex;align-items:center;justify-content:center;
   }
 
+  .altways{display:grid;gap:10px;margin-top:16px;}
+  .altway{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.75;color:var(--sub);}
+  .altway b{display:block;color:var(--text);font-size:13px;margin-bottom:2px;}
+  .altway code{font-size:12px;background:rgba(37,99,235,.08);padding:1px 5px;border-radius:5px;color:var(--accent);}
+
   details.fold{margin-top:14px;text-align:left;}
   details.fold summary{
     list-style:none;cursor:pointer;font-size:13.5px;color:var(--accent);
@@ -269,6 +274,7 @@
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
     .steps li{margin-bottom:0;padding-left:34px;font-size:13.5px;}
     .steps li b{font-size:14px;}
+    .altways{grid-template-columns:1fr 1fr;gap:14px;}
     .fold{max-width:940px;margin:0 auto 12px;background:var(--accent-soft);border-radius:14px;padding:0 22px 6px;}
     details.fold:first-of-type{margin-top:26px;}
     details.fold summary{font-size:14px;padding:14px 0;}
@@ -455,6 +461,10 @@
         <li><b data-i18n="s2t">允许安装</b><span data-i18n="s2d">在系统设置里临时允许「安装未知来源应用」</span></li>
         <li><b data-i18n="s3t">完成安装</b><span data-i18n="s3d">回到桌面打开雁浏览器即可使用</span></li>
       </ol>
+      <div class="altways">
+        <div class="altway"><b>Obtainium</b><span data-i18n="wayObtD">在 Obtainium 里添加这个仓库，新版本自动提示：</span><code>xyqapp/yan-browser</code></div>
+        <div class="altway"><b data-i18n="wayRepo">GitHub Releases</b><span data-i18n="wayRepoD">全部历史版本、SHA-256 与每次更新说明</span></div>
+      </div>
     </section>
 
     <details class="fold">
@@ -562,6 +572,8 @@
       s1t:'下载安装包', s1d:'点上方下载按钮，或用手机扫描二维码',
       s2t:'允许安装', s2d:'在系统设置里临时允许「安装未知来源应用」',
       s3t:'完成安装', s3d:'回到桌面打开雁浏览器即可使用',
+      wayObtD:'在 Obtainium 里添加这个仓库，新版本自动提示：',
+      wayRepo:'GitHub Releases', wayRepoD:'全部历史版本、SHA-256 与每次更新说明',
       updTitle:'本次更新内容', histTitle:'全部版本', fileTitle:'应用信息与校验', faqTitle:'常见问题',
       u1:'主页设置 UI 大改', u2:'新增搜索页', u3:'完善资源嗅探功能，支持下载视频',
       u4:'新增扫一扫解析', u5:'支持自定义主页壁纸', u6:'支持修改语言',
@@ -575,7 +587,7 @@
       q2:'要收费吗？', a2:'免费下载、免费使用，下载按钮直接指向 GitHub Releases 上的官方安装包。',
       q3:'怎么确认下到的是官方包？', a3:'展开上面的「应用信息与校验」，比对 SHA-256 与页面显示的一致，一致就说明文件没被改动过。',
       q4:'安装失败怎么办？', a4:'先在设置里确认允许安装未知来源应用，再用文件管理器重新打开 APK；若提示签名冲突，先卸载旧版本再装。',
-      q5:'新版本怎么获取？', a5:'本页始终指向最新版，「全部版本」里能看到历史版本和每次的更新说明。',
+      q5:'新版本怎么获取？', a5:'本页始终指向最新版，「全部版本」里能看到历史版本和每次的更新说明；也可以把仓库地址加进 Obtainium，自动提醒更新。',
       q6:'官网会收集我的信息吗？', a6:'这个页面只是下载页，不收集任何信息。应用所需权限在安装时由系统列出，你可以按需授予。',
       linkAll:'全部版本', linkRepo:'GitHub 仓库', linkIssue:'问题反馈',
       footer:'© 2026 雁浏览器 · 安装时请允许「安装未知来源应用」', privacy:'隐私说明',
@@ -610,6 +622,8 @@
       s1t:'Get the APK', s1d:'Tap the button above, or scan the QR code with your phone',
       s2t:'Allow installation', s2d:'Temporarily allow "Install unknown apps" in system settings',
       s3t:'Install and open', s3d:'Return to the home screen and open Yan Browser',
+      wayObtD:'Add this repo in Obtainium to get update prompts:',
+      wayRepo:'GitHub Releases', wayRepoD:'Every release, SHA-256 and changelog',
       updTitle:"What's new", histTitle:'All versions', fileTitle:'App info & checksum', faqTitle:'FAQ',
       u1:'Redesigned home settings UI', u2:'New search page', u3:'Media sniffer can now download videos',
       u4:'Added QR scan parsing', u5:'Custom home wallpaper', u6:'Interface language switching',
@@ -623,7 +637,7 @@
       q2:'Is it free?', a2:'Free to download and free to use. The button points to the official package on GitHub Releases.',
       q3:'How do I verify the official package?', a3:'Open "App info & checksum" above and compare the SHA-256 with the one shown here. If they match, the file is unmodified.',
       q4:'What if installation fails?', a4:'Make sure unknown sources are allowed, then open the APK again from a file manager. If it reports a signature conflict, uninstall the old version first.',
-      q5:'How do I get new versions?', a5:'This page always points to the latest build; "All versions" lists every release with notes.',
+      q5:'How do I get new versions?', a5:'This page always points to the latest build; "All versions" lists every release with notes. You can also add the repo to Obtainium for update prompts.',
       q6:'Does this site collect my data?', a6:'This is only a download page and collects nothing. App permissions are listed by the system at install time; grant only what you need.',
       linkAll:'All versions', linkRepo:'GitHub repo', linkIssue:'Feedback',
       footer:'© 2026 Yan Browser · Allow "Install unknown apps" when installing', privacy:'Privacy',
