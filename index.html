@@ -237,7 +237,7 @@
   }
   .sec h2{position:relative;padding-left:11px;}
   .sec h2::before{content:"";position:absolute;left:0;top:50%;width:4px;height:14px;margin-top:-7px;border-radius:2px;background:linear-gradient(180deg,#60a5fa,#2563eb);}
-  html.js [data-reveal]{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
+  html.js [data-reveal]{opacity:0;transform:translateY(44px) scale(.96);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
   html.js [data-reveal].in{opacity:1;transform:none;will-change:auto;}
   @supports (animation-timeline: view()){
     html.js [data-reveal]{
@@ -247,10 +247,10 @@
       transition: none;
     }
     @keyframes reveal-loop{
-      0%{opacity:0;transform:translateY(30px) scale(.985);}
+      0%{opacity:0;transform:translateY(60px) scale(.96);}
       14%{opacity:1;transform:none;}
       86%{opacity:1;transform:none;}
-      100%{opacity:0;transform:translateY(-22px) scale(.985);}
+      100%{opacity:0;transform:translateY(-40px) scale(.96);}
     }
   }
   html.js .heroR[data-reveal]{transition-delay:.12s;}
