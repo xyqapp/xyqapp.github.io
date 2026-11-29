@@ -422,6 +422,23 @@
     .steps li::before{z-index:1;background:var(--card);box-shadow:0 0 0 4px var(--card);border:1px solid rgba(37,99,235,.16);}
   }
 
+  /* ---------- 视觉升级 4 ---------- */
+  @media (min-width:900px){
+    h1{font-size:44px;letter-spacing:.4px;}
+    .logo{width:84px;height:84px;}
+  }
+  @media (min-width:1500px){h1{font-size:48px;}}
+  .shot{padding:7px 7px 0;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 24px rgba(16,32,64,.08);}
+  :root[data-theme="dark"] .shot{background:#1a2330;border-color:#263243;box-shadow:0 8px 24px rgba(0,0,0,.3);}
+  .shot img{border:0;border-radius:11px;box-shadow:none;}
+  :root[data-theme="dark"] .shot img{box-shadow:none;}
+  .shot span{padding:7px 5px 9px;margin-top:0;}
+  .toTop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--accent);font-size:17px;line-height:1;cursor:pointer;z-index:80;box-shadow:0 6px 20px rgba(16,32,64,.12);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,background .2s ease;}
+  .toTop.show{opacity:1;transform:none;pointer-events:auto;}
+  .toTop:hover{background:var(--accent);color:#fff;}
+  :root[data-theme="dark"] .toTop{background:rgba(21,29,39,.9);box-shadow:0 6px 20px rgba(0,0,0,.35);}
+  @media (max-width:640px){.toTop{display:none;}}
+
   @media (prefers-reduced-motion: reduce){
     .btn,.icobtn,.dock,.toast{transition:none !important;}
     .btn:hover{transform:none;}
@@ -648,6 +665,7 @@
 
     <footer><span data-i18n="footer">© 2026 雁浏览器 · 安装时请允许「安装未知来源应用」</span><br><a class="flink" href="about.html" data-i18n="about">关于与媒体资料</a> · <a class="flink" href="privacy.html" data-i18n="privacy">隐私说明</a></footer>
   </main>
+  <button class="toTop" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 
   <div class="dock" id="dock">
     <div class="docktxt"><b data-i18n="name">雁浏览器</b><span data-i18n="dockSub">541 KB · Android · 免费</span></div>
@@ -900,6 +918,16 @@
   window.addEventListener('scroll', function(){ setDock(window.scrollY > 120); }, {passive:true});
   window.addEventListener('resize', function(){ setDock(window.scrollY > 120); });
   setDock(false);
+
+  var toTop = document.getElementById('toTop');
+  function updateToTop(){ toTop.classList.toggle('show', window.scrollY > 420); }
+  window.addEventListener('scroll', updateToTop, {passive:true});
+  window.addEventListener('resize', updateToTop);
+  updateToTop();
+  toTop.addEventListener('click', function(){
+    try { window.scrollTo({top: 0, behavior: 'smooth'}); }
+    catch(e){ window.scrollTo(0, 0); }
+  });
 
   function inWeChat(){ return /MicroMessenger|WeChat/i.test(navigator.userAgent || ''); }
   function guardWeChat(e){
