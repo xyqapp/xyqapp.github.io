@@ -58,8 +58,8 @@ p{margin:0 0 12px}
 .foot a{color:var(--accent);text-decoration:none}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all}
 .progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .12s linear;pointer-events:none}
-html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-html.js .reveal.in{opacity:1;transform:none}
+html.js [data-reveal]{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+html.js [data-reveal].in{opacity:1;transform:none;will-change:auto}
 .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);background:rgba(17,24,39,.92);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;z-index:120;transition:opacity .22s ease,transform .22s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .lb{position:fixed;inset:0;background:rgba(8,13,22,.92);display:none;align-items:center;justify-content:center;padding:20px;z-index:110}
@@ -73,7 +73,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .lbprev{left:max(12px,calc(50% - 250px))}
 .lbnext{right:max(12px,calc(50% - 250px))}
 @media(max-width:640px){.lbnav{display:none}}
-@media (prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}.progress{display:none}.btn:hover,.fact:hover,.shots img:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){html.js [data-reveal]{opacity:1;transform:none;transition:none}.progress{display:none}.btn:hover,.fact:hover,.shots img:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -95,7 +95,7 @@ html.js .reveal.in{opacity:1;transform:none}
   <p><b>可控。</b>下载文件保存在本地，权限由系统安装时列出，用户可以按需授予。</p>
 
   <h2>应用信息</h2>
-  <div class="facts">
+  <div class="facts" data-reveal>
     <div class="fact"><b>应用名称</b>雁浏览器 / Yan Browser</div>
     <div class="fact"><b>平台</b>Android</div>
     <div class="fact"><b>版本</b>V1.4.0.0.111 SP1</div>
@@ -108,20 +108,20 @@ html.js .reveal.in{opacity:1;transform:none}
   <p class="muted">SHA-256：<code>51db606b12397a1498a4e6c39c0b22689222569bcb71eed6dde57ad2a14cd35b</code></p>
 
   <h2>可直接引用的简介</h2>
-  <div class="copybox"><b>一句话</b>雁浏览器——541 KB 的轻量安卓浏览器，支持资源嗅探、扫码与语音搜索。<button class="copybtn" type="button" data-copy="雁浏览器——541 KB 的轻量安卓浏览器，支持资源嗅探、扫码与语音搜索。">复制</button></div>
-  <div class="copybox"><b>50 字</b>雁浏览器是一款 541 KB 的轻量安卓浏览器，打开快、占用低，支持多标签、书签、下载、音视频嗅探、扫码和语音输入，免费免注册。<button class="copybtn" type="button" data-copy="雁浏览器是一款 541 KB 的轻量安卓浏览器，打开快、占用低，支持多标签、书签、下载、音视频嗅探、扫码和语音输入，免费免注册。">复制</button></div>
-  <div class="copybox"><b>100 字</b>雁浏览器是一款只有 541 KB 的安卓浏览器，主打轻量和干净。它提供自定义主页、搜索引擎切换、标签页、书签、历史、下载管理和油猴脚本，还能嗅探网页音视频、扫描二维码和语音搜索；界面支持简中、繁中和英文，免费且不需要账号。<button class="copybtn" type="button" data-copy="雁浏览器是一款只有 541 KB 的安卓浏览器，主打轻量和干净。它提供自定义主页、搜索引擎切换、标签页、书签、历史、下载管理和油猴脚本，还能嗅探网页音视频、扫描二维码和语音搜索；界面支持简中、繁中和英文，免费且不需要账号。">复制</button></div>
-  <div class="copybox"><b>English (50 words)</b>Yan Browser is a 541 KB Android browser built for speed and simplicity. It offers a custom home page, switchable search engines, tabs, bookmarks, history, downloads and userscripts, plus media detection, QR scanning and voice search. Free, no account required.<button class="copybtn" type="button" data-copy="Yan Browser is a 541 KB Android browser built for speed and simplicity. It offers a custom home page, switchable search engines, tabs, bookmarks, history, downloads and userscripts, plus media detection, QR scanning and voice search. Free, no account required.">Copy</button></div>
+  <div class="copybox" data-reveal><b>一句话</b>雁浏览器——541 KB 的轻量安卓浏览器，支持资源嗅探、扫码与语音搜索。<button class="copybtn" type="button" data-copy="雁浏览器——541 KB 的轻量安卓浏览器，支持资源嗅探、扫码与语音搜索。">复制</button></div>
+  <div class="copybox" data-reveal><b>50 字</b>雁浏览器是一款 541 KB 的轻量安卓浏览器，打开快、占用低，支持多标签、书签、下载、音视频嗅探、扫码和语音输入，免费免注册。<button class="copybtn" type="button" data-copy="雁浏览器是一款 541 KB 的轻量安卓浏览器，打开快、占用低，支持多标签、书签、下载、音视频嗅探、扫码和语音输入，免费免注册。">复制</button></div>
+  <div class="copybox" data-reveal><b>100 字</b>雁浏览器是一款只有 541 KB 的安卓浏览器，主打轻量和干净。它提供自定义主页、搜索引擎切换、标签页、书签、历史、下载管理和油猴脚本，还能嗅探网页音视频、扫描二维码和语音搜索；界面支持简中、繁中和英文，免费且不需要账号。<button class="copybtn" type="button" data-copy="雁浏览器是一款只有 541 KB 的安卓浏览器，主打轻量和干净。它提供自定义主页、搜索引擎切换、标签页、书签、历史、下载管理和油猴脚本，还能嗅探网页音视频、扫描二维码和语音搜索；界面支持简中、繁中和英文，免费且不需要账号。">复制</button></div>
+  <div class="copybox" data-reveal><b>English (50 words)</b>Yan Browser is a 541 KB Android browser built for speed and simplicity. It offers a custom home page, switchable search engines, tabs, bookmarks, history, downloads and userscripts, plus media detection, QR scanning and voice search. Free, no account required.<button class="copybtn" type="button" data-copy="Yan Browser is a 541 KB Android browser built for speed and simplicity. It offers a custom home page, switchable search engines, tabs, bookmarks, history, downloads and userscripts, plus media detection, QR scanning and voice search. Free, no account required.">Copy</button></div>
 
   <h2>媒体素材</h2>
   <p class="muted">以下资源可直接用于文章配图，无需额外授权；请勿修改应用界面内容。</p>
-  <div class="assets">
+  <div class="assets" data-reveal>
     <a href="icon-512.png" download>应用图标 512×512 PNG</a>
     <a href="og.png" download>分享图 1200×630 PNG</a>
     <a href="https://github.com/xyqapp/yan-browser/releases/latest" rel="noopener">官方安装包</a>
     <a href="https://github.com/xyqapp/yan-browser" rel="noopener">GitHub 仓库</a>
   </div>
-  <div class="shots">
+  <div class="shots" data-reveal>
     <img src="screen-home.jpg" alt="雁浏览器主页截图" loading="lazy">
     <img src="screen-menu.jpg" alt="雁浏览器常用功能截图" loading="lazy">
     <img src="screen-settings.jpg" alt="雁浏览器设置页截图" loading="lazy">
@@ -231,17 +231,35 @@ html.js .reveal.in{opacity:1;transform:none}
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  var els = document.querySelectorAll('h2, .facts, .copybox, .assets, .shots');
+  var els = document.querySelectorAll('[data-reveal]');
+  function showEl(el){ el.classList.add('in'); }
+  function isInView(el){
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    return r.top < vh * 0.96 && r.bottom > 0;
+  }
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       for (var k = 0; k < entries.length; k++){
         if (entries[k].isIntersecting){
-          entries[k].target.classList.add('in');
+          showEl(entries[k].target);
           io.unobserve(entries[k].target);
         }
       }
-    }, {threshold: 0.08, rootMargin: '0px 0px -20px 0px'});
-    for (var m = 0; m < els.length; m++){ els[m].classList.add('reveal'); io.observe(els[m]); }
+    }, {threshold: 0, rootMargin: '0px 0px -30px 0px'});
+    for (var m = 0; m < els.length; m++){ io.observe(els[m]); }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        for (var n = 0; n < els.length; n++){
+          if (isInView(els[n])){ showEl(els[n]); io.unobserve(els[n]); }
+        }
+      });
+    });
+    setTimeout(function(){
+      for (var p = 0; p < els.length; p++){ if (isInView(els[p])) showEl(els[p]); }
+    }, 800);
+  } else {
+    for (var q = 0; q < els.length; q++){ showEl(els[q]); }
   }
 })();
 </script>
