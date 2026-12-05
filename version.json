@@ -1,5 +1,5 @@
 {
-  "notes": "大幅度 UI 美化；资源嗅探支持预览；新增隐私防控：网页调用摄像头改用系统相机；新增多个页面；修复大量 bug；主页支持更换壁纸",
-  "url": "https://xyqapp.github.io/apk/yan-1.4.1.0.0.apk",
-  "versionName": "1.4.1.0.0"
+  "versionName": "1.4.1.0.1",
+  "notes": "修复官网更新提示不弹出的问题；搜索框与输入法逐像素同步，键盘收起立即落回",
+  "url": "https://xyqapp.github.io/apk/yan-1.4.1.0.1.apk"
 }
