@@ -1034,7 +1034,7 @@
   }
 
   /* ---------- 动态版本信息（失败保留静态兜底，结果缓存 1 小时） ---------- */
-  var CACHE_KEY = 'yan_rel_v2';
+  var CACHE_KEY = 'yan_rel_v3';
   function fmtDate(iso){
     if (!iso) return '';
     var d = new Date(iso);
@@ -1052,12 +1052,25 @@
     var tag = (r0.tag_name || '').replace(/^v/i, '');
     return tag ? 'V' + tag : '';
   }
+  function verNum(v){
+    var m = String(v || '').match(/(\d+(?:\.\d+)+)/);
+    if (!m) return null;
+    var a = m[1].split('.');
+    while (a.length < 5) a.push('0');
+    return a.slice(0, 5).map(function(x){ return parseInt(x, 10) || 0; });
+  }
+  function verCmp(a, b){
+    var x = verNum(a), y = verNum(b);
+    if (!x || !y) return 0;
+    for (var i = 0; i < 5; i++){ if (x[i] !== y[i]) return x[i] - y[i]; }
+    return 0;
+  }
   function readCache(){
     try{
       var s = localStorage.getItem(CACHE_KEY);
       if (!s) return null;
       var o = JSON.parse(s);
-      if (!o || !o.d || !o.d.length || !o.t || Date.now() - o.t > 3600000) return null;
+      if (!o || !o.d || !o.d.length || !o.t || Date.now() - o.t > 300000) return null;
       return o.d;
     }catch(e){ return null; }
   }
@@ -1083,6 +1096,7 @@
       return tb - ta;
     });
     var latest = list[0], ver = verOf(latest);
+    if (ver && verCmp(ver, VER_TEXT) < 0) return;   /* 缓存里的旧数据不许覆盖页面 */
     if (ver) VER_TEXT = ver;
     if (ver){
       document.getElementById('chipVer').textContent = ver;
