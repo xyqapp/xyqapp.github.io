@@ -1075,6 +1075,11 @@
   }
   function applyReleases(list){
     if (!list || !list.length) return;
+    list = list.slice().sort(function(a, b){
+      var ta = new Date(a.published_at || a.created_at).getTime() || 0;
+      var tb = new Date(b.published_at || b.created_at).getTime() || 0;
+      return tb - ta;
+    });
     var latest = list[0], ver = verOf(latest);
     if (ver) VER_TEXT = ver;
     if (ver){
