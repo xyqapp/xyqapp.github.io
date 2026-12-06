@@ -458,6 +458,67 @@
     .btn,.icobtn,.dock,.toast{transition:none !important;}
     .btn:hover{transform:none;}
   }
+  /* ---------- 电脑版区块 ---------- */
+  .btn2{
+    display:block;margin-top:10px;background:transparent;color:var(--accent);
+    border:1px solid rgba(37,99,235,.26);text-decoration:none;text-align:center;
+    font-size:14px;font-weight:600;letter-spacing:.3px;padding:12px 0;border-radius:14px;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .btn2:hover{background:var(--accent-soft);border-color:rgba(37,99,235,.45);transform:translateY(-1px);}
+  :root[data-theme="dark"] .btn2{border-color:rgba(91,147,248,.28);}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+
+  .pcgrid{display:grid;gap:16px;}
+  .pccard{
+    background:linear-gradient(165deg,rgba(37,99,235,.075),rgba(37,99,235,.02));
+    border:1px solid rgba(37,99,235,.1);border-radius:16px;padding:16px 18px 18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  :root[data-theme="dark"] .pccard{background:linear-gradient(165deg,rgba(91,147,248,.12),rgba(91,147,248,.03));border-color:rgba(91,147,248,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);}
+  .pchead{display:flex;align-items:center;gap:11px;}
+  .pcicon{
+    width:36px;height:36px;border-radius:10px;flex:none;color:#fff;
+    background:linear-gradient(150deg,#4f8ef7,#2563eb);
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(37,99,235,.26);
+  }
+  .pcicon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .pcname{font-size:13px;font-weight:600;line-height:1.4;word-break:break-all;}
+  .pcsub{display:block;margin-top:2px;font-size:11.5px;font-weight:400;color:var(--sub);}
+  .pcbtn{
+    display:block;margin-top:14px;text-align:center;text-decoration:none;color:#fff;
+    background:linear-gradient(135deg,#3b82f6,#2563eb);font-size:14.5px;font-weight:600;
+    padding:12px 0;border-radius:11px;box-shadow:0 8px 20px rgba(37,99,235,.26);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .pcbtn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(37,99,235,.34);}
+  .pcbtn::before{content:"↓";margin-right:7px;font-weight:500;}
+  .pcmeta{margin-top:9px;font-size:12px;color:var(--sub);text-align:left;}
+
+  .codebox{
+    margin-top:12px;border-radius:12px;background:#0f1b2d;color:#cfe0f7;
+    border:1px solid rgba(37,99,235,.18);padding:12px 14px;overflow-x:auto;
+  }
+  :root[data-theme="dark"] .codebox{background:#0b1420;border-color:rgba(91,147,248,.18);}
+  .codebox code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;line-height:1.75;white-space:pre-wrap;word-break:break-all;color:#dbe9fd;display:block;}
+  .codebox .c{color:#7ea6d8;}
+  .hashline{margin-top:9px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;line-height:1.8;word-break:break-all;color:var(--text);opacity:.85;}
+  .pcn{max-width:940px;margin:16px auto 0;}
+  .note{border-radius:12px;padding:13px 15px;font-size:12.5px;line-height:1.8;color:var(--sub);background:var(--accent-soft);border-left:3px solid rgba(37,99,235,.22);}
+  :root[data-theme="dark"] .note{border-left-color:rgba(91,147,248,.28);}
+  .note b{display:block;color:var(--text);font-size:13px;margin-bottom:3px;}
+  .pcn b{display:block;font-size:13px;color:var(--text);margin-bottom:3px;}
+  .pclink{margin-top:12px;font-size:12.5px;}
+  .pclink a{color:var(--accent);text-decoration:none;margin-right:14px;}
+  .pclink a:hover{text-decoration:underline;}
+  @media (min-width:900px){
+    .pcgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;max-width:1020px;margin:0 auto;align-items:start;}
+    .pcgrid .steps{grid-template-columns:1fr;gap:0;margin-top:2px;}
+    .pcgrid .steps li{margin-bottom:14px;padding-left:34px;}
+    .pcgrid .steps li:last-child{margin-bottom:0;}
+    .pclink{text-align:center;}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -561,8 +622,8 @@
     </div>
 
     <a class="btn" id="apkBtn" href="https://github.com/xyqapp/yan-browser/releases/download/v1.4.1.0.1/YanBrowser_V1.4.1.0.1.apk" data-i18n="dl">下载 APK</a>
+    <a class="btn2" href="#pc" data-i18n="pcHero">下载 Windows 电脑版</a>
     <p class="meta"><span data-i18n="latest">最新版本</span> <span id="metaVer">V1.4.1.0.1</span> · <button class="copybtn" id="copyBtn" type="button" data-copy="https://github.com/xyqapp/yan-browser/releases/download/v1.4.1.0.1/YanBrowser_V1.4.1.0.1.apk" data-i18n="copy">复制下载链接</button></p>
-    <p class="pcHint"><a href="pc.html" data-i18n="pcHint">也提供 Windows 电脑版安装包 →</a></p>
       </div>
 
       <div class="heroR" data-reveal>
@@ -613,6 +674,39 @@
         <div class="altway" data-reveal><b>Obtainium</b><span data-i18n="wayObtD">在 Obtainium 里添加这个仓库，新版本自动提示：</span><code>xyqapp/yan-browser</code></div>
         <div class="altway" data-reveal><b data-i18n="wayRepo">GitHub Releases</b><span data-i18n="wayRepoD">全部历史版本、SHA-256 与每次更新说明</span></div>
       </div>
+    </section>
+
+    <section class="sec" id="pc">
+      <h2 data-i18n="pcTitle">电脑版 · Windows</h2>
+      <div class="pcgrid">
+        <div class="pccard" data-reveal>
+          <div class="pchead">
+            <span class="pcicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <div><p class="pcname">YanBrowser_Setup_V1.0.0.1.exe<span class="pcsub" data-i18n="pcSub">Windows 安装程序 · 64 位</span></p></div>
+          </div>
+          <a class="pcbtn" id="exeBtn" href="https://github.com/xyqapp/yan-browser-pc/releases/download/v1.0.0.1/YanBrowser_Setup_V1.0.0.1.exe" data-i18n="pcDl">下载 Windows 安装包</a>
+          <p class="pcmeta">V1.0.0.1 · 13.46 MB · <button class="copybtn" type="button" data-copy="https://github.com/xyqapp/yan-browser-pc/releases/download/v1.0.0.1/YanBrowser_Setup_V1.0.0.1.exe" data-msg="okLink" data-i18n="copy">复制下载链接</button></p>
+          <div class="kv">
+            <div><span data-i18n="kOs">系统要求</span><i data-i18n="pcOs">Windows 10 / 11，64 位</i></div>
+            <div><span data-i18n="kPlat">支持平台</span><i>Windows x64</i></div>
+            <div><span data-i18n="kSize">文件大小</span><i data-i18n="pcSize">14,114,304 字节 / 13.46 MB</i></div>
+            <div><span data-i18n="kSign">数字签名</span><i data-i18n="pcSign">自签名证书</i></div>
+            <div><span data-i18n="kDate">更新时间</span><i>2026-12-06</i></div>
+          </div>
+          <p class="pclink"><a href="https://github.com/xyqapp/yan-browser-pc" data-i18n="linkPcRepo">电脑版仓库</a><a href="https://github.com/xyqapp/yan-browser-pc/releases" data-i18n="linkPcAll">全部版本</a></p>
+        </div>
+        <div data-reveal>
+          <ol class="steps">
+            <li><b data-i18n="ps1t">下载安装包</b><span data-i18n="ps1d">点「下载 Windows 安装包」，得到 Setup 程序</span></li>
+            <li><b data-i18n="ps2t">运行安装程序</b><span data-i18n="ps2d">双击安装包，按向导提示完成安装</span></li>
+            <li><b data-i18n="ps3t">处理安全提示</b><span data-i18n="ps3d">出现「未知发布者」时，核对哈希后选择「仍要运行」</span></li>
+          </ol>
+          <div class="codebox"><code><span class="c" data-i18n="pcCode"># PowerShell：计算安装包的 SHA-256</span>
+Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
+          <p class="hashline">SHA-256 · E09745EF7ED44F64123B6B4B524CD02BCDC148A344EC83D5BC96D57980E4F10E <button class="copybtn" type="button" data-copy="E09745EF7ED44F64123B6B4B524CD02BCDC148A344EC83D5BC96D57980E4F10E" data-msg="okSha" data-i18n="copyShort">复制</button></p>
+        </div>
+      </div>
+      <div class="note pcn" data-reveal><b data-i18n="pcSignTitle">关于「未知发布者」</b><span data-i18n="pcSignNote">安装包用的是自签名证书（CN = Qingtian Zuifeng，2026-11-21 至 2031-11-21），Windows 不内置这张证书，所以首次运行会提示「未知发布者」，有时会被 SmartScreen 拦一下。这是证书信任问题，不是文件损坏；核对哈希一致后选择「更多信息 → 仍要运行」即可。</span></div>
     </section>
 
     <details class="fold" data-reveal>
@@ -667,7 +761,7 @@
 
     <p class="links" data-reveal>
       <a href="https://github.com/xyqapp/yan-browser/releases/latest" data-i18n="linkAll">全部版本</a>
-      <a href="pc.html" data-i18n="linkPc">电脑版下载</a>
+      <a href="#pc" data-i18n="linkPc">电脑版下载</a>
       <a href="https://github.com/xyqapp/yan-browser" data-i18n="linkRepo">GitHub 仓库</a>
       <a href="https://github.com/xyqapp/yan-browser/issues" data-i18n="linkIssue">问题反馈</a>
       <a href="about.html" data-i18n="linkAbout">开发故事与媒体资料</a>
@@ -742,6 +836,16 @@
       footer:'© 2026 雁浏览器 · 安装时请允许「安装未知来源应用」', privacy:'隐私说明', about:'关于与媒体资料',
       dockSub:'{size} · Android · 免费',
       okLink:'下载链接已复制', okSha:'SHA-256 已复制', okPage:'页面链接已复制，粘贴给朋友即可', pcHint:'也提供 Windows 电脑版安装包 →',
+      pcHero:'下载 Windows 电脑版', pcTitle:'电脑版 · Windows', pcSub:'Windows 安装程序 · 64 位',
+      pcDl:'下载 Windows 安装包', kOs:'系统要求', pcOs:'Windows 10 / 11，64 位',
+      pcSize:'14,114,304 字节 / 13.46 MB', kSign:'数字签名', pcSign:'自签名证书',
+      linkPcRepo:'电脑版仓库', linkPcAll:'全部版本',
+      ps1t:'下载安装包', ps1d:'点「下载 Windows 安装包」，得到 Setup 程序',
+      ps2t:'运行安装程序', ps2d:'双击安装包，按向导提示完成安装',
+      ps3t:'处理安全提示', ps3d:'出现「未知发布者」时，核对哈希后选择「仍要运行」',
+      pcCode:'# PowerShell：计算安装包的 SHA-256',
+      pcSignTitle:'关于「未知发布者」',
+      pcSignNote:'安装包用的是自签名证书（CN = Qingtian Zuifeng，2026-11-21 至 2031-11-21），Windows 不内置这张证书，所以首次运行会提示「未知发布者」，有时会被 SmartScreen 拦一下。这是证书信任问题，不是文件损坏；核对哈希一致后选择「更多信息 → 仍要运行」即可。',
       failCopy:'复制失败，请长按手动复制',
       tDark:'切换到浅色', tLight:'切换到深色',
       docTitle:'雁浏览器 - 轻量安卓浏览器 APK 下载',
@@ -793,6 +897,16 @@
       footer:'© 2026 Yan Browser · Allow "Install unknown apps" when installing', privacy:'Privacy', about:'About & press kit',
       dockSub:'{size} · Android · Free',
       okLink:'Download link copied', okSha:'SHA-256 copied', okPage:'Page link copied, paste it to a friend', pcHint:'A Windows build is also available →',
+      pcHero:'Get the Windows build', pcTitle:'Windows version', pcSub:'Windows installer · 64-bit',
+      pcDl:'Download Windows installer', kOs:'System requirements', pcOs:'Windows 10 / 11, 64-bit',
+      pcSize:'14,114,304 bytes / 13.46 MB', kSign:'Signature', pcSign:'Self-signed',
+      linkPcRepo:'Windows repo', linkPcAll:'All versions',
+      ps1t:'Get the installer', ps1d:'Tap "Download Windows installer" to get the setup file',
+      ps2t:'Run the setup', ps2d:'Double-click it and follow the wizard',
+      ps3t:'Handle the warning', ps3d:'If Windows says "unknown publisher", verify the hash then choose "Run anyway"',
+      pcCode:'# PowerShell: compute the installer SHA-256',
+      pcSignTitle:'About the "unknown publisher" prompt',
+      pcSignNote:'The installer carries a self-signed certificate (CN = Qingtian Zuifeng, valid 2026-11-21 to 2031-11-21). Windows does not trust it, so the first run shows "unknown publisher" and SmartScreen may block it once. This is a trust issue, not a damaged file. Verify the hash, then choose "More info → Run anyway".',
       failCopy:'Copy failed, long-press to copy manually',
       tDark:'Switch to light', tLight:'Switch to dark',
       docTitle:'Yan Browser - Lightweight Android Browser APK Download',
@@ -875,7 +989,8 @@
   for (var i = 0; i < btns.length; i++){
     (function(el){
       el.addEventListener('click', function(){
-        copyText(el.getAttribute('data-copy'), el.id === 'copyBtn' ? t('okLink') : t('okSha'));
+        var msgKey = el.getAttribute('data-msg') || (el.id === 'copyBtn' ? 'okLink' : 'okSha');
+        copyText(el.getAttribute('data-copy'), t(msgKey));
       });
     })(btns[i]);
   }
