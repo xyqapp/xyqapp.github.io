@@ -187,7 +187,8 @@
   }
   :root[data-theme="dark"] .note{border-left-color:rgba(91,147,248,.28);}
   .note b{display:block;color:var(--text);font-size:13px;margin-bottom:3px;}
-  .hash{margin-top:10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.7;word-break:break-all;color:var(--text);opacity:.8;}
+  .hash{margin-top:10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;line-height:1.8;word-break:break-all;color:var(--text);opacity:.85;}
+  .hash .copybtn{font-family:inherit;font-size:12px;}
 
   details.fold{margin-top:14px;text-align:left;}
   details.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 2px;font-size:13.5px;color:var(--text);user-select:none;}
@@ -401,7 +402,7 @@
       <p class="intro" style="margin-top:0;font-size:13.5px" data-i18n="vLead">官方安装包只从本页和 GitHub Releases 发布。下载后建议核对哈希，确认文件没有被替换或篡改。</p>
       <div class="codebox"><code><span class="c" data-i18n="codeNote"># PowerShell：计算安装包的 SHA-256</span>
 Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
-      <p class="hash">SHA-256 · E09745EF7ED44F64123B6B4B524CD02BCDC148A344EC83D5BC96D57980E4F10E</p>
+      <p class="hash"><span>SHA-256 · E09745EF7ED44F64123B6B4B524CD02BCDC148A344EC83D5BC96D57980E4F10E</span> <button class="copybtn" type="button" data-copy="E09745EF7ED44F64123B6B4B524CD02BCDC148A344EC83D5BC96D57980E4F10E" data-i18n="copyShort">复制</button></p>
       <div class="note" data-reveal>
         <b data-i18n="vSigTitle">关于「未知发布者」</b>
         <span data-i18n="vSig">安装包带的是自签名证书（CN = Qingtian Zuifeng，有效期 2026-11-21 至 2031-11-21），Windows 不内置这张证书，所以首次运行会提示「未知发布者」，有时还会被 SmartScreen 拦一下。这是证书信任问题，不是文件损坏；核对哈希一致后选择「更多信息 → 仍要运行」即可。</span>
@@ -460,7 +461,7 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       sizeVal:'14,114,304 字节 / 13.46 MB',
       r1v:'Windows 10 / 11，64 位',
       intro:'电脑版安装程序，64 位 Windows 程序，安装包 13.46 MB，免费下载。',
-      dl:'下载安装包', dlShort:'下载', latest:'最新版本', copy:'复制下载链接',
+      dl:'下载安装包', dlShort:'下载', latest:'最新版本', copy:'复制下载链接', copyShort:'复制',
       fDate:'发布日期', fSize:'文件大小', fSign:'数字签名', fSignV:'自签名证书',
       fAll:'在 GitHub 查看全部版本',
       statVer:'当前版本', statSize:'安装包', statArch:'架构',
@@ -487,7 +488,7 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       q7:'安全软件拦截了安装包？', a7:'先核对 SHA-256 是否与页面一致；一致仍被拦截，可暂时加入信任，或换一台机器复核后再决定。',
       linkAndroid:'安卓版下载', linkRepo:'电脑版仓库', linkIssue:'问题反馈', linkAbout:'关于与媒体资料', privacy:'隐私说明',
       footer:'© 2026 雁浏览器 · 电脑版安装包为 64 位 Windows 程序',
-      okLink:'下载链接已复制', okPage:'页面链接已复制，粘贴给朋友即可', failCopy:'复制失败，请手动复制',
+      okLink:'下载链接已复制', okSha:'SHA-256 已复制', okPage:'页面链接已复制，粘贴给朋友即可', failCopy:'复制失败，请手动复制',
       tDark:'切换到浅色', tLight:'切换到深色',
       docTitle:'雁浏览器 电脑版 - Windows 安装包下载',
       docDesc:'雁浏览器电脑版（Yan Browser for Windows）官方下载，Windows 64 位安装包 13.46 MB，版本 V1.0.0.1，提供 SHA-256 校验与安装说明。'
@@ -499,7 +500,7 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       sizeVal:'14,114,304 bytes / 13.46 MB',
       r1v:'Windows 10 / 11, 64-bit',
       intro:'The Windows build of Yan Browser. A 64-bit program, 13.46 MB installer, free to download.',
-      dl:'Download installer', dlShort:'Download', latest:'Latest', copy:'Copy link',
+      dl:'Download installer', dlShort:'Download', latest:'Latest', copy:'Copy link', copyShort:'Copy',
       fDate:'Released', fSize:'File size', fSign:'Signature', fSignV:'Self-signed',
       fAll:'All versions on GitHub',
       statVer:'Current', statSize:'Installer', statArch:'Arch',
@@ -530,7 +531,7 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       a7:'First compare the SHA-256 with the value on this page. If it matches and the file is still blocked, you can temporarily allow it, or check the file on another machine.',
       linkAndroid:'Android version', linkRepo:'PC repository', linkIssue:'Feedback', linkAbout:'About & press kit', privacy:'Privacy',
       footer:'© 2026 Yan Browser · The Windows installer is a 64-bit program',
-      okLink:'Download link copied', okPage:'Page link copied, paste it to a friend', failCopy:'Copy failed, please copy manually',
+      okLink:'Download link copied', okSha:'SHA-256 copied', okPage:'Page link copied, paste it to a friend', failCopy:'Copy failed, please copy manually',
       tDark:'Switch to light', tLight:'Switch to dark',
       docTitle:'Yan Browser for Windows - Installer Download',
       docDesc:'Official download of Yan Browser for Windows. 64-bit installer, 13.46 MB, version 1.0.0.1, with SHA-256 checksum and install notes.'
@@ -603,9 +604,14 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
     if (navigator.share){ navigator.share(data)['catch'](function(){}); }
     else { copyText(location.href, t('okPage')); }
   });
-  document.getElementById('copyBtn').addEventListener('click', function(){
-    copyText(EXE, t('okLink'));
-  });
+  var copyEls = document.querySelectorAll('[data-copy]');
+  for (var ci = 0; ci < copyEls.length; ci++){
+    (function(el){
+      el.addEventListener('click', function(){
+        copyText(el.getAttribute('data-copy'), el.id === 'copyBtn' ? t('okLink') : t('okSha'));
+      });
+    })(copyEls[ci]);
+  }
 
   var prog = document.getElementById('progress');
   function onProgress(){
