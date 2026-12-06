@@ -37,6 +37,8 @@ h2:first-of-type{border-top:0;padding-top:0}
 h2:first-of-type::before{top:3px}
 p{margin:0 0 12px}
 .muted{color:var(--sub)}
+.muted a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(37,99,235,.28)}
+.muted a:hover{border-bottom-color:var(--accent)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 @media(max-width:560px){.facts{grid-template-columns:1fr}}
 .fact{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:13px;transition:transform .16s ease,box-shadow .16s ease}
@@ -118,7 +120,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(37,
   <h2>应用信息</h2>
   <div class="facts" data-reveal>
     <div class="fact"><b>应用名称</b>雁浏览器 / Yan Browser</div>
-    <div class="fact"><b>平台</b>Android</div>
+    <div class="fact"><b>平台</b>Android / Windows（64 位）</div>
     <div class="fact"><b>版本</b>V1.4.1.0.1</div>
     <div class="fact"><b>安装包</b>730,468 字节（约 713 KB）</div>
     <div class="fact"><b>价格</b>免费，无账号</div>
@@ -127,6 +129,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(37,
     <div class="fact"><b>发布</b>2026-12-06</div>
   </div>
   <p class="muted">SHA-256：<code>d181f800c6bb340f3b01f609c230cf017b253e7ac27aa375902524df07160953</code></p>
+  <p class="muted">电脑版 V1.0.0.1（Windows 64 位，13.46 MB）：<a href="pc.html">安装包下载与校验</a></p>
 
   <h2>可直接引用的简介</h2>
   <div class="copybox" data-reveal><b>一句话</b>雁浏览器——713 KB 的轻量安卓浏览器，支持资源嗅探、扫码与语音搜索。<button class="copybtn" type="button" data-copy="雁浏览器——713 KB 的轻量安卓浏览器，支持资源嗅探、扫码与语音搜索。">复制</button></div>
