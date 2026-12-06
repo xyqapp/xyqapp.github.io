@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雁浏览器更新日志 - 版本历史与每次改动</title>
+<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.1 修复更新提示与输入法跟随，V1.4.1.0.0 大幅界面美化、资源嗅探预览、主页壁纸，以及更早的 V1.4.0.0.111 SP1、V1.4.0.0 首个公开版本。">
+<link rel="canonical" href="https://xyqapp.github.io/changelog.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="雁浏览器更新日志 - 版本历史与每次改动">
+<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.1，雁浏览器每个版本改了什么，一页看完。">
+<meta property="og:url" content="https://xyqapp.github.io/changelog.html">
+<meta property="og:image" content="https://xyqapp.github.io/og.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--text:#1b2733;--sub:#6b7a8c;--line:#e9eff8;--accent:#2563eb;--soft:rgba(37,99,235,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1620;--card:#161f2b;--text:#e8eef7;--sub:#9aa9ba;--line:#243244;--accent:#5b9dff;--soft:rgba(91,157,255,.1)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;position:relative;overflow-x:hidden;min-height:100vh}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+body::before{width:420px;height:420px;background:#9dc0ff;opacity:.5;top:-180px;left:-140px}
+body::after{width:460px;height:460px;background:#b9dcff;opacity:.42;bottom:-200px;right:-150px}
+@media (prefers-color-scheme:dark){body::before{background:#1b3a68;opacity:.55}body::after{background:#123258;opacity:.5}}
+.wrap{max-width:780px;margin:0 auto;padding:34px 18px 60px;position:relative;z-index:1}
+.card{position:relative;background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);border:1px solid var(--line);border-radius:24px;padding:34px 38px 30px;box-shadow:0 2px 4px rgba(30,60,110,.04),0 14px 36px rgba(30,60,110,.08),0 40px 72px rgba(30,60,110,.05)}
+@media (prefers-color-scheme:dark){.card{background:linear-gradient(180deg,#161f2b,#121922)}}
+.card::before{content:"";position:absolute;left:30px;right:30px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(37,99,235,.34),transparent)}
+@media(max-width:560px){.card{padding:24px 18px 22px;border-radius:18px}.card::before{left:18px;right:18px}}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:var(--sub);font-size:13px;background:linear-gradient(160deg,rgba(37,99,235,.08),rgba(37,99,235,.03));border:1px solid rgba(37,99,235,.11);border-radius:999px;padding:7px 12px;width:fit-content}
+.top a{color:var(--accent);text-decoration:none}
+.top a:hover{text-decoration:underline}
+h1{font-size:28px;line-height:1.35;margin:4px 0 8px;letter-spacing:.2px}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1{background:linear-gradient(112deg,var(--text) 20%,#2563eb 108%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--text)}
+  @media (prefers-color-scheme:dark){h1{background:linear-gradient(112deg,#eef4fb 12%,#7fb1ff 108%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+}
+.lead{color:var(--sub);margin:0 0 24px;font-size:15.5px}
+.rel{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.rel a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:11px;color:var(--text);text-decoration:none;font-size:13.5px;background:var(--card);box-shadow:0 2px 8px rgba(30,60,110,.04);transition:border-color .15s ease,color .15s ease,transform .15s ease}
+.rel a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.rel a.pri{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.28)}
+.route{position:relative;margin:0 0 8px;padding:0 0 0 26px;list-style:none}
+.route::before{content:"";position:absolute;left:7px;top:6px;bottom:14px;width:2px;background:linear-gradient(180deg,rgba(37,99,235,.4),rgba(37,99,235,.06))}
+.route>li{position:relative;padding:0 0 26px}
+.route>li::before{content:"";position:absolute;left:-26px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--soft)}
+.route>li:last-child::before{background:var(--sub)}
+.ver{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 6px}
+.ver b{font-size:18px;letter-spacing:.2px}
+.tag{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid rgba(37,99,235,.14);border-radius:999px;padding:2px 9px;line-height:1.7}
+.date{color:var(--sub);font-size:13px}
+.note{color:var(--sub);margin:0 0 8px;font-size:14px}
+ul.ch{margin:0;padding-left:18px}
+ul.ch li{margin:2px 0;font-size:14.2px}
+ul.ch li::marker{color:var(--accent)}
+.muted{color:var(--sub)}
+.muted a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(37,99,235,.28)}
+.muted a:hover{border-bottom-color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+.fact{background:linear-gradient(155deg,rgba(37,99,235,.075),rgba(37,99,235,.03));border:1px solid rgba(37,99,235,.1);border-radius:12px;padding:11px 13px;font-size:13px;transition:transform .16s ease,box-shadow .16s ease}
+@media (prefers-color-scheme:dark){.fact{background:linear-gradient(155deg,rgba(91,157,255,.12),rgba(91,157,255,.04));border-color:rgba(91,157,255,.16)}}
+@media(hover:hover){.fact:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,60,110,.09)}}
+.fact b{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+h2{font-size:17px;margin:32px 0 14px;padding:20px 0 0 11px;border-top:1px solid var(--line);position:relative;display:flex;align-items:center;gap:12px}
+h2::before{content:"";position:absolute;left:0;top:23px;width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,#60a5fa,#2563eb)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(37,99,235,.16),transparent)}
+h2:first-of-type{border-top:0;padding-top:0}
+h2:first-of-type::before{top:3px}
+p{margin:0 0 12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all;background:var(--soft);border-radius:5px;padding:1px 5px}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+.foot a{color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.rel a:hover,.fact:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<article class="card">
+  <div class="top"><a href="/">← 返回雁浏览器官网</a><span>·</span><span>更新日志</span></div>
+  <h1>雁浏览器更新日志</h1>
+  <p class="lead">每个版本改了什么，按时间倒序排。安装包始终指向最新版，老版本只做记录。</p>
+
+  <div class="rel">
+    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.1.apk">下载最新版 713 KB</a>
+    <a href="/">官网首页</a>
+    <a href="about.html">开发故事</a>
+    <a href="https://github.com/xyqapp/yan-browser/releases">全部发布页</a>
+  </div>
+
+  <ul class="route">
+
+    <li>
+      <div class="ver"><b>V1.4.1.0.1</b><span class="tag">最新</span><span class="date">2026-12-06</span></div>
+      <p class="note">小版本修复，主要解决「更新了却收不到提示」的问题。</p>
+      <ul class="ch">
+        <li>修复官网更新提示不弹出的问题</li>
+        <li>搜索框与输入法逐像素同步，键盘收起后页面立即落回原位</li>
+        <li>安装包 730,468 字节，versionCode 143</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>V1.4.1.0.0</b><span class="date">2026-12-05</span></div>
+      <p class="note">改动最大的一版：界面整体重做，功能也补齐了一批。</p>
+      <ul class="ch">
+        <li>界面大幅美化：新版配色、圆角与层次，设置页与搜索页重排</li>
+        <li>资源嗅探支持预览：嗅探到的音视频可以先看再下</li>
+        <li>隐私防控：浏览器内访问摄像头时调用原生相机，不再走网页权限</li>
+        <li>新增更多页面：多标签、书签、历史、下载等入口收进独立页面</li>
+        <li>主页支持换壁纸</li>
+        <li>修复大量已知问题</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>V1.4.0.0.111 SP1</b><span class="tag">SP1</span><span class="date">2026-11-28</span></div>
+      <p class="note">第一个稳定分支的补丁版，功能补齐、包体 541 KB。</p>
+      <ul class="ch">
+        <li>设置页与搜索框改造，交互更贴近系统原生</li>
+        <li>新增视频嗅探、扫一扫、多语言切换</li>
+        <li>安装包压到 554,216 字节（541 KB）</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>V1.4.0.0</b><span class="tag">首个公开版</span><span class="date">2026-11-22</span></div>
+      <p class="note">雁浏览器第一次对外发布。</p>
+      <ul class="ch">
+        <li>多标签、书签、历史、下载管理、搜索引擎切换、自定义主页</li>
+        <li>简体中文 / 繁體中文 / English 三语界面</li>
+        <li>安装包 517,183 字节（505 KB）</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>电脑版 V1.0.0.1</b><span class="tag">Windows</span><span class="date">2026-12-06</span></div>
+      <p class="note">安卓版之外的另一个入口，同一套简洁思路。</p>
+      <ul class="ch">
+        <li>首个公开版本，安装程序 14,114,304 字节（13.46 MB）</li>
+        <li>Windows 10 / 11 64 位，自签名证书，安装时可能出现「未知发布者」提示</li>
+        <li>下载与校验方式见 <a href="https://github.com/xyqapp/yan-browser-pc">电脑版仓库</a></li>
+      </ul>
+    </li>
+
+  </ul>
+
+  <h2>关于版本号</h2>
+  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 143）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
+  <p>早期发布页的标签曾写作 <code>v1.4.00.0</code>，为了让 <code>v1.4.0.0.111</code> 排序正确，已统一改回 <code>v1.4.0.0</code>，安装包内容没有变化。</p>
+
+  <h2>更新是怎么下发的</h2>
+  <div class="facts">
+    <div class="fact"><b>检查接口</b><code>https://xyqapp.github.io/version.json</code></div>
+    <div class="fact"><b>安装包直链</b><code>https://xyqapp.github.io/apk/</code></div>
+  </div>
+  <p>App 启动时会读一次 <code>version.json</code>，把里面的 <code>versionCode</code> 与本地比较，大于本地就在首页顶部提示更新。所以每次发版这四个字段必须一起改：<code>versionName</code>、<code>versionCode</code>、<code>url</code>、<code>size</code>；只改安装包不改接口，用户就永远收不到提示。</p>
+  <p class="muted">不想手动检查也可以用 <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> 订阅 <a href="https://github.com/xyqapp/yan-browser">GitHub 仓库</a>，有新 Release 时由它提醒安装。</p>
+
+  <h2>安装包校验</h2>
+  <p>每个版本的 SHA-256 都写在对应的发布页里，下载后可以自行核对，确认文件没有被中途替换。当前版本的哈希在<a href="/">首页</a>的「应用信息与校验」里展开就能看到。</p>
+
+  <div class="foot">
+    <a href="/">雁浏览器官网</a> · <a href="about.html">关于与媒体资料</a> · <a href="privacy.html">隐私说明</a> · <a href="https://github.com/xyqapp/yan-browser">GitHub</a>
+  </div>
+</article>
+</main>
+</body>
+</html>
