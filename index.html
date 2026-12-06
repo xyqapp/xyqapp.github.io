@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>雁浏览器 - 轻量安卓浏览器 APK 下载</title>
 <meta name="description" content="雁浏览器（Yan Browser）官网，轻量安卓手机浏览器，安装包仅 713KB，免费下载 APK 最新版 V1.4.1.0.0，支持资源嗅探、扫一扫、语音输入。">
-<meta name="keywords" content="雁浏览器,Yan Browser,雁浏览器官网,安卓浏览器,手机浏览器,轻量浏览器,APK下载">
+<meta name="keywords" content="雁浏览器,Yan Browser,雁浏览器官网,安卓浏览器,手机浏览器,轻量浏览器,APK下载,雁浏览器电脑版,Windows浏览器">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2563eb">
 <link rel="canonical" href="https://xyqapp.github.io/">
@@ -72,7 +72,7 @@
 
   .topbar{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:2;}
   .icobtn{
-    height:29px;min-width:29px;padding:0 6px;border-radius:999px;
+    height:29px;min-width:29px;padding:0 6px;border-radius:999px;text-decoration:none;
     border:1px solid var(--line);background:transparent;color:var(--sub);
     font-size:13px;line-height:1;font-family:inherit;cursor:pointer;
     display:flex;align-items:center;justify-content:center;
@@ -103,6 +103,9 @@
   .btn:active{transform:translateY(0);}
 
   .meta{margin-top:13px;font-size:12.5px;color:var(--sub);}
+  .pcHint{margin-top:9px;font-size:12px;}
+  .pcHint a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(37,99,235,.25);padding-bottom:1px;}
+  .pcHint a:hover{border-bottom-color:var(--accent);}
   .copybtn{background:none;border:0;padding:0 4px;margin-left:2px;color:var(--accent);font-size:12.5px;font-family:inherit;cursor:pointer;}
   .copybtn:hover{text-decoration:underline;}
 
@@ -532,6 +535,7 @@
   <div class="progress" id="progress" aria-hidden="true"></div>
   <main class="card">
     <div class="topbar">
+      <a class="icobtn txtbtn" href="pc.html" data-i18n="toPc">电脑版</a>
       <button class="icobtn txtbtn" id="langBtn" type="button" aria-label="Switch language" title="中文 / English">EN</button>
       <button class="icobtn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换深浅色">
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2a8.5 8.5 0 1 1-9.7-9.7 7 7 0 0 0 9.7 9.7z"/></svg>
@@ -558,6 +562,7 @@
 
     <a class="btn" id="apkBtn" href="https://github.com/xyqapp/yan-browser/releases/download/v1.4.1.0.1/YanBrowser_V1.4.1.0.1.apk" data-i18n="dl">下载 APK</a>
     <p class="meta"><span data-i18n="latest">最新版本</span> <span id="metaVer">V1.4.1.0.1</span> · <button class="copybtn" id="copyBtn" type="button" data-copy="https://github.com/xyqapp/yan-browser/releases/download/v1.4.1.0.1/YanBrowser_V1.4.1.0.1.apk" data-i18n="copy">复制下载链接</button></p>
+    <p class="pcHint"><a href="pc.html" data-i18n="pcHint">也提供 Windows 电脑版安装包 →</a></p>
       </div>
 
       <div class="heroR" data-reveal>
@@ -662,6 +667,7 @@
 
     <p class="links" data-reveal>
       <a href="https://github.com/xyqapp/yan-browser/releases/latest" data-i18n="linkAll">全部版本</a>
+      <a href="pc.html" data-i18n="linkPc">电脑版下载</a>
       <a href="https://github.com/xyqapp/yan-browser" data-i18n="linkRepo">GitHub 仓库</a>
       <a href="https://github.com/xyqapp/yan-browser/issues" data-i18n="linkIssue">问题反馈</a>
       <a href="about.html" data-i18n="linkAbout">开发故事与媒体资料</a>
@@ -721,7 +727,7 @@
       u4:'新增扫一扫解析', u5:'支持自定义主页壁纸', u6:'支持修改语言',
       u7:'优化包体大小', u8:'支持语音输入', u9:'增加部分动画与圆角',
       u10:'修复大量 bug，提升稳定性', u11:'修复部分安全漏洞',
-      /* upd-notes */ u12:'Fixed the in-app update prompt', u13:'Search box tracks the IME pixel by pixel and collapses when the keyboard hides',
+      /* upd-notes */ u12:'修复官网更新提示不弹出的问题', u13:'搜索框与输入法逐像素同步，键盘收起立即落回',
       kFile:'文件名', kSize:'文件大小', kDate:'更新时间', bytesUnit:'字节',
       kVer:'版本', kPlat:'支持平台', kLang:'界面语言',
       langValue:'简体中文 / 繁體中文 / English',
@@ -732,10 +738,10 @@
       q4:'安装失败怎么办？', a4:'先在设置里确认允许安装未知来源应用，再用文件管理器重新打开 APK；若提示签名冲突，先卸载旧版本再装。',
       q5:'新版本怎么获取？', a5:'本页始终指向最新版，「全部版本」里能看到历史版本和每次的更新说明；也可以把仓库地址加进 Obtainium，自动提醒更新。',
       q6:'官网会收集我的信息吗？', a6:'这个页面只是下载页，不收集任何信息。应用所需权限在安装时由系统列出，你可以按需授予。',
-      linkAll:'全部版本', linkRepo:'GitHub 仓库', linkIssue:'问题反馈', linkAbout:'开发故事与媒体资料',
+      linkAll:'全部版本', linkRepo:'GitHub 仓库', linkIssue:'问题反馈', linkAbout:'开发故事与媒体资料', linkPc:'电脑版下载', toPc:'电脑版',
       footer:'© 2026 雁浏览器 · 安装时请允许「安装未知来源应用」', privacy:'隐私说明', about:'关于与媒体资料',
       dockSub:'{size} · Android · 免费',
-      okLink:'下载链接已复制', okSha:'SHA-256 已复制', okPage:'页面链接已复制，粘贴给朋友即可',
+      okLink:'下载链接已复制', okSha:'SHA-256 已复制', okPage:'页面链接已复制，粘贴给朋友即可', pcHint:'也提供 Windows 电脑版安装包 →',
       failCopy:'复制失败，请长按手动复制',
       tDark:'切换到浅色', tLight:'切换到深色',
       docTitle:'雁浏览器 - 轻量安卓浏览器 APK 下载',
@@ -783,10 +789,10 @@
       q4:'What if installation fails?', a4:'Make sure unknown sources are allowed, then open the APK again from a file manager. If it reports a signature conflict, uninstall the old version first.',
       q5:'How do I get new versions?', a5:'This page always points to the latest build; "All versions" lists every release with notes. You can also add the repo to Obtainium for update prompts.',
       q6:'Does this site collect my data?', a6:'This is only a download page and collects nothing. App permissions are listed by the system at install time; grant only what you need.',
-      linkAll:'All versions', linkRepo:'GitHub repo', linkIssue:'Feedback', linkAbout:'Story & press kit',
+      linkAll:'All versions', linkRepo:'GitHub repo', linkIssue:'Feedback', linkAbout:'Story & press kit', linkPc:'Windows version', toPc:'Windows',
       footer:'© 2026 Yan Browser · Allow "Install unknown apps" when installing', privacy:'Privacy', about:'About & press kit',
       dockSub:'{size} · Android · Free',
-      okLink:'Download link copied', okSha:'SHA-256 copied', okPage:'Page link copied, paste it to a friend',
+      okLink:'Download link copied', okSha:'SHA-256 copied', okPage:'Page link copied, paste it to a friend', pcHint:'A Windows build is also available →',
       failCopy:'Copy failed, long-press to copy manually',
       tDark:'Switch to light', tLight:'Switch to dark',
       docTitle:'Yan Browser - Lightweight Android Browser APK Download',
