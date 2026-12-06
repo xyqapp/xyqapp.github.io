@@ -1,2 +1,61 @@
-# xyqapp.github.io
-雁浏览器官方网站
+# 雁浏览器 · 官网（xyqapp.github.io）
+
+雁浏览器（Yan Browser）官方网站的源码仓库，由 GitHub Pages 托管，线上地址：**https://xyqapp.github.io**
+
+雁浏览器是一款安装包只有 713 KB 的轻量安卓手机浏览器：不打包浏览器内核、不接第三方统计与广告 SDK，把能砍的都砍了，换来的是打开快、内存占用低、界面没有多余的东西。另有 Windows 电脑版。
+
+## 站点入口
+
+| 页面 | 地址 | 内容 |
+| --- | --- | --- |
+| 首页 | https://xyqapp.github.io/ | 版本与下载、功能说明、安装步骤、电脑版 |
+| 关于 | https://xyqapp.github.io/about.html | 开发背景、技术取舍、包体构成 |
+| 隐私 | https://xyqapp.github.io/privacy.html | 权限用途与数据处理说明 |
+| 更新源 | https://xyqapp.github.io/version.json | App 内「检查更新」读取的版本接口 |
+| APK 直链 | https://xyqapp.github.io/apk/yan-1.4.1.0.1.apk | 730,468 字节 |
+
+## 下载
+
+- 安卓手机版：[xyqapp/yan-browser Releases](https://github.com/xyqapp/yan-browser/releases)
+- Windows 电脑版：[xyqapp/yan-browser-pc Releases](https://github.com/xyqapp/yan-browser-pc/releases)
+
+当前版本：安卓 **V1.4.1.0.1**（1.4.1.0.1 / versionCode 143），电脑版 **V1.0.0.1**。
+
+## 仓库内容
+
+站点是纯静态页面，没有构建步骤，也没有外部依赖：
+
+```
+index.html      首页（含中/繁/英三套文案与主题切换）
+about.html      关于
+privacy.html    隐私说明
+404.html        404 页
+version.json    更新接口
+sitemap.xml     sitemap
+robots.txt      robots
+apk/            安装包直链目录
+*.png *.jpg     图标、分享图、界面截图
+```
+
+## 维护
+
+改文案：编辑对应 HTML，推送到 `main`，GitHub Pages 自动构建，约 1～2 分钟生效。
+
+发版时四处要一起改，否则 App 内的更新提示会读不到新版本：
+
+1. `version.json` 的 `versionName`、`versionCode`、`url`、`size`
+2. `index.html` 里的版本号、包体大小、下载链接
+3. `sitemap.xml` 的 `lastmod`
+4. 提交后向 IndexNow 推送一次
+
+## 关于关键词
+
+雁浏览器、雁浏览器官网、雁浏览器下载、雁浏览器手机版、轻量浏览器、713KB 浏览器、Yan Browser、Android 浏览器 APK、Windows 电脑版浏览器。
+
+## 反馈
+
+问题与建议请提到 [xyqapp/yan-browser Issues](https://github.com/xyqapp/yan-browser/issues)。
+
+## 许可
+
+站点文案与设计归作者所有；页面内引用的第三方 logo、名称归各自所有者。
