@@ -1,5 +1,5 @@
 {
-  "versionName": "1.4.1.0.1",
-  "notes": "修复官网更新提示不弹出的问题；搜索框与输入法逐像素同步，键盘收起立即落回",
-  "url": "https://xyqapp.github.io/apk/yan-1.4.1.0.1.apk"
+  "versionName": "1.4.1.0.93",
+  "notes": "登录页新增整页上滑淡入与登录/注册切换动画；个人信息页支持形象、昵称、性别、出生日期自定义，修复返回按钮与卡片偶发不显示。",
+  "url": "https://xyqapp.github.io/apk/yan-1.4.1.0.93.apk"
 }

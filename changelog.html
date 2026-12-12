@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>雁浏览器更新日志 - 版本历史与每次改动</title>
-<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.1 修复更新提示与输入法跟随，V1.4.1.0.0 大幅界面美化、资源嗅探预览、主页壁纸，以及更早的 V1.4.0.0.111 SP1、V1.4.0.0 首个公开版本。">
+<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.93 账号页与个人信息页更新，V1.4.1.0.1 修复更新提示与输入法跟随，V1.4.1.0.0 大幅界面美化、资源嗅探预览、主页壁纸，以及更早的 V1.4.0.0.111 SP1、V1.4.0.0 首个公开版本。">
 <link rel="canonical" href="https://xyqapp.github.io/changelog.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="雁浏览器更新日志 - 版本历史与每次改动">
-<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.1，雁浏览器每个版本改了什么，一页看完。">
+<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.93，雁浏览器每个版本改了什么，一页看完。">
 <meta property="og:url" content="https://xyqapp.github.io/changelog.html">
 <meta property="og:image" content="https://xyqapp.github.io/og.png">
 <meta name="theme-color" content="#2563eb">
@@ -83,7 +83,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <p class="lead">每个版本改了什么，按时间倒序排。安装包始终指向最新版，老版本只做记录。</p>
 
   <div class="rel">
-    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.1.apk">下载最新版 713 KB</a>
+    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.93.apk">下载最新版 679 KB</a>
     <a href="/">官网首页</a>
     <a href="about.html">开发故事</a>
     <a href="https://github.com/xyqapp/yan-browser/releases">全部发布页</a>
@@ -92,7 +92,18 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <ul class="route">
 
     <li>
-      <div class="ver"><b>V1.4.1.0.1</b><span class="tag">最新</span><span class="date">2026-12-06</span></div>
+      <div class="ver"><b>V1.4.1.0.93</b><span class="tag">最新</span><span class="date">2026-12-13</span></div>
+      <p class="note">账号体系与个人信息页的完整一轮打磨。</p>
+      <ul class="ch">
+        <li>登录页新增整页上滑淡入动画，登录 / 注册切换有过渡</li>
+        <li>个人信息页支持形象、昵称、性别、出生日期自定义</li>
+        <li>修复返回按钮偶发无效、卡片偶发不显示</li>
+        <li>安装包 694,890 字节（679 KB），versionCode 235</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>V1.4.1.0.1</b><span class="date">2026-12-06</span></div>
       <p class="note">小版本修复，主要解决「更新了却收不到提示」的问题。</p>
       <ul class="ch">
         <li>修复官网更新提示不弹出的问题</li>
@@ -147,7 +158,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   </ul>
 
   <h2>关于版本号</h2>
-  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 143）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
+  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 235）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
   <p>早期发布页的标签曾写作 <code>v1.4.00.0</code>，为了让 <code>v1.4.0.0.111</code> 排序正确，已统一改回 <code>v1.4.0.0</code>，安装包内容没有变化。</p>
 
   <h2>更新是怎么下发的</h2>
