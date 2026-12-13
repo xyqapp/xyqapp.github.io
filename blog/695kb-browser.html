@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>695KB 的安卓浏览器，是怎么把包体压下来的 · 雁浏览器</title>
+<meta name="description" content="不打包内核、不接第三方 SDK、资源和代码逐项裁剪：拆解一个 711,274 字节的安卓浏览器包体是怎么构成的，以及每一处精简付出的代价。">
+<link rel="canonical" href="https://xyqapp.github.io/blog/695kb-browser.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="雁浏览器">
+<meta property="og:title" content="695KB 的安卓浏览器，是怎么把包体压下来的">
+<meta property="og:description" content="不打包内核、不接 SDK、逐项裁剪：695KB 安卓浏览器的体积账。">
+<meta property="og:url" content="https://xyqapp.github.io/blog/695kb-browser.html">
+<meta property="og:image" content="https://xyqapp.github.io/og.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="blog.css">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"695KB 的安卓浏览器，是怎么把包体压下来的","description":"不打包内核、不接第三方 SDK、资源和代码逐项裁剪：拆解一个 711,274 字节的安卓浏览器包体是怎么构成的。","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"zh-CN","author":{"@type":"Person","name":"xyqapp"},"publisher":{"@type":"Organization","name":"雁浏览器"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xyqapp.github.io/blog/695kb-browser.html"},"about":{"@type":"SoftwareApplication","name":"雁浏览器","operatingSystem":"Android 7.0+","applicationCategory":"Browser","softwareVersion":"1.4.1.0.96"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><img src="../icon.png" alt="雁浏览器图标">雁浏览器</span>
+    <span class="sp"></span>
+    <a href="index.html">全部文章</a>
+    <a href="../index.html">官网首页</a>
+  </div>
+
+  <article class="card">
+    <h1>695KB 的安卓浏览器，是怎么把包体压下来的</h1>
+    <p class="meta"><span>2026-12-13</span><span>雁浏览器开发笔记</span><span>约 1900 字</span></p>
+
+    <p>先给结论：现在官网上的安装包是 <strong>711,274 字节，约 695 KB</strong>，版本 1.4.1.0.96（versionCode 238），支持 Android 7.0 及以上。同一时期的主流手机浏览器，安装包普遍在几十兆到两百兆之间，装完占用的存储还要再翻几倍。</p>
+
+    <p>差了将近两个数量级，不是靠某个黑科技压出来的，而是把「一个浏览器到底需要什么」重新问了一遍，然后一项一项做减法。</p>
+
+    <h2>一、最大的一笔：不打包内核</h2>
+
+    <p>安卓上的浏览器内核（Chromium）本身就是几百兆的工程。绝大多数「自带内核」的浏览器，安装包里都塞了完整的 Chromium 及其资源，这是包体的大头。</p>
+
+    <p>雁浏览器不打包内核，直接使用系统自带的 WebView 来渲染网页。系统 WebView 由 Android 系统统一维护和更新，应用只需要通过 <code>android.webkit.WebView</code> 调用它，不需要把引擎再复制一份进 APK。</p>
+
+    <p>这一项省下的量级是几十到上百兆，也直接决定了后面所有优化有没有意义。</p>
+
+    <div class="note">代价也要说清楚：网页的渲染能力取决于系统 WebView 的版本。老设备上 WebView 版本偏低，个别新特性可能表现不一致。这是「轻」必须付的账。</div>
+
+    <h2>二、不接第三方 SDK</h2>
+
+    <p>一个普通 App 的依赖清单通常长这样：统计 SDK、崩溃上报、推送、广告联盟、热更新、分享、一键登录……每一个单独看都不大，加起来往往就是十几兆，还会在启动时初始化、占内存、申请权限。</p>
+
+    <p>雁浏览器里这些一个都没有：</p>
+
+    <ul>
+      <li><strong>没有广告 SDK</strong>：界面上没有开屏、没有 Banner、没有激励视频</li>
+      <li><strong>没有统计 SDK</strong>：不做行为埋点，不上报设备信息</li>
+      <li><strong>没有推送 SDK</strong>：不申请通知权限，不常驻后台</li>
+      <li><strong>没有热更新框架</strong>：版本更新走官网，用户自己决定升不升</li>
+    </ul>
+
+    <p>这不只是省体积，也省掉了一整类「应用在后台偷偷干活」的可能性。</p>
+
+    <h2>三、资源：能用矢量就不用位图</h2>
+
+    <p>APK 里另一块容易膨胀的是资源。常见的膨胀方式是：同一张图标为 mdpi、hdpi、xhdpi、xxhdpi、xxxhdpi 各存一份位图，一套图标就是五份文件。</p>
+
+    <p>做法很朴素：</p>
+
+    <ul>
+      <li>界面图标尽量用 <code>VectorDrawable</code>，一份矢量适配所有密度</li>
+      <li>必须用位图的（比如启动图、示例截图）只保留必要的一套，并且先压缩</li>
+      <li>不打包自定义字体，正文和界面统一用系统字体，省掉几兆的字体文件</li>
+      <li>不内置离线帮助文档、不内置示例页面，说明文字直接写在界面里</li>
+    </ul>
+
+    <h2>四、代码：小依赖能自己写就自己写</h2>
+
+    <p>安卓生态里很多「一行接入」的库，为了通用性会带进大量用不到的类和资源。对一个小应用来说，自己写几十行往往比引入一个库更划算。</p>
+
+    <p>再加上构建期的常规处理：</p>
+
+    <pre><code>// build.gradle（示意）
+android {
+    buildTypes {
+        release {
+            isMinifyEnabled = true      // R8 混淆 + 裁剪
+            isShrinkResources = true    // 移除未引用资源
+        }
+    }
+}</code></pre>
+
+    <p>R8 会把没有被引用到的类、方法裁掉，<code>shrinkResources</code> 再把没人用的资源删掉。这一步对「依赖装得多」的项目效果尤其明显——而我们本来就没装多少。</p>
+
+    <h2>五、体积账：省下来的到底是什么</h2>
+
+    <table>
+      <thead>
+        <tr><th>项目</th><th>常见做法</th><th>雁浏览器</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>浏览器内核</td><td>打包完整 Chromium（数十至上百 MB）</td><td>使用系统 WebView，0 额外体积</td></tr>
+        <tr><td>第三方 SDK</td><td>统计/广告/推送等，常见十几 MB</td><td>不接入，0</td></tr>
+        <tr><td>图标资源</td><td>五套密度位图</td><td>矢量为主，单套位图</td></tr>
+        <tr><td>字体</td><td>打包 1–3 套中文字体</td><td>使用系统字体</td></tr>
+        <tr><td>代码裁剪</td><td>常被关闭以便热修</td><td>R8 + 资源裁剪全开</td></tr>
+      </tbody>
+    </table>
+
+    <p>最后落到一个 695 KB 的 APK 上。它不是「功能残缺的壳」，多标签、书签、历史、下载管理、脚本扩展、页内查找、清除浏览数据这些都在，只是没有把不属于浏览器的部分装进来。</p>
+
+    <h2>六、轻的收益与代价</h2>
+
+    <p><strong>收益</strong>：下载快（695 KB 在弱网下也是几秒）、安装快、占用小、冷启动短；老设备、备用机、安卓虚拟机里也能跑得动。</p>
+
+    <p><strong>代价</strong>：</p>
+    <ul>
+      <li>渲染能力跟随系统 WebView，老系统上体验取决于系统版本</li>
+      <li>没有云同步、没有账号体系，数据只在本机</li>
+      <li>没有广告收入，也没有收费项，更新只能靠官网和 GitHub 分发</li>
+    </ul>
+
+    <p>这些取舍是否值得，取决于你要的是「一个内容入口」还是「一个打开就能查东西的工具」。雁浏览器选的是后者。</p>
+
+    <a class="cta" href="../index.html">
+      <b>下载雁浏览器 V1.4.1.0.96（695 KB）</b>
+      <span>Android 7.0+ · 官网直链 · SHA-256 可校验 · 无广告无捆绑</span>
+    </a>
+
+    <hr>
+    <p style="font-size:14px;color:var(--sub);margin:0;">相关阅读：<a href="no-feed-design.html">为什么我不给浏览器加信息流</a> · <a href="v141096-update.html">1.4.1.0.96 更新复盘</a></p>
+  </article>
+
+  <footer>
+    © 2026 雁浏览器 · <a href="../index.html">官网</a> · <a href="index.html">技术文章</a> · <a href="../privacy.html">隐私说明</a><br>
+    开发者 xyqapp（青天醉风）
+  </footer>
+</div>
+</body>
+</html>

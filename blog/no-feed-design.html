@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么我不给浏览器加信息流 · 雁浏览器</title>
+<meta name="description" content="手机浏览器变成内容分发入口之后，多出来的不只是安装包体积，还有被切碎的注意力。这是一次明确的产品拒绝：打开浏览器，只看到搜索框。">
+<link rel="canonical" href="https://xyqapp.github.io/blog/no-feed-design.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="雁浏览器">
+<meta property="og:title" content="为什么我不给浏览器加信息流">
+<meta property="og:description" content="浏览器的第一功能是打开网页，不是留住用户。">
+<meta property="og:url" content="https://xyqapp.github.io/blog/no-feed-design.html">
+<meta property="og:image" content="https://xyqapp.github.io/og.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="blog.css">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"为什么我不给浏览器加信息流","description":"浏览器的第一功能是打开网页，不是留住用户。一次关于信息流、开屏广告与注意力成本的产品取舍。","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"zh-CN","author":{"@type":"Person","name":"xyqapp"},"publisher":{"@type":"Organization","name":"雁浏览器"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xyqapp.github.io/blog/no-feed-design.html"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><img src="../icon.png" alt="雁浏览器图标">雁浏览器</span>
+    <span class="sp"></span>
+    <a href="index.html">全部文章</a>
+    <a href="../index.html">官网首页</a>
+  </div>
+
+  <article class="card">
+    <h1>为什么我不给浏览器加信息流</h1>
+    <p class="meta"><span>2026-12-13</span><span>雁浏览器开发笔记</span><span>约 1500 字</span></p>
+
+    <p>做这个决定的时候，我列过一张「要不要加」的清单，信息流排在第一行，后面跟着开屏广告、签到奖励、金币任务、热搜榜。最后全部划掉。</p>
+
+    <p>不是做不出来，是不想做。原因有三个，按重要性排：</p>
+
+    <h2>一、它改变了「打开浏览器」这件事</h2>
+
+    <p>以前打开浏览器，路径是很短的：点图标 → 光标落在地址栏 → 输入或者点收藏 → 网页出来。整个过程两秒，注意力只花在「我要查什么」上。</p>
+
+    <p>加了信息流之后，路径变成：点图标 → 等开屏广告（3–5 秒，还不能立刻跳过）→ 首页是一屏推荐内容 → 找到顶部那个小小的搜索框 → 才进入输入。你想查天气，先被塞了十条「你可能感兴趣」。</p>
+
+    <p>这不是速度问题，是打断问题。用户带着明确目的打开工具，工具却先要求他处理别的事。</p>
+
+    <blockquote>浏览器是通道，不是目的地。把通道做成目的地，短期数据会好看，长期是在消耗用户的耐心。</blockquote>
+
+    <h2>二、它带来一整套你并不需要的成本</h2>
+
+    <p>信息流不是一个页面那么简单，它背后是一整条链路：</p>
+
+    <ul>
+      <li><strong>体积</strong>：内容推荐模块、图片加载库、视频播放组件、埋点上报</li>
+      <li><strong>内存与耗电</strong>：预加载、图片缓存、后台刷新</li>
+      <li><strong>权限</strong>：为了「猜你喜欢」，往往要看设备标识、位置、已安装应用列表</li>
+      <li><strong>启动时间</strong>：冷启动时先拉一次推荐接口，网络不好就卡在白屏</li>
+    </ul>
+
+    <p>这些成本最终都落在用户手机上。而用户要的，只是打开一个网页。</p>
+
+    <h2>三、它几乎必然导向「用隐私换点击」</h2>
+
+    <p>推荐要做准，就要更多数据。真实项目里，这条路的终点通常是：读取设备信息、读取应用列表、记录浏览行为、跨应用追踪，然后把画像卖给广告主。</p>
+
+    <p>雁浏览器里没有这些：不接广告 SDK、不接统计 SDK、不申请通知权限、不做行为埋点。安装时系统列出的权限就是它实际用到的那些。网页浏览记录只存在本机，一键就能清空。</p>
+
+    <div class="note">这也是为什么这个应用能只有 695 KB：不做的功能，不需要的依赖，不申请的权限，都不会变成安装包里的字节。</div>
+
+    <h2>那收入怎么办？</h2>
+
+    <p>说实话：没有收入模型。免费下载、免费使用、没有会员、没有广告位、没有「解锁高级版」。分发靠官网和 GitHub，成本是域名和一点点时间。</p>
+
+    <p>这么做的前提是我把它当工具做，而不是当流量生意做。工具的目标是「用完就走」，生意的目标是「尽量别走」，这两件事没法同时优化。</p>
+
+    <h2>适合谁，不适合谁</h2>
+
+    <p><strong>适合</strong>：</p>
+    <ul>
+      <li>想要一个打开就能查东西的浏览器，不想先看广告</li>
+      <li>手机存储紧张、或者用老设备、备用机</li>
+      <li>在意权限和隐私，不希望浏览器读设备信息</li>
+      <li>需要多标签、书签、历史、下载管理、脚本扩展这些基础能力</li>
+    </ul>
+
+    <p><strong>不适合</strong>：</p>
+    <ul>
+      <li>需要云同步、账号体系、跨设备书签</li>
+      <li>需要内置视频会员、小说书架、小游戏中心</li>
+      <li>习惯在浏览器首页刷内容</li>
+    </ul>
+
+    <p>把不适合的场景写清楚，比在介绍页上堆形容词有用。</p>
+
+    <a class="cta" href="../index.html">
+      <b>下载雁浏览器 V1.4.1.0.96（695 KB）</b>
+      <span>Android 7.0+ · 无广告 · 无信息流 · 无捆绑 · 官网直链</span>
+    </a>
+
+    <hr>
+    <p style="font-size:14px;color:var(--sub);margin:0;">相关阅读：<a href="695kb-browser.html">695KB 的安卓浏览器，是怎么把包体压下来的</a> · <a href="v141096-update.html">1.4.1.0.96 更新复盘</a></p>
+  </article>
+
+  <footer>
+    © 2026 雁浏览器 · <a href="../index.html">官网</a> · <a href="index.html">技术文章</a> · <a href="../privacy.html">隐私说明</a><br>
+    开发者 xyqapp（青天醉风）
+  </footer>
+</div>
+</body>
+</html>

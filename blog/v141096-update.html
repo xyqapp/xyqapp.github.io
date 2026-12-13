@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.4.1.0.96 更新复盘：界面重做、资源嗅探预览、原生相机 · 雁浏览器</title>
+<meta name="description" content="雁浏览器 1.4.1.0.96 更新说明：整体界面重做、资源嗅探支持预览、网页请求摄像头改为调起系统原生相机、主页支持换壁纸、新增多个页面并修复大量问题。附官网下载与校验值。">
+<link rel="canonical" href="https://xyqapp.github.io/blog/v141096-update.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="雁浏览器">
+<meta property="og:title" content="1.4.1.0.96 更新复盘：界面重做、资源嗅探预览、原生相机">
+<meta property="og:description" content="一次大版本更新里的四件事：UI 重做、资源嗅探预览、原生相机、主页壁纸。">
+<meta property="og:url" content="https://xyqapp.github.io/blog/v141096-update.html">
+<meta property="og:image" content="https://xyqapp.github.io/og.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="blog.css">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"1.4.1.0.96 更新复盘：界面重做、资源嗅探预览、原生相机","description":"雁浏览器 1.4.1.0.96 更新说明与实现思路。","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"zh-CN","author":{"@type":"Person","name":"xyqapp"},"publisher":{"@type":"Organization","name":"雁浏览器"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xyqapp.github.io/blog/v141096-update.html"},"about":{"@type":"SoftwareApplication","name":"雁浏览器","operatingSystem":"Android 7.0+","softwareVersion":"1.4.1.0.96"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><img src="../icon.png" alt="雁浏览器图标">雁浏览器</span>
+    <span class="sp"></span>
+    <a href="index.html">全部文章</a>
+    <a href="../index.html">官网首页</a>
+  </div>
+
+  <article class="card">
+    <h1>1.4.1.0.96 更新复盘：界面重做、资源嗅探预览、原生相机</h1>
+    <p class="meta"><span>2026-12-13</span><span>版本更新</span><span>约 1600 字</span></p>
+
+    <p>这个版本是最近改动最大的一次：界面基本重画，补上了几个长期缺的能力，也修掉了一批积累下来的问题。安装包仍然是 <strong>711,274 字节（约 695 KB）</strong>，versionCode 238，Android 7.0 及以上。</p>
+
+    <h2>一、界面：整体重做，而不是换个颜色</h2>
+
+    <p>上一版的界面是「能用」的水平：控件位置合理，但层级平、留白紧、图标风格不统一。这次是整层重画：</p>
+
+    <ul>
+      <li>统一圆角、间距和字号阶梯，页面之间不再各写一套</li>
+      <li>图标全部换成同一套线性矢量图标，尺寸和线宽对齐</li>
+      <li>重构配色，浅色/深色两套主题都重新调过对比度</li>
+      <li>按钮、卡片、列表项统一交互反馈（按下、选中、禁用三种状态）</li>
+      <li>补全空状态、加载态、错误态——以前这些位置常常是一片空白</li>
+    </ul>
+
+    <p>顺带把主页也改了：支持自定义壁纸。可以从本地相册选图，选完直接压到合适尺寸存进应用私有目录，不占太多空间，也不上传到任何服务器。</p>
+
+    <h2>二、资源嗅探：从「能抓到」到「能看见」</h2>
+
+    <p>资源嗅探的原理不复杂：网页里的图片、音频、视频最终都要发请求，在 <code>WebViewClient</code> 的请求回调里观察这些请求，按 <code>Content-Type</code> 和扩展名过滤，就能列出这一页有哪些媒体资源。</p>
+
+    <pre><code>// 思路示意：观察页面发出的请求
+override fun shouldInterceptRequest(
+    view: WebView,
+    request: WebResourceRequest
+): WebResourceResponse? {
+    val url = request.url.toString()
+    val type = request.requestHeaders["Accept"] ?: ""
+    if (looksLikeMedia(url, type)) {
+        sniffed.add(url)   // 只记录，不阻断
+    }
+    return null           // 交回 WebView 正常加载
+}</code></pre>
+
+    <p>上一版的问题是：抓到了，只给一串链接。用户得先复制、再猜哪个是正片、再想办法打开。</p>
+
+    <p>这一版加了<strong>预览</strong>：列表里直接显示缩略图和类型标记，能播的先播一小段确认是不是要的那个，确认后再保存或复制直链。判断成本从「下载完才知道」前移到了「看一眼就知道」。</p>
+
+    <div class="note">嗅探只记录当前页面实际发出的请求，不主动探测、不解析加密内容、不上传任何 URL。</div>
+
+    <h2>三、摄像头：不在浏览器里开，交给系统相机</h2>
+
+    <p>网页调用摄像头（<code>getUserMedia</code>）是个麻烦事：一旦浏览器进程自己持有摄像头权限，就意味着任何页面理论上都能在你不知情时打开镜头。很多隐私事故就是这么来的。</p>
+
+    <p>这一版的做法是「不自己开」：页面请求拍照时，浏览器不直接接管摄像头，而是通过 <code>Intent</code> 调起系统相机应用——</p>
+
+    <pre><code>val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
+    putExtra(MediaStore.EXTRA_OUTPUT, photoUri)  // FileProvider 提供的 uri
+}
+startActivityForResult(intent, REQ_CAPTURE)</code></pre>
+
+    <p>这样有三个直接好处：</p>
+
+    <ul>
+      <li>镜头由系统相机打开，拍摄界面是系统级的，用户看得见、能取消</li>
+      <li>浏览器自身不需要常驻摄像头权限，减少一类被滥用的入口</li>
+      <li>拍出来的照片质量遵循系统相机，不受 WebView 采集能力限制</li>
+    </ul>
+
+    <p>文件通过 <code>FileProvider</code> 以临时授权的方式共享给相机应用，拍完立刻回传，浏览器只拿到这一张图，拿不到相册里其他内容。</p>
+
+    <h2>四、补页面 + 修 bug</h2>
+
+    <p>这一版还新增了几个一直缺的页面：设置项按功能重新分组（外观、隐私、下载、脚本、关于），下载管理补上「已完成/进行中」分区，历史记录支持按天聚合和关键词过滤，脚本扩展页补了启用开关和生效范围说明。</p>
+
+    <p>修掉的问题里，比较影响使用的几类：</p>
+
+    <ul>
+      <li>部分站点视频全屏后返回，页面残留黑块</li>
+      <li>切换深色主题后，某些弹窗文字与背景同色</li>
+      <li>下载大文件时退出应用，任务状态丢失</li>
+      <li>多标签数量较多时，标签栏滑动卡顿</li>
+      <li>页内查找在长页面上定位偏移</li>
+    </ul>
+
+    <h2>版本信息与校验</h2>
+
+    <table>
+      <tbody>
+        <tr><th>版本</th><td>1.4.1.0.96（versionCode 238）</td></tr>
+        <tr><th>文件大小</th><td>711,274 字节 / 695 KB</td></tr>
+        <tr><th>支持系统</th><td>Android 7.0 及以上</td></tr>
+        <tr><th>更新时间</th><td>2026-12-13</td></tr>
+        <tr><th>SHA-256</th><td style="word-break:break-all;">903f99bd1ef738ae88e99958de904bca7fca373d2ef555c5b372a9add33c153c</td></tr>
+      </tbody>
+    </table>
+
+    <p>升级方式：直接下载覆盖安装即可，书签、历史、设置都会保留。安装时系统提示「未知来源应用」属正常现象，临时允许一次就能装完。</p>
+
+    <a class="cta" href="../index.html">
+      <b>下载雁浏览器 V1.4.1.0.96</b>
+      <span>695 KB · Android 7.0+ · 官网直链 · SHA-256 可校验</span>
+    </a>
+
+    <hr>
+    <p style="font-size:14px;color:var(--sub);margin:0;">相关阅读：<a href="695kb-browser.html">695KB 的安卓浏览器，是怎么把包体压下来的</a> · <a href="no-feed-design.html">为什么我不给浏览器加信息流</a></p>
+  </article>
+
+  <footer>
+    © 2026 雁浏览器 · <a href="../index.html">官网</a> · <a href="index.html">技术文章</a> · <a href="../changelog.html">更新日志</a><br>
+    开发者 xyqapp（青天醉风）
+  </footer>
+</div>
+</body>
+</html>

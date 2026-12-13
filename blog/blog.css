@@ -1,0 +1,91 @@
+:root{
+  --bg:#f4f7fc;--card:#ffffff;--text:#1b2733;--sub:#6b7a8c;--line:#e9eff8;
+  --accent:#2563eb;--accent-soft:rgba(37,99,235,.06);--code-bg:#f5f8fd;
+  --card-border:rgba(255,255,255,.75);
+  --shadow:0 2px 4px rgba(16,32,64,.04),0 12px 32px rgba(16,32,64,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0e131a;--card:#151d27;--text:#e8eef6;--sub:#8b9aac;--line:#232d3a;
+  --accent:#5b93f8;--accent-soft:rgba(91,147,248,.11);--code-bg:#0b1420;
+  --card-border:rgba(255,255,255,.05);
+  --shadow:0 2px 4px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;padding:28px 16px 56px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.85;font-size:16px;
+  min-height:100vh;
+}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(72px);pointer-events:none;z-index:0;}
+body::before{width:420px;height:420px;background:#8ab4ff;opacity:.42;top:-170px;left:-130px;}
+body::after{width:470px;height:470px;background:#a9d3ff;opacity:.36;bottom:-210px;right:-160px;}
+:root[data-theme="dark"] body::before{background:#1c3b6d;opacity:.5;}
+:root[data-theme="dark"] body::after{background:#12325c;opacity:.45;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{position:relative;z-index:1;max-width:780px;margin:0 auto;}
+.topbar{display:flex;align-items:center;gap:14px;margin:0 4px 18px;font-size:13.5px;color:var(--sub);}
+.topbar .brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:700;font-size:15px;}
+.topbar .brand img{width:24px;height:24px;border-radius:7px;}
+.topbar .sp{flex:1;}
+.topbar a{color:var(--sub);}
+.topbar a:hover{color:var(--accent);}
+.card{
+  background:var(--card);border:1px solid var(--card-border);border-radius:22px;
+  box-shadow:var(--shadow);padding:38px 42px 34px;
+}
+@media (max-width:640px){
+  body{padding:18px 12px 40px;font-size:15.5px;}
+  .card{padding:24px 20px 22px;border-radius:18px;}
+}
+h1{font-size:29px;line-height:1.35;margin:0 0 10px;letter-spacing:-.4px;}
+@media (max-width:640px){h1{font-size:23px;}}
+.meta{color:var(--sub);font-size:13px;margin:0 0 26px;padding-bottom:20px;border-bottom:1px solid var(--line);}
+.meta span{margin-right:14px;white-space:nowrap;}
+h2{font-size:20px;margin:38px 0 12px;letter-spacing:-.2px;}
+h3{font-size:17px;margin:26px 0 8px;}
+p{margin:0 0 16px;}
+ul,ol{margin:0 0 16px;padding-left:22px;}
+li{margin:6px 0;}
+strong{font-weight:700;}
+code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;
+  background:var(--accent-soft);padding:2px 5px;border-radius:5px;
+}
+pre{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;overflow:auto;margin:0 0 18px;
+}
+pre code{background:none;padding:0;font-size:13px;line-height:1.7;}
+blockquote{
+  margin:0 0 18px;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--sub);
+}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px;}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;}
+th{background:var(--accent-soft);font-weight:600;}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0;}
+.note{
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:12px 16px;border-radius:0 10px 10px 0;color:var(--sub);font-size:14px;margin:0 0 18px;
+}
+.cta{
+  display:block;margin:30px 0 6px;padding:18px 20px;border-radius:14px;
+  border:1px solid var(--line);background:var(--accent-soft);
+}
+.cta b{display:block;font-size:16px;margin-bottom:4px;}
+.cta span{color:var(--sub);font-size:13.5px;}
+footer{margin:24px 4px 0;color:var(--sub);font-size:12.5px;text-align:center;line-height:2;}
+footer a{color:var(--sub);}
+footer a:hover{color:var(--accent);}
+/* 列表页 */
+.postlist{list-style:none;padding:0;margin:0;}
+.postlist li{margin:0 0 16px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;transition:border-color .16s ease,transform .16s ease;}
+.postlist li:hover{border-color:var(--accent);transform:translateY(-1px);}
+.postlist h2{font-size:17px;margin:0 0 6px;}
+.postlist h2 a{color:var(--text);}
+.postlist h2 a:hover{color:var(--accent);text-decoration:none;}
+.postlist p{margin:0;color:var(--sub);font-size:14px;}
+.postlist time{display:block;color:var(--sub);font-size:12.5px;margin-top:8px;}
