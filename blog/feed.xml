@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>雁浏览器 · 技术文章</title>
+  <subtitle>695KB 的安卓浏览器是怎么做的：包体、产品取舍与版本复盘</subtitle>
+  <link href="https://xyqapp.github.io/blog/feed.xml" rel="self"/>
+  <link href="https://xyqapp.github.io/blog/"/>
+  <id>https://xyqapp.github.io/blog/</id>
+  <updated>2026-12-13T12:00:00+08:00</updated>
+  <author>
+    <name>xyqapp</name>
+    <uri>https://xyqapp.github.io/</uri>
+  </author>
+  <entry>
+    <title>695KB 的安卓浏览器，是怎么把包体压下来的</title>
+    <link href="https://xyqapp.github.io/blog/695kb-browser.html"/>
+    <id>https://xyqapp.github.io/blog/695kb-browser.html</id>
+    <published>2026-12-13T12:00:00+08:00</published>
+    <updated>2026-12-13T12:00:00+08:00</updated>
+    <summary>不打包内核、不接第三方 SDK、资源与代码逐项裁剪：一个 711,274 字节的安卓浏览器包体是怎么构成的，以及每一处精简付出的代价。</summary>
+  </entry>
+  <entry>
+    <title>为什么我不给浏览器加信息流</title>
+    <link href="https://xyqapp.github.io/blog/no-feed-design.html"/>
+    <id>https://xyqapp.github.io/blog/no-feed-design.html</id>
+    <published>2026-12-13T12:00:00+08:00</published>
+    <updated>2026-12-13T12:00:00+08:00</updated>
+    <summary>浏览器变成内容分发入口之后，多出来的不只是安装包体积，还有被切碎的注意力。一次明确的产品拒绝。</summary>
+  </entry>
+  <entry>
+    <title>1.4.1.0.96 更新复盘：界面重做、资源嗅探预览、原生相机</title>
+    <link href="https://xyqapp.github.io/blog/v141096-update.html"/>
+    <id>https://xyqapp.github.io/blog/v141096-update.html</id>
+    <published>2026-12-13T12:00:00+08:00</published>
+    <updated>2026-12-13T12:00:00+08:00</updated>
+    <summary>这次更新改了什么、为什么这么改：UI 重做、资源嗅探支持预览、网页请求摄像头改为调起系统相机、主页支持换壁纸。</summary>
+  </entry>
+</feed>
