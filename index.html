@@ -199,6 +199,11 @@
   .links{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;}
   .links a{color:var(--accent);text-decoration:none;margin:0 11px;display:inline-block;}
   .links a:hover{text-decoration:underline;}
+  .notelist{list-style:none;padding:0;margin:8px 0 16px;}
+  .notelist li{margin:0;}
+  .notelist a{display:block;padding:10px 13px;margin-bottom:9px;border:1px solid var(--line);border-radius:11px;font-size:13.5px;line-height:1.55;color:var(--text);text-decoration:none;transition:border-color .16s ease,color .16s ease,background .16s ease;}
+  .notelist a:hover{border-color:rgba(37,99,235,.28);background:var(--accent-soft);color:var(--accent);text-decoration:none;}
+  .notelist .more{border-style:dashed;color:var(--sub);font-size:12.5px;text-align:center;}
 
   footer{margin-top:16px;font-size:11.5px;color:var(--sub);opacity:.85;line-height:1.7;}
   .flink{display:inline-block;margin-top:7px;font-size:11.5px;color:var(--sub);opacity:.85;text-decoration:none;letter-spacing:.3px;}
@@ -766,12 +771,12 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
 
     <details class="fold" data-reveal>
       <summary><span class="dico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg></span><span>开发笔记</span><span class="arrow"></span></summary>
-      <p class="links" style="border-top:0;margin:6px 0 14px;padding-top:0;text-align:left">
-        <a href="blog/695kb-browser.html">695KB 的安卓浏览器，是怎么把包体压下来的</a>
-        <a href="blog/no-feed-design.html">为什么我不给浏览器加信息流</a>
-        <a href="blog/v141096-update.html">1.4.1.0.96 更新复盘：界面重做与资源嗅探预览</a>
-        <a href="blog/">全部文章 →</a>
-      </p>
+      <ul class="notelist">
+        <li><a href="blog/695kb-browser.html">695KB 的安卓浏览器，是怎么把包体压下来的</a></li>
+        <li><a href="blog/no-feed-design.html">为什么我不给浏览器加信息流</a></li>
+        <li><a href="blog/v141096-update.html">1.4.1.0.96 更新复盘：界面重做、资源嗅探预览</a></li>
+        <li><a class="more" href="blog/">查看全部 3 篇文章 →</a></li>
+      </ul>
     </details>
 
     <p class="links" data-reveal>
