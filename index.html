@@ -542,10 +542,10 @@
   "image": "https://xyqapp.github.io/og.png",
   "screenshot": [
     "https://xyqapp.github.io/screen-home.jpg",
-    "https://xyqapp.github.io/screen-menu.jpg",
-    "https://xyqapp.github.io/screen-settings.jpg",
-    "https://xyqapp.github.io/screen-language.jpg",
-    "https://xyqapp.github.io/screen-welcome.jpg"
+    "https://xyqapp.github.io/screen-more.jpg",
+    "https://xyqapp.github.io/screen-browse.jpg",
+    "https://xyqapp.github.io/screen-sniffer.jpg",
+    "https://xyqapp.github.io/screen-account.jpg"
   ],
   "downloadUrl": "https://github.com/xyqapp/yan-browser/releases/download/v1.4.1.0.140/YanBrowser_V1.4.1.0.140.apk",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
@@ -663,11 +663,11 @@
     <section class="sec">
       <h2 data-i18n="shotTitle">界面预览</h2>
       <div class="shots">
-        <figure class="shot" data-reveal><img src="screen-home.jpg" alt="雁浏览器主页" decoding="sync" width="600" height="1335"><span data-i18n="sh1">主页 · 搜索、多引擎与快捷入口</span></figure>
-        <figure class="shot" data-reveal><img src="screen-menu.jpg" alt="雁浏览器常用功能" decoding="sync" width="600" height="1335"><span data-i18n="sh2">常用功能 · 收藏、历史、下载、标签页、脚本拓展</span></figure>
-        <figure class="shot" data-reveal><img src="screen-settings.jpg" alt="雁浏览器设置页" decoding="sync" width="600" height="1335"><span data-i18n="sh3">设置 · 语言、外观、隐私与性能</span></figure>
-        <figure class="shot" data-reveal><img src="screen-language.jpg" alt="雁浏览器语言选择" decoding="sync" width="600" height="1335"><span data-i18n="sh4">首次启动 · 选择界面语言</span></figure>
-        <figure class="shot" data-reveal><img src="screen-welcome.jpg" alt="雁浏览器欢迎页" decoding="sync" width="600" height="1335"><span data-i18n="sh5">欢迎页 · 轻量纯净的浏览体验</span></figure>
+        <figure class="shot" data-reveal><img src="screen-home.jpg" alt="雁浏览器主页" decoding="sync" width="600" height="1335"><span data-i18n="sh1">主页 · 极简搜索与快捷入口</span></figure>
+        <figure class="shot" data-reveal><img src="screen-more.jpg" alt="雁浏览器更多页" decoding="sync" width="600" height="1335"><span data-i18n="sh2">更多 · 收藏、历史、下载、脚本与常用服务</span></figure>
+        <figure class="shot" data-reveal><img src="screen-browse.jpg" alt="雁浏览器网页浏览界面" decoding="sync" width="600" height="1335"><span data-i18n="sh3">浏览 · 地址栏、标签页与底部工具栏</span></figure>
+        <figure class="shot" data-reveal><img src="screen-sniffer.jpg" alt="雁浏览器资源嗅探界面" decoding="sync" width="600" height="1335"><span data-i18n="sh4">资源嗅探 · 一键筛选并下载图片与视频</span></figure>
+        <figure class="shot" data-reveal><img src="screen-account.jpg" alt="雁浏览器账号登录界面" decoding="sync" width="600" height="1335"><span data-i18n="sh5">账号 · 邮箱验证码登录，无需手机号</span></figure>
       </div>
       <p class="shotnote"><span class="m" data-i18n="shotNote">左右滑动查看更多，点图片可放大</span><span class="d" data-i18n="shotNoteD">界面截图，点图片可放大查看</span></p>
     </section>
@@ -831,9 +831,9 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       f6t:'多语言', f6d:'支持简体中文、繁體中文与 English',
       installTitle:'安装步骤',
       shotTitle:'界面预览', shotNote:'左右滑动查看更多，点图片可放大', shotNoteD:'界面截图，点图片可放大查看',
-      sh1:'主页 · 搜索、多引擎与快捷入口', sh2:'常用功能 · 收藏、历史、下载、标签页、脚本拓展',
-      sh3:'设置 · 语言、外观、隐私与性能', sh4:'首次启动 · 选择界面语言',
-      sh5:'欢迎页 · 轻量纯净的浏览体验',
+      sh1:'主页 · 极简搜索与快捷入口', sh2:'更多 · 收藏、历史、下载、脚本与常用服务',
+      sh3:'浏览 · 地址栏、标签页与底部工具栏', sh4:'资源嗅探 · 一键筛选并下载图片与视频',
+      sh5:'账号 · 邮箱验证码登录，无需手机号',
       s1t:'下载安装包', s1d:'点上方下载按钮，或用手机扫描二维码',
       s2t:'允许安装', s2d:'在系统设置里临时允许「安装未知来源应用」',
       s3t:'完成安装', s3d:'回到桌面打开雁浏览器即可使用',
@@ -892,9 +892,9 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       f6t:'Multi-language', f6d:'Simplified Chinese, Traditional Chinese and English',
       installTitle:'How to install',
       shotTitle:'Screenshots', shotNote:'Swipe to see more, tap to enlarge', shotNoteD:'Tap a screenshot to enlarge',
-      sh1:'Home · search, engine switch and shortcuts', sh2:'Quick actions · bookmarks, history, downloads, tabs, scripts',
-      sh3:'Settings · language, appearance, privacy, performance', sh4:'First launch · choose your language',
-      sh5:'Welcome · a clean, lightweight experience',
+      sh1:'Home · simple search and quick actions', sh2:'More · bookmarks, history, downloads, scripts and services',
+      sh3:'Browsing · address bar, tabs and bottom toolbar', sh4:'Media sniffer · pick and save images and videos',
+      sh5:'Account · email sign-in, no phone number needed',
       s1t:'Get the APK', s1d:'Tap the button above, or scan the QR code with your phone',
       s2t:'Allow installation', s2d:'Temporarily allow "Install unknown apps" in system settings',
       s3t:'Install and open', s3d:'Return to the home screen and open Yan Browser',
