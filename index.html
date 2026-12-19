@@ -643,6 +643,7 @@
     <div class="stats">
       <span><b id="updDate">2026-12-19</b><i data-i18n="statUpd">更新时间</i></span>
       <span><b id="statSizeVal">895 KB</b><i data-i18n="statSize">安装包</i></span>
+      <span><b id="statDlVal">318</b><i data-i18n="statDl">累计下载</i></span>
     </div>
       </div>
     </div>
@@ -821,7 +822,7 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       name:'雁浏览器',
       intro:'轻量级安卓手机浏览器，安装包仅 {size}，启动快、占用低，免费下载。',
       dl:'下载 APK', copyShort:'复制', dlShort:'下载', latest:'最新版本', copy:'复制下载链接', scan:'手机扫码直接下载',
-      statUpd:'更新时间', statSize:'安装包', featTitle:'核心特性',
+      statUpd:'更新时间', statSize:'安装包', statDl:'累计下载', featTitle:'核心特性',
       f1t:'极速轻量', f1d:'{size} 安装包，冷启动与切页都很快',
       f2t:'资源嗅探', f2d:'自动识别网页音视频，一键下载到本地',
       f3t:'扫一扫解析', f3d:'扫描二维码直接取出链接并打开',
@@ -882,7 +883,7 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       name:'Yan Browser',
       intro:'A lightweight Android browser. Only {size}, quick to launch and light on memory. Free download.',
       dl:'Download APK', copyShort:'Copy', dlShort:'Download', latest:'Latest', copy:'Copy link', scan:'Scan to download',
-      statUpd:'Updated', statSize:'APK size', featTitle:'Features',
+      statUpd:'Updated', statSize:'APK size', statDl:'Downloads', featTitle:'Features',
       f1t:'Blazing fast', f1d:'{size} package, instant launch and smooth tab switching',
       f2t:'Media sniffer', f2d:'Detects audio and video on pages, one tap to save',
       f3t:'QR scanning', f3d:'Scan a code and open the link right away',
@@ -1177,7 +1178,16 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
   }
 
   /* ---------- 动态版本信息（失败保留静态兜底，结果缓存 1 小时） ---------- */
-  var CACHE_KEY = 'yan_rel_v3';
+  var CACHE_KEY = 'yan_rel_v4';
+  var DL_ANDROID = 0, DL_PC = 0;
+  function updateDlStat(){
+    if (DL_ANDROID <= 0) return;
+    var el = document.getElementById('statDlVal');
+    if (!el) return;
+    var n = DL_ANDROID + DL_PC;
+    el.textContent = n.toLocaleString('en-US');
+    el.title = 'Android ' + DL_ANDROID + (DL_PC ? ' + Windows ' + DL_PC : '');
+  }
   function fmtDate(iso){
     if (!iso) return '';
     var d = new Date(iso);
@@ -1220,10 +1230,11 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
   function writeCache(list){
     try{
       var slim = [];
-      for (var i = 0; i < list.length && i < 10; i++){
+      for (var i = 0; i < list.length && i < 100; i++){
         var r0 = list[i], as = [], j;
         for (j = 0; j < (r0.assets || []).length; j++){
-          as.push({name: r0.assets[j].name, browser_download_url: r0.assets[j].browser_download_url});
+          as.push({name: r0.assets[j].name, browser_download_url: r0.assets[j].browser_download_url,
+                   download_count: r0.assets[j].download_count || 0});
         }
         slim.push({name: r0.name, tag_name: r0.tag_name, published_at: r0.published_at,
                    created_at: r0.created_at, html_url: r0.html_url, assets: as});
@@ -1273,11 +1284,20 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
     }
     var box = document.getElementById('histList');
     var html = '';
-    for (var k = 0; k < list.length; k++){
+    for (var k = 0; k < list.length && k < 10; k++){
       var r0 = list[k];
       html += '<div><span>' + verOf(r0) + '</span><a href="' + r0.html_url + '">' + fmtDate(r0.published_at || r0.created_at) + '</a></div>';
     }
     if (box) box.innerHTML = html;
+    var dl = 0, d, da, e;
+    for (d = 0; d < list.length; d++){
+      da = list[d].assets || [];
+      for (e = 0; e < da.length; e++){
+        if (typeof da[e].download_count === 'number') dl += da[e].download_count;
+      }
+    }
+    DL_ANDROID = dl;
+    updateDlStat();
   }
   function loadReleases(){
     var cached = readCache();
@@ -1285,7 +1305,7 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
     if (!window.fetch) return;
     var ctrl = null, opt = {};
     try { ctrl = new AbortController(); opt.signal = ctrl.signal; setTimeout(function(){ ctrl.abort(); }, 8000); } catch(e){}
-    fetch('https://api.github.com/repos/xyqapp/yan-browser/releases?per_page=10', opt)
+    fetch('https://api.github.com/repos/xyqapp/yan-browser/releases?per_page=100', opt)
       .then(function(r){ return r.json(); })
       .then(function(list){
         if (!list || !list.length) return;
@@ -1298,6 +1318,34 @@ Get-FileHash ".\YanBrowser_Setup_V1.0.0.1.exe" -Algorithm SHA256</code></div>
       ['catch'](function(){});
   }
   loadReleases();
+  function loadPcDl(){
+    var CK = 'yan_pc_dl_v1';
+    try{
+      var s = localStorage.getItem(CK);
+      if (s){
+        var o = JSON.parse(s);
+        if (o && o.t && typeof o.n === 'number' && Date.now() - o.t < 300000){
+          DL_PC = o.n; updateDlStat(); return;
+        }
+      }
+    }catch(e){}
+    if (!window.fetch) return;
+    fetch('https://api.github.com/repos/xyqapp/yan-browser-pc/releases?per_page=10')
+      .then(function(r){ return r.json(); })
+      .then(function(list){
+        if (!list || !list.length || list.message) return;
+        var n = 0, i, as, j;
+        for (i = 0; i < list.length; i++){
+          as = list[i].assets || [];
+          for (j = 0; j < as.length; j++){ if (typeof as[j].download_count === 'number') n += as[j].download_count; }
+        }
+        DL_PC = n;
+        try { localStorage.setItem(CK, JSON.stringify({t: Date.now(), n: n})); } catch(e){}
+        updateDlStat();
+      })
+      ['catch'](function(){});
+  }
+  loadPcDl();
 
   applyLang(lang);
 })();
