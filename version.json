@@ -1,1 +1,1 @@
-{"url":"https://xyqapp.github.io/apk/yan-1.4.1.0.175.apk","sha256":"666a1021af4c1c10b373e23eca0ef3e9d857e999738f83f432940527acbe429d","size":725971,"notes":"下载支持 12 线程连接，实测中国电信 4G 下载速度可达 35MB/s；修复大量已知 bug；精简安装包体积；优化部分 UI；完善广告拦截机制；提升使用体验","versionName":"1.4.1.0.175"}
+{"url":"https://xyqapp.github.io/apk/yan-1.4.1.0.176.apk","sha256":"a32bdfb1b3dd99b2a00c192012f1f75c38daaa77e28906491cb4b1a656a7d8c5","size":730067,"notes":"修复点击搜索框时页面闪烁：切换主页/搜索页时先把共享样式内联到页面再渲染，避免样式加载前短暂露出无样式内容与搜索框跳动。","versionName":"1.4.1.0.176"}

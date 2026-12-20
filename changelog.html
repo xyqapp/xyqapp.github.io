@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>雁浏览器更新日志 - 版本历史与每次改动</title>
-<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.175 下载支持 12 线程连接，实测中国电信 4G 下载速度可达 35MB/s，以及更早版本的全部改动。">
+<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.176 修复点击搜索框时页面闪烁：切换主页/搜索页时先把共享样式内联到页面再渲染，避免样式加…，以及更早版本的全部改动。">
 <link rel="canonical" href="https://xyqapp.github.io/changelog.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="雁浏览器更新日志 - 版本历史与每次改动">
-<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.175，雁浏览器每个版本改了什么，一页看完。">
+<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.176，雁浏览器每个版本改了什么，一页看完。">
 <meta property="og:url" content="https://xyqapp.github.io/changelog.html">
 <meta property="og:image" content="https://xyqapp.github.io/og.png">
 <meta name="theme-color" content="#2563eb">
@@ -83,7 +83,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <p class="lead">每个版本改了什么，按时间倒序排。安装包始终指向最新版，老版本只做记录。</p>
 
   <div class="rel">
-    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.175.apk">下载最新版 709 KB</a>
+    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.176.apk">下载最新版 713 KB</a>
     <a href="/">官网首页</a>
     <a href="about.html">开发故事</a>
     <a href="https://github.com/xyqapp/yan-browser/releases">全部发布页</a>
@@ -92,7 +92,16 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <ul class="route">
 
     <li>
-      <div class="ver"><b>V1.4.1.0.175</b><span class="tag">最新</span><span class="date">2026-12-20</span></div>
+      <div class="ver"><b>V1.4.1.0.176</b><span class="tag">最新</span><span class="date">2026-12-20</span></div>
+      <p class="note">修复点击搜索框时页面闪烁：切换主页/搜索页时先把共享样式内联到页面再渲染，避免样式加载前短暂露出无样式内容与搜索框跳动。</p>
+      <ul class="ch">
+
+        <li>安装包 730,067 字节（713 KB），versionCode 318</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>V1.4.1.0.175</b><span class="date">2026-12-20</span></div>
       <p class="note">下载支持 12 线程连接，实测中国电信 4G 下载速度可达 35MB/s</p>
       <ul class="ch">
         <li>修复大量已知 bug</li>
