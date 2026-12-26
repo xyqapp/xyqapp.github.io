@@ -1,1 +1,1 @@
-{"url":"https://xyqapp.github.io/apk/yan-1.4.1.0.176.apk","sha256":"a32bdfb1b3dd99b2a00c192012f1f75c38daaa77e28906491cb4b1a656a7d8c5","size":730067,"notes":"修复点击搜索框时页面闪烁：切换主页/搜索页时先把共享样式内联到页面再渲染，避免样式加载前短暂露出无样式内容与搜索框跳动。","versionName":"1.4.1.0.176"}
+{"url":"https://xyqapp.github.io/apk/yan-1.4.1.0.196.apk","sha256":"b6d9123ed76c9da02b0195d78734cbb813096f1b281b1ac2e567c4dbfaaa71d5","size":738189,"notes":"播放器与图片查看器全新改版：采用新版白卡界面与深色模式；播放器新增 0.5x–2.0x 倍速播放、快退/快进 10 秒、静音开关，并支持视频与图片一键保存到系统图库","versionName":"1.4.1.0.196"}
