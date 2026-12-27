@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>雁浏览器更新日志 - 版本历史与每次改动</title>
-<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.228 扩展中心改为服务器托管：扩展目录与脚本由官网按需下发，新增或下架扩展无需更新 APK，以及更早版本的全部改动。">
+<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.231 扩展中心彻底改为服务器托管：APK 不再内置扩展与离线兜底，所有扩展目录与脚本仅从服…，以及更早版本的全部改动。">
 <link rel="canonical" href="https://xyqapp.github.io/changelog.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="雁浏览器更新日志 - 版本历史与每次改动">
-<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.228，雁浏览器每个版本改了什么，一页看完。">
+<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.231，雁浏览器每个版本改了什么，一页看完。">
 <meta property="og:url" content="https://xyqapp.github.io/changelog.html">
 <meta property="og:image" content="https://xyqapp.github.io/og.png">
 <meta name="theme-color" content="#2563eb">
@@ -83,7 +83,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <p class="lead">每个版本改了什么，按时间倒序排。安装包始终指向最新版，老版本只做记录。</p>
 
   <div class="rel">
-    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.228.apk">下载最新版 993 KB</a>
+    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.231.apk">下载最新版 945 KB</a>
     <a href="/">官网首页</a>
     <a href="about.html">开发故事</a>
     <a href="https://github.com/xyqapp/yan-browser/releases">全部发布页</a>
@@ -92,7 +92,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <ul class="route">
 
     <li>
-      <div class="ver"><b>V1.4.1.0.228</b><span class="tag">最新</span><span class="date">2026-12-27</span></div>
+      <div class="ver"><b>V1.4.1.0.231</b><span class="tag">最新</span><span class="date">2026-12-27</span></div>
+      <p class="note">扩展中心彻底改为服务器托管：APK 不再内置扩展与离线兜底，所有扩展目录与脚本仅从服务器同步下载并校验 SHA-256。</p>
+      <ul class="ch">
+        <li>扩展中心新增更新提示：服务器上的扩展版本或脚本更新后，已安装扩展的卡片与详情页会显示「更新」按钮，点击即可重新下载并保留启用状态。</li>
+        <li>精简安装包体积：移除未使用的性能分析初始化组件，将主页、搜索、标签页、更多页的公共脚本抽为共享文件，功能与界面保持不变，安装包降至 945 KB。</li>
+        <li>安装包 967,997 字节（945 KB），versionCode 373</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>V1.4.1.0.228</b><span class="date">2026-12-27</span></div>
       <p class="note">扩展中心改为服务器托管：扩展目录与脚本由官网按需下发，新增或下架扩展无需更新 APK</p>
       <ul class="ch">
         <li>扩展中心内置视频倍速、网页净化、网页解锁、网页翻译，打开自动同步目录，获取时下载脚本并校验 SHA-256</li>
@@ -231,7 +241,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   </ul>
 
   <h2>关于版本号</h2>
-  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 370）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
+  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 373）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
   <p>早期发布页的标签曾写作 <code>v1.4.00.0</code>，为了让 <code>v1.4.0.0.111</code> 排序正确，已统一改回 <code>v1.4.0.0</code>，安装包内容没有变化。</p>
 
   <h2>更新是怎么下发的</h2>
