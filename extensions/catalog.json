@@ -78,7 +78,7 @@
       "icon": "translate",
       "tone": "translate",
       "cat": "tool",
-      "ver": "1.0",
+      "ver": "1.1",
       "perms": [
         "web",
         "net"
@@ -93,9 +93,9 @@
         "tw": "右下角「譯」按鈕一鍵雙語對照翻譯，自動辨識中文 / English，可再次點擊恢復原文。",
         "en": "One-tap bilingual translation with the floating button; tap it again to restore the page."
       },
-      "size": "5 KB",
+      "size": "7 KB",
       "file": "translate.js",
-      "sha256": "58c1517eb6dff386d03af6f72dbd803dff22cab0390ed2992e7f84ea58d7ec05"
+      "sha256": "2541af87e801a562f564a8c6584f13f3cdf636db4ec63309e73d00023a2d9604"
     }
   ]
 }
