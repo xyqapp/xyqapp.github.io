@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>雁浏览器更新日志 - 版本历史与每次改动</title>
-<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.231 扩展中心彻底改为服务器托管：APK 不再内置扩展与离线兜底，所有扩展目录与脚本仅从服…，以及更早版本的全部改动。">
+<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.250 内置播放器支持接管网页视频：倍速、手势调节亮度与音量、横竖屏切换、下载与保存到图库、…，以及更早版本的全部改动。">
 <link rel="canonical" href="https://xyqapp.github.io/changelog.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="雁浏览器更新日志 - 版本历史与每次改动">
-<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.231，雁浏览器每个版本改了什么，一页看完。">
+<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.250，雁浏览器每个版本改了什么，一页看完。">
 <meta property="og:url" content="https://xyqapp.github.io/changelog.html">
 <meta property="og:image" content="https://xyqapp.github.io/og.png">
 <meta name="theme-color" content="#2563eb">
@@ -83,7 +83,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <p class="lead">每个版本改了什么，按时间倒序排。安装包始终指向最新版，老版本只做记录。</p>
 
   <div class="rel">
-    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.231.apk">下载最新版 945 KB</a>
+    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.250.apk">下载最新版 933 KB</a>
     <a href="/">官网首页</a>
     <a href="about.html">开发故事</a>
     <a href="https://github.com/xyqapp/yan-browser/releases">全部发布页</a>
@@ -92,7 +92,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <ul class="route">
 
     <li>
-      <div class="ver"><b>V1.4.1.0.231</b><span class="tag">最新</span><span class="date">2026-12-27</span></div>
+      <div class="ver"><b>V1.4.1.0.250</b><span class="tag">最新</span><span class="date">2026-12-31</span></div>
+      <p class="note">内置播放器支持接管网页视频：倍速、手势调节亮度与音量、横竖屏切换、下载与保存到图库、断点续播，并优化播放流畅度。</p>
+      <ul class="ch">
+        <li>资源嗅探支持视频与图片分类，m3u8/m3u 流媒体自动下载分片并转换为可播放 MP4，下载管理显示真实视频缩略图。</li>
+        <li>广告拦截改用开源 Ghostery 规则引擎与 EasyList、EasyList China 规则集，提高百度、必应、搜狗等站点拦截率；拦截胶囊显示约 1.9 秒后自动收起。</li>
+        <li>下载连接数上限提升至 48（默认 48），支持拖动进度条设置；服务器限制并发时按可用连接自适应，不退化为单线程。</li>
+        <li>标签页上限提升至 50、历史记录上限提升至 1000；HTTP 网站仅在地址栏显示感叹号，不再弹出明文连接提醒。</li>
+        <li>更多页“新功能介绍”改为介绍资源嗅探、内置播放器、广告拦截；移除全部自研安全策略解决误报篡改，精简安装包体积至约 933 KB。</li>
+        <li>安装包 955,716 字节（933 KB），versionCode 392</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>V1.4.1.0.231</b><span class="date">2026-12-27</span></div>
       <p class="note">扩展中心彻底改为服务器托管：APK 不再内置扩展与离线兜底，所有扩展目录与脚本仅从服务器同步下载并校验 SHA-256。</p>
       <ul class="ch">
         <li>扩展中心新增更新提示：服务器上的扩展版本或脚本更新后，已安装扩展的卡片与详情页会显示「更新」按钮，点击即可重新下载并保留启用状态。</li>
@@ -241,7 +254,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   </ul>
 
   <h2>关于版本号</h2>
-  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 373）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
+  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 392）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
   <p>早期发布页的标签曾写作 <code>v1.4.00.0</code>，为了让 <code>v1.4.0.0.111</code> 排序正确，已统一改回 <code>v1.4.0.0</code>，安装包内容没有变化。</p>
 
   <h2>更新是怎么下发的</h2>
