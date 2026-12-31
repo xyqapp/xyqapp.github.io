@@ -1,30 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-31",
   "extensions": [
-    {
-      "id": "speed",
-      "icon": "speed",
-      "tone": "speed",
-      "cat": "media",
-      "ver": "1.0",
-      "perms": [
-        "web"
-      ],
-      "name": {
-        "zh": "视频倍速",
-        "tw": "影片倍速",
-        "en": "Video Speed"
-      },
-      "desc": {
-        "zh": "视频旁显示倍速按钮，轻点即可在 1x / 1.25x / 1.5x / 2x 之间切换。",
-        "tw": "影片旁顯示倍速按鈕，輕點即可在 1x / 1.25x / 1.5x / 2x 之間切換。",
-        "en": "Adds a speed chip beside HTML5 videos to cycle 1x / 1.25x / 1.5x / 2x."
-      },
-      "size": "2 KB",
-      "file": "speed.js",
-      "sha256": "e39d278915926952e03c5b4569b9b7a72f6765dcf76decc499662fada19e16ec"
-    },
     {
       "id": "clean",
       "icon": "clean",
@@ -78,7 +55,7 @@
       "icon": "translate",
       "tone": "translate",
       "cat": "tool",
-      "ver": "1.1",
+      "ver": "1.1.02",
       "perms": [
         "web",
         "net"
@@ -89,13 +66,13 @@
         "en": "Web Translate"
       },
       "desc": {
-        "zh": "右下角「译」按钮一键双语对照翻译，自动识别中文 / English，可再次点击恢复原文。",
-        "tw": "右下角「譯」按鈕一鍵雙語對照翻譯，自動辨識中文 / English，可再次點擊恢復原文。",
-        "en": "One-tap bilingual translation with the floating button; tap it again to restore the page."
+        "zh": "右下角「译」按钮一键双语对照翻译，自动识别中文 / English / 日本語 / 한국어 等语言；长段落自动拆分合并，网页动态加载的新内容会自动补译，译文本地缓存离线也能秒开，再次点击恢复原文。",
+        "tw": "右下角「譯」按鈕一鍵雙語對照翻譯，自動辨識中文 / English / 日本語 / 한국어 等語言；長段落自動拆分合併，網頁動態載入的新內容會自動補譯，譯文本機快取離線也能秒開，再次點擊恢復原文。",
+        "en": "One-tap bilingual translation with the floating button. Auto-detects Chinese, English, Japanese, Korean and more; splits and merges long paragraphs, auto-translates dynamically loaded content, caches translations locally for instant reuse, and restores the page on a second tap."
       },
-      "size": "7 KB",
+      "size": "24 KB",
       "file": "translate.js",
-      "sha256": "2541af87e801a562f564a8c6584f13f3cdf636db4ec63309e73d00023a2d9604"
+      "sha256": "4ea6341785fae13d960eebf5f24677f6de97c670f49c36e49828733e566e291d"
     }
   ]
 }

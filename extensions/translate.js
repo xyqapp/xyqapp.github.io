@@ -1,22 +1,75 @@
 (function () {
-  if (window.__yanExtTrans) return;
-  window.__yanExtTrans = 1;
-  var busy = false, shown = false, btn = null, target = 'zh-CN';
-  var cache = {};
+  if (window.__yanExtTrans) {
+    if (window.__yanExtTrans < 1102) {
+      try { window.__yanExtTrans = 1102; } catch (e) {}
+    } else {
+      return;
+    }
+  }
+  window.__yanExtTrans = 1102;
 
-  function isZh() {
-    var t = ((document.body && document.body.innerText) || '').replace(/\s/g, '').slice(0, 600);
-    var n = (t.match(/[\u4e00-\u9fff]/g) || []).length;
-    return n > t.length * 0.18 || /^zh/i.test(document.documentElement.lang || '');
+  var VER = '1.1.02';
+  var MAX_BLOCKS = 220;
+  var SPLIT_CHARS = 380;
+  var MAX_Q_LEN = 3300;
+  var MAX_SRC = 8000;
+  var CONCURRENCY = 2;
+  var CACHE_NAME = 'yan_ext_tr_cache_v1';
+  var CACHE_MAX = 240;
+  var CACHE_KEEP = 200;
+
+  var busy = false, shown = false, btn = null;
+  var pageLang = 'en', targetLang = 'zh-CN', srcLang = 'en';
+  var runGen = 0;
+  var BAD = /MYMEMORY WARNING|PLEASE SELECT|INVALID|QUOTA|LIMIT EXCEEDED|LENGTH LIMIT/i;
+  var BLOCK_TAGS = { DIV: 1, SECTION: 1, ARTICLE: 1, MAIN: 1 };
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, PRE: 1, SVG: 1, CANVAS: 1, BUTTON: 1, SELECT: 1, OPTION: 1, INPUT: 1, IFRAME: 1, VIDEO: 1, AUDIO: 1 };
+  var SEM_SEL = 'p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,td,th,dd,dt,summary,caption';
+  var SCAN_SEL = SEM_SEL + ',div,section,article,main';
+  var SKIP_SEL = 'nav,footer,aside,.yan-ext-tr,script,style,noscript,textarea,code,pre,button,select,[contenteditable="true"],[role="navigation"],[role="banner"],[role="contentinfo"]';
+  var LANG_NAMES = { 'zh-CN': '简体中文', 'zh-TW': '繁體中文', en: 'English', ja: '日本語', ko: '한국어', fr: 'Français', de: 'Deutsch', es: 'Español', ru: 'Русский', it: 'Italiano', pt: 'Português', ar: 'العربية', th: 'ไทย', vi: 'Tiếng Việt', id: 'Bahasa Indonesia', nl: 'Nederlands', tr: 'Türkçe', pl: 'Polski', sv: 'Svenska', ms: 'Bahasa Melayu', he: 'עברית', hi: 'हिन्दी', uk: 'Українська' };
+  var cache = loadCache();
+  var cacheSaveTimer = null;
+  var autoTimer = null, pendingAuto = false, observer = null;
+
+  function loadCache() {
+    try {
+      var raw = window.localStorage && localStorage.getItem(CACHE_NAME);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') return o;
+      }
+    } catch (e) {}
+    return {};
+  }
+
+  function saveCacheSoon() {
+    if (cacheSaveTimer) return;
+    cacheSaveTimer = setTimeout(function () {
+      cacheSaveTimer = null;
+      try {
+        var keys = Object.keys(cache);
+        if (keys.length > CACHE_MAX) {
+          for (var i = 0; i < keys.length - CACHE_KEEP; i++) delete cache[keys[i]];
+        }
+        localStorage.setItem(CACHE_NAME, JSON.stringify(cache));
+      } catch (e) {}
+    }, 900);
+  }
+
+  function cacheSet(key, val) {
+    cache[key] = val;
+    saveCacheSoon();
   }
 
   function toast(msg) {
     try {
       var t = document.getElementById('yan-ext-tr-toast');
       if (!t) {
+        if (!document.body) return;
         t = document.createElement('div');
         t.id = 'yan-ext-tr-toast';
-        t.style.cssText = 'position:fixed;left:50%;bottom:212px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;padding:8px 14px;border-radius:999px;font:600 12px/1.3 -apple-system,sans-serif;max-width:82vw;text-align:center;pointer-events:none;transition:opacity .2s;';
+        t.style.cssText = 'position:fixed;left:50%;bottom:212px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;padding:8px 14px;border-radius:999px;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:82vw;text-align:center;pointer-events:none;transition:opacity .2s;';
         document.body.appendChild(t);
       }
       t.textContent = msg;
@@ -26,32 +79,172 @@
     } catch (e) {}
   }
 
-  function mk() {
-    if (btn || !document.body) return;
-    target = isZh() ? 'en' : 'zh-CN';
-    btn = document.createElement('div');
-    btn.id = 'yan-ext-tr-btn';
-    btn.setAttribute('role', 'button');
-    btn.style.cssText = 'position:fixed;right:12px;bottom:148px;z-index:2147483647;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#2F6BFF,#5B8CFF);color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px/1 -apple-system,sans-serif;box-shadow:0 6px 18px rgba(47,107,255,.4);user-select:none;-webkit-user-select:none;cursor:pointer;border:2px solid rgba(255,255,255,.75);';
-    btn.textContent = '译';
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (busy) return;
-      if (shown) clearTr();
-      else translatePage();
-    });
-    document.body.appendChild(btn);
+  function setBtn(text, active) {
+    if (!btn) return;
+    btn.textContent = text;
+    btn.style.background = active
+      ? 'linear-gradient(145deg,#2459DD,#3E74FF)'
+      : 'linear-gradient(145deg,#2F6BFF,#5B8CFF)';
+    btn.style.boxShadow = active
+      ? '0 6px 18px rgba(47,107,255,.58), inset 0 0 0 2px rgba(255,255,255,.9)'
+      : '0 6px 18px rgba(47,107,255,.4)';
   }
 
-  function clearTr() {
-    var els = document.querySelectorAll('.yan-ext-tr');
-    for (var k = 0; k < els.length; k++) {
-      if (els[k].parentNode) els[k].parentNode.removeChild(els[k]);
+  function stats(s) {
+    var han = (s.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) || []).length;
+    var kana = (s.match(/[\u3040-\u30ff\u31f0-\u31ff]/g) || []).length;
+    var hang = (s.match(/[\uac00-\ud7af]/g) || []).length;
+    var cyr = (s.match(/[\u0400-\u04ff]/g) || []).length;
+    var lat = (s.match(/[A-Za-z\u00c0-\u024f]/g) || []).length;
+    return { han: han, kana: kana, hang: hang, cyr: cyr, lat: lat, total: han + kana + hang + cyr + lat };
+  }
+
+  function normalizeLang(raw) {
+    raw = String(raw || '').toLowerCase().replace(/_/g, '-');
+    if (!raw) return '';
+    if (raw.indexOf('zh') === 0) {
+      return (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('hant') >= 0) ? 'zh-TW' : 'zh-CN';
     }
-    shown = false;
-    if (btn) btn.textContent = '译';
-    toast('已恢复原文 / Original restored');
+    var m = raw.split('-')[0];
+    var map = { en: 'en', ja: 'ja', ko: 'ko', fr: 'fr', de: 'de', es: 'es', ru: 'ru', it: 'it', pt: 'pt', ar: 'ar', th: 'th', vi: 'vi', id: 'id', nl: 'nl', tr: 'tr', pl: 'pl', sv: 'sv', ms: 'ms', he: 'he', hi: 'hi', uk: 'uk' };
+    return map[m] || m;
+  }
+
+  function langName(code) {
+    return LANG_NAMES[code] || String(code || '').toUpperCase();
+  }
+
+  function detectPageLang() {
+    var attr = normalizeLang(document.documentElement.lang || document.documentElement.getAttribute('xml:lang') || '');
+    var t = '';
+    try {
+      var main = document.querySelector('article, main, [role="main"]') || document.body;
+      t = ((main && (main.innerText || main.textContent)) || '') + ' ';
+      if (document.body) t += (document.body.innerText || document.body.textContent || '');
+    } catch (e) {}
+    t = t.replace(/\s+/g, ' ').slice(0, 3500);
+    var s = stats(t);
+    if (s.kana >= 6 && (s.kana + s.han) >= s.total * 0.12) return 'ja';
+    if (s.hang >= 6 && s.hang >= s.total * 0.12) return 'ko';
+    if (s.han >= 5 && (s.han + s.kana + s.hang) >= s.total * 0.15) {
+      return attr === 'zh-TW' ? 'zh-TW' : 'zh-CN';
+    }
+    if (attr && attr !== 'zh-CN' && attr !== 'zh-TW' && attr !== 'en') return attr;
+    if (s.cyr >= 8 && s.cyr >= s.total * 0.3) return 'ru';
+    if (attr === 'en') return 'en';
+    if (s.lat >= s.total * 0.4) return 'en';
+    if (attr === 'zh-CN' || attr === 'zh-TW') return attr;
+    return 'en';
+  }
+
+  function initLang() {
+    pageLang = detectPageLang();
+    var zh = pageLang === 'zh-CN' || pageLang === 'zh-TW';
+    targetLang = zh ? 'en' : 'zh-CN';
+    if (zh) srcLang = pageLang;
+    else if (/^[a-z]{2}(-[A-Z]{2})?$/.test(pageLang)) srcLang = pageLang;
+    else srcLang = 'autodetect';
+  }
+
+  function isTargetText(t) {
+    var s = stats(t);
+    if (targetLang === 'zh-CN' || targetLang === 'zh-TW') {
+      if (s.kana >= 2 || s.hang >= 2) return false;
+      return s.han >= 2 && s.han >= (s.han + s.lat) * 0.55;
+    }
+    if (targetLang === 'en') {
+      return s.han === 0 && s.kana === 0 && s.hang === 0 && s.lat >= 3;
+    }
+    return false;
+  }
+
+  function textOf(el) {
+    var t = '';
+    try { t = el.innerText || el.textContent || ''; } catch (e) { t = el.textContent || ''; }
+    return t.replace(/\s+/g, ' ').trim();
+  }
+
+  function skipContext(el) {
+    if (!el || !el.closest) return false;
+    try { return !!el.closest(SKIP_SEL); } catch (e) { return false; }
+  }
+
+  function hasBlockChild(el) {
+    var ch = el.children || [];
+    for (var i = 0; i < ch.length; i++) {
+      var tag = ch[i].tagName || '';
+      if (BLOCK_TAGS[tag] || tag === 'UL' || tag === 'OL' || tag === 'TABLE' || tag === 'FORM') {
+        if (textOf(ch[i]).length >= 6) return true;
+      }
+    }
+    return false;
+  }
+
+  function pickBlocks() {
+    var out = [];
+    if (!document.body) return out;
+    var nodes;
+    try { nodes = document.body.querySelectorAll(SCAN_SEL); } catch (e) { return out; }
+    var scanned = 0;
+    for (var k = 0; k < nodes.length && out.length < MAX_BLOCKS && scanned < 9000; k++) {
+      var el = nodes[k];
+      var tag = el.tagName || '';
+      if (SKIP_TAGS[tag]) continue;
+      scanned++;
+      if (el.id === 'yan-ext-tr-btn' || el.id === 'yan-ext-tr-toast') continue;
+      if (el.getAttribute && el.getAttribute('data-yan-tr')) continue;
+      if (el.querySelector && el.querySelector('.yan-ext-tr')) continue;
+      if (skipContext(el)) continue;
+      if (el.namespaceURI && el.namespaceURI.indexOf('svg') >= 0) continue;
+      if (el.getAttribute && el.getAttribute('aria-hidden') === 'true') continue;
+      var isBlock = !!BLOCK_TAGS[tag];
+      if (el.querySelector && el.querySelector(SEM_SEL)) continue;
+      if (isBlock && hasBlockChild(el)) continue;
+      var txt = textOf(el);
+      if (txt.length < (isBlock ? 8 : 4) || txt.length > MAX_SRC) continue;
+      if (!/[A-Za-z\u4e00-\u9fff\u3400-\u4dbf\u3040-\u30ff\uac00-\ud7af\u0400-\u04ff]/.test(txt)) continue;
+      if (/^(https?:\/\/|www\.)\S+$/i.test(txt)) continue;
+      if (isTargetText(txt)) continue;
+      try {
+        var r = el.getBoundingClientRect();
+        if (r.width < 20 || r.height < 8) continue;
+      } catch (e) {}
+      out.push({ el: el, t: txt });
+    }
+    return out;
+  }
+
+  function splitText(text) {
+    text = text.replace(/\s+/g, ' ').trim();
+    if (text.length <= SPLIT_CHARS) return [text];
+    var raw = text.match(/[^.!?。！？；;]+[.!?。！？；;]*\s*/g);
+    if (!raw) raw = [text];
+    var out = [], cur = '';
+    function pushCur() { if (cur) { out.push(cur); cur = ''; } }
+    for (var i = 0; i < raw.length; i++) {
+      var p = raw[i].replace(/\s+/g, ' ').trim();
+      if (!p) continue;
+      if (p.length > SPLIT_CHARS) {
+        pushCur();
+        var rest = p;
+        while (rest.length > SPLIT_CHARS) {
+          var cut = rest.lastIndexOf(' ', SPLIT_CHARS);
+          if (cut < SPLIT_CHARS * 0.5) cut = SPLIT_CHARS;
+          out.push(rest.slice(0, cut).trim());
+          rest = rest.slice(cut).trim();
+        }
+        if (rest) cur = rest;
+      } else if (!cur) {
+        cur = p;
+      } else if (cur.length + 1 + p.length <= SPLIT_CHARS) {
+        cur += ' ' + p;
+      } else {
+        pushCur();
+        cur = p;
+      }
+    }
+    pushCur();
+    return out;
   }
 
   function decodeEntities(s) {
@@ -60,6 +253,10 @@
       ta.innerHTML = s;
       return ta.value;
     } catch (e) { return s; }
+  }
+
+  function delay(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
 
   function fetchJSON(url, ms, parse) {
@@ -90,116 +287,396 @@
     });
   }
 
-  function api(text, lang, cb) {
-    var key = lang + '\n' + text;
-    if (cache[key]) { cb(true, cache[key]); return; }
-    var q = encodeURIComponent(text);
-    var myUrl = 'https://api.mymemory.translated.net/get?q=' + q + '&langpair=' + encodeURIComponent('autodetect|' + lang);
-    fetchJSON(myUrl, 8000, function (j) {
+  function myMemory(text, src, dst, ms) {
+    var pair = (src || 'autodetect') + '|' + dst;
+    var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(pair);
+    return fetchJSON(url, ms || 8000, function (j) {
       var t = j && j.responseData && j.responseData.translatedText;
       var st = j && j.responseStatus;
-      if (t && String(st) === '200' && !/MYMEMORY WARNING|PLEASE SELECT|INVALID|QUOTA/i.test(String(t))) {
-        return decodeEntities(String(t));
+      if (t && String(st) === '200' && j.quotaFinished !== true && !BAD.test(String(t))) {
+        var out = decodeEntities(String(t)).replace(/\r/g, '').trim();
+        if (out) return out;
       }
-      throw new Error('bad');
+      var e = new Error('bad');
+      e.quota = j && (j.quotaFinished === true || String(st) === '403' || String(st) === '429');
+      throw e;
+    });
+  }
+
+  function googleFree(texts, ms) {
+    var sl = (srcLang && srcLang !== 'autodetect' && /^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(srcLang)) ? srcLang : 'auto';
+    var url = 'https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=' + encodeURIComponent(sl) + '&tl=' + encodeURIComponent(targetLang);
+    for (var i = 0; i < texts.length; i++) url += '&q=' + encodeURIComponent(texts[i]);
+    return fetchJSON(url, ms || 9000, function (j) {
+      if (!j || !j.length) throw new Error('empty');
+      var out = [];
+      for (var k = 0; k < j.length; k++) {
+        var x = j[k], s = '';
+        while (Array.isArray(x)) x = x[0];
+        if (typeof x === 'string') s = x.replace(/\r/g, '').trim();
+        if (!s) throw new Error('empty item');
+        out.push(s);
+      }
+      if (out.length !== texts.length) throw new Error('length');
+      return out;
+    });
+  }
+
+  function myMemoryRaw(text, ms) {
+    var src = (srcLang && srcLang !== 'autodetect') ? srcLang : 'Autodetect';
+    return myMemory(text, src, targetLang, ms || 8000);
+  }
+
+  function myMemoryBatch(texts) {
+    if (texts.length === 1) {
+      return myMemoryRaw(texts[0], 8000).then(function (t) { return [t]; });
+    }
+    return myMemoryRaw(texts.join('\n'), 8000).then(function (txt) {
+      var parts = String(txt).split('\n');
+      for (var i = 0; i < parts.length; i++) parts[i] = parts[i].replace(/\s+/g, ' ').trim();
+      while (parts.length > texts.length && parts[parts.length - 1] === '') parts.pop();
+      if (parts.length === texts.length) {
+        for (var j = 0; j < parts.length; j++) if (!parts[j]) throw new Error('split empty');
+        return parts;
+      }
+      throw new Error('split');
+    });
+  }
+
+  function myMemorySingles(texts) {
+    var out = new Array(texts.length), p = Promise.resolve();
+    for (var i = 0; i < texts.length; i++) {
+      (function (idx) {
+        p = p.then(function () {
+          return myMemoryRaw(texts[idx], 6500).then(function (t) { out[idx] = t; }, function () { out[idx] = null; });
+        });
+      })(i);
+    }
+    return p.then(function () { return out; });
+  }
+
+  function checkArr(texts, arr) {
+    if (!arr || arr.length !== texts.length) throw new Error('length');
+    for (var i = 0; i < arr.length; i++) if (!arr[i]) throw new Error('empty');
+    return arr;
+  }
+
+  function translateTexts(texts) {
+    return googleFree(texts, 9000).then(function (arr) {
+      return checkArr(texts, arr);
     }).catch(function () {
-      var gUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + encodeURIComponent(lang) + '&dt=t&q=' + q;
-      return fetchJSON(gUrl, 3500, function (j) {
-        var s = '';
-        if (j && j[0]) {
-          for (var k = 0; k < j[0].length; k++) {
-            if (j[0][k] && j[0][k][0]) s += j[0][k][0];
+      return myMemoryBatch(texts).then(function (arr) {
+        return checkArr(texts, arr);
+      }).catch(function () {
+        return delay(450).then(function () {
+          return googleFree(texts, 8000);
+        }).then(function (arr) {
+          return checkArr(texts, arr);
+        }).catch(function () {
+          return myMemorySingles(texts);
+        });
+      });
+    });
+  }
+
+  function cacheKey(text) {
+    return (srcLang || 'auto') + '>' + targetLang + '\n' + text;
+  }
+
+  function translateSingles(segs) {
+    var out = new Array(segs.length), p = Promise.resolve();
+    for (var i = 0; i < segs.length; i++) {
+      (function (idx) {
+        p = p.then(function () {
+          return translateTexts([segs[idx].text]).then(function (a) { out[idx] = a[0]; }, function () { out[idx] = null; });
+        });
+      })(i);
+    }
+    return p.then(function () { return out; });
+  }
+
+  function translateBatch(segs) {
+    if (segs.length === 1) {
+      var ck0 = cacheKey(segs[0].text);
+      if (cache[ck0]) return Promise.resolve([cache[ck0]]);
+      return translateTexts([segs[0].text]).then(function (a) { return [a[0]]; });
+    }
+    var texts = [];
+    for (var i = 0; i < segs.length; i++) texts.push(segs[i].text);
+    return translateTexts(texts).catch(function () {
+      return translateSingles(segs);
+    });
+  }
+  function appendTr(el, text) {
+    try {
+      var sp = document.createElement('span');
+      sp.className = 'yan-ext-tr';
+      sp.setAttribute('data-yan-ver', VER);
+      sp.style.cssText = 'display:block;box-sizing:border-box;margin:4px 0 2px;padding:4px 8px;border-left:3px solid #2F6BFF;background:rgba(47,107,255,.08);border-radius:4px;color:inherit;font:400 13px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;text-indent:0;opacity:.95;white-space:normal;';
+      sp.textContent = text;
+      el.appendChild(sp);
+      if (el.setAttribute) el.setAttribute('data-yan-tr', VER);
+    } catch (e) {}
+  }
+
+  function clearTr(toastMsg) {
+    runGen++;
+    busy = false;
+    pendingAuto = false;
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    var els = document.querySelectorAll('.yan-ext-tr');
+    for (var k = 0; k < els.length; k++) {
+      if (els[k].parentNode) els[k].parentNode.removeChild(els[k]);
+    }
+    var marked = document.querySelectorAll('[data-yan-tr]');
+    for (var m = 0; m < marked.length; m++) marked[m].removeAttribute('data-yan-tr');
+    shown = false;
+    setBtn('译', false);
+    if (toastMsg !== false) toast(toastMsg || '已恢复原文 / Original restored');
+  }
+
+  function joinParts(parts) {
+    var arr = [];
+    for (var i = 0; i < parts.length; i++) if (parts[i]) arr.push(parts[i]);
+    if (targetLang === 'zh-CN' || targetLang === 'zh-TW' || targetLang === 'ja') return arr.join('');
+    return arr.join(' ');
+  }
+
+  function isOurs(node) {
+    try {
+      var el = node && node.nodeType === 1 ? node : (node && node.parentNode);
+      if (!el || !el.closest) return false;
+      return !!el.closest('.yan-ext-tr,#yan-ext-tr-btn,#yan-ext-tr-toast');
+    } catch (e) { return false; }
+  }
+
+  function scheduleAuto() {
+    if (autoTimer) clearTimeout(autoTimer);
+    autoTimer = setTimeout(function () {
+      autoTimer = null;
+      if (busy) { pendingAuto = true; return; }
+      if (!shown) return;
+      translatePage(true);
+    }, 1000);
+  }
+
+  function startObserver() {
+    if (observer || !window.MutationObserver || !document.body) return;
+    try {
+      observer = new MutationObserver(function (muts) {
+        if (!shown && !busy) return;
+        var relevant = false;
+        for (var i = 0; i < muts.length; i++) {
+          var mu = muts[i];
+          if (mu.type === 'characterData') {
+            if (!isOurs(mu.target)) { relevant = true; break; }
+          } else if (mu.type === 'childList') {
+            var j, n, hit = false;
+            for (j = 0; j < mu.addedNodes.length; j++) {
+              n = mu.addedNodes[j];
+              if (n.nodeType === 1 && !isOurs(n)) { hit = true; break; }
+              if (n.nodeType === 3 && n.nodeValue && n.nodeValue.replace(/\s+/g, '').length > 2 && !isOurs(n)) { hit = true; break; }
+            }
+            if (!hit) {
+              for (j = 0; j < mu.removedNodes.length; j++) {
+                n = mu.removedNodes[j];
+                if (!isOurs(n)) { hit = true; break; }
+              }
+            }
+            if (hit && !isOurs(mu.target)) { relevant = true; break; }
           }
         }
-        if (s) return s;
-        throw new Error('empty');
+        if (!relevant) return;
+        if (busy) { pendingAuto = true; return; }
+        if (shown) scheduleAuto();
       });
-    }).then(function (t) {
-      if (t) {
-        cache[key] = t;
-        cb(true, t);
-      } else cb(false, '');
-    }, function () { cb(false, ''); });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e) { observer = null; }
   }
 
-  function pickBlocks() {
-    var out = [];
-    var tags = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'blockquote', 'figcaption', 'td', 'th'];
-    var skip = 'header,nav,footer,aside,.yan-ext-tr,script,style,noscript,textarea,code,pre';
-    var inner = 'p,li,h1,h2,h3,h4,h5,h6,td,th,blockquote,figcaption';
-    var all = document.body ? document.body.getElementsByTagName('*') : [];
-    for (var k = 0; k < all.length && out.length < 30; k++) {
-      var el = all[k];
-      var tag = el.tagName ? el.tagName.toLowerCase() : '';
-      if (tags.indexOf(tag) < 0) continue;
-      if (el.closest && (el.closest('.yan-ext-tr') || el.closest(skip))) continue;
-      if (el.querySelector && el.querySelector('.yan-ext-tr, ' + inner)) continue;
-      if (el.children && el.children.length > 3) continue;
-      var txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (txt.length < 4 || txt.length > 280) continue;
-      if (/^[\d\s\.,:;\/\-]+$/.test(txt)) continue;
-      try {
-        var r = el.getBoundingClientRect();
-        if (r.width < 40 || r.height < 8) continue;
-      } catch (e) {}
-      out.push({ el: el, t: txt });
-    }
-    return out;
-  }
-
-  function translatePage() {
+  function translatePage(isAuto) {
+    if (!isAuto) initLang();
     var blocks = pickBlocks();
     if (!blocks.length) {
-      toast('当前页面没有可翻译的正文');
+      if (!isAuto) toast('当前页面没有可翻译的正文');
       return;
     }
+    var myGen = ++runGen;
     busy = true;
-    shown = true;
-    if (btn) btn.textContent = '…';
-    toast('正在翻译…');
-    var total = blocks.length, nextIdx = 0, active = 0, done = 0, ok = 0, fail = 0, finished = false;
+    if (!isAuto) shown = false;
+    setBtn('…', isAuto ? shown : false);
+    if (!isAuto) toast('正在翻译 ' + langName(pageLang) + ' → ' + langName(targetLang) + '…');
 
-    function finishAll() {
-      if (finished) return;
+    var doneBlocks = 0, translated = 0, failedBlocks = 0;
+    var lastProg = 0;
+    var finished = false;
+
+    function finishRun() {
+      if (finished || myGen !== runGen) return;
       finished = true;
       busy = false;
-      if (btn) btn.textContent = '译';
-      shown = ok > 0;
-      toast(ok > 0 ? ('已翻译 ' + ok + ' 处，再点「译」恢复原文') : '翻译服务暂不可用，请检查网络后重试');
-    }
-
-    function runOne(b) {
-      active++;
-      api(b.t, target, function (success, tr) {
-        active--;
-        done++;
-        if (success && tr) {
-          try {
-            var sp = document.createElement('span');
-            sp.className = 'yan-ext-tr';
-            sp.style.cssText = 'display:block;margin:4px 0 2px;padding:4px 8px;border-left:3px solid #2F6BFF;background:rgba(47,107,255,.08);border-radius:4px;color:inherit;font-size:.94em;line-height:1.55;opacity:.92;';
-            sp.textContent = tr;
-            b.el.appendChild(sp);
-            ok++;
-          } catch (e) {}
-        } else {
-          fail++;
+      if (translated > 0) {
+        shown = true;
+        setBtn('译', true);
+        if (!isAuto) {
+          toast('已翻译 ' + translated + ' 段' + (failedBlocks ? '，' + failedBlocks + ' 段未翻译' : '') + '，再点「译」恢复原文');
         }
-        if (done >= total || (fail >= 2 && ok === 0 && active === 0)) {
-          finishAll();
-        } else {
-          worker();
-        }
-      });
-    }
-
-    function worker() {
-      if (finished) return;
-      while (active < 3 && nextIdx < total && !(fail >= 2 && ok === 0)) {
-        runOne(blocks[nextIdx++]);
+        startObserver();
+      } else if (isAuto) {
+        setBtn('译', shown);
+      } else {
+        shown = false;
+        setBtn('译', false);
+        toast('翻译服务暂不可用，请检查网络后重试');
+      }
+      if (pendingAuto && shown) {
+        pendingAuto = false;
+        scheduleAuto();
       }
     }
-    worker();
+
+    function progress() {
+      if (finished || isAuto) return;
+      var now = Date.now();
+      if (now - lastProg > 600 && doneBlocks < blocks.length) {
+        lastProg = now;
+        toast('正在翻译 ' + doneBlocks + '/' + blocks.length + ' 段');
+      }
+    }
+
+    function finalizeBlock(b) {
+      if (b.done) return;
+      b.done = true;
+      doneBlocks++;
+      var arr = [];
+      for (var i = 0; i < b.parts.length; i++) if (b.parts[i]) arr.push(b.parts[i]);
+      if (arr.length) {
+        appendTr(b.el, joinParts(b.parts));
+        translated++;
+      } else {
+        failedBlocks++;
+      }
+      progress();
+      if (doneBlocks >= blocks.length) finishRun();
+    }
+
+    var segs = [];
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      var pieces = splitText(b.t);
+      b.parts = new Array(pieces.length);
+      b.pending = pieces.length;
+      b.done = false;
+      for (var j = 0; j < pieces.length; j++) {
+        var ck = cacheKey(pieces[j]);
+        if (cache[ck]) {
+          b.parts[j] = cache[ck];
+          b.pending--;
+        } else {
+          segs.push({ block: b, idx: j, text: pieces[j] });
+        }
+      }
+      if (b.pending === 0) finalizeBlock(b);
+    }
+    if (doneBlocks >= blocks.length) { finishRun(); return; }
+
+    var batches = [], cur = [], curLen = 0;
+    for (var s = 0; s < segs.length; s++) {
+      var seg = segs[s];
+      var add = encodeURIComponent(seg.text).length + 9;
+      if (cur.length && curLen + add > MAX_Q_LEN) {
+        batches.push(cur);
+        cur = [];
+        curLen = 0;
+      }
+      cur.push(seg);
+      curLen += add;
+    }
+    if (cur.length) batches.push(cur);
+
+    var nextBatch = 0, active = 0, consecutiveFail = 0, aborted = false;
+
+    function handleBatch(batch, results) {
+      if (finished || myGen !== runGen) return;
+      var any = false;
+      for (var i = 0; i < batch.length; i++) {
+        var sg = batch[i];
+        var val = results && results[i];
+        if (val) {
+          any = true;
+          cacheSet(cacheKey(sg.text), val);
+          sg.block.parts[sg.idx] = val;
+        }
+        sg.block.pending--;
+        if (sg.block.pending <= 0) finalizeBlock(sg.block);
+      }
+      if (any) consecutiveFail = 0;
+      else consecutiveFail++;
+      if (!any && consecutiveFail >= 2 && translated === 0) {
+        aborted = true;
+        for (var k = 0; k < blocks.length; k++) {
+          var bb = blocks[k];
+          if (!bb.done) {
+            bb.done = true;
+            failedBlocks++;
+            doneBlocks++;
+          }
+        }
+        finishRun();
+        return;
+      }
+      pump();
+    }
+
+    function pump() {
+      if (finished || myGen !== runGen || aborted) return;
+      while (active < CONCURRENCY && nextBatch < batches.length) {
+        var batch = batches[nextBatch++];
+        active++;
+        (function (bt) {
+          translateBatch(bt).then(function (results) {
+            active--;
+            handleBatch(bt, results);
+          }, function () {
+            active--;
+            handleBatch(bt, null);
+          });
+        })(batch);
+      }
+      if (active === 0 && nextBatch >= batches.length && doneBlocks >= blocks.length) finishRun();
+    }
+
+    pump();
+  }
+
+  function onClick(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (busy) {
+      clearTr('已停止翻译，已恢复原文');
+      return;
+    }
+    if (shown) {
+      clearTr();
+      return;
+    }
+    translatePage(false);
+  }
+
+  function mk() {
+    if (!document.body) return;
+    if (btn && btn.parentNode) return;
+    btn = document.createElement('div');
+    btn.id = 'yan-ext-tr-btn';
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('data-ver', VER);
+    btn.setAttribute('title', '网页翻译 v' + VER);
+    btn.style.cssText = 'position:fixed;right:12px;bottom:148px;z-index:2147483647;width:38px;height:38px;box-sizing:border-box;border-radius:50%;background:linear-gradient(145deg,#2F6BFF,#5B8CFF);color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px/1 -apple-system,sans-serif;box-shadow:0 6px 18px rgba(47,107,255,.4);user-select:none;-webkit-user-select:none;cursor:pointer;border:2px solid rgba(255,255,255,.75);touch-action:manipulation;';
+    setBtn('译', shown);
+    btn.addEventListener('click', onClick, false);
+    document.body.appendChild(btn);
   }
 
   if (document.readyState === 'loading') {
@@ -208,4 +685,5 @@
     mk();
   }
   setTimeout(mk, 800);
+  setInterval(mk, 1200);
 })();
