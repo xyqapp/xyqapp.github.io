@@ -7,7 +7,7 @@
       "icon": "clean",
       "tone": "clean",
       "cat": "tool",
-      "ver": "1.1.01",
+      "ver": "1.1.02",
       "perms": [
         "web",
         "style",
@@ -19,13 +19,13 @@
         "en": "AdBlock Pro"
       },
       "desc": {
-        "zh": "采用开源广告拦截规则库（Anti-AD、AdGuard 中文/基础/移动规则），在内置 5.9 万条主机规则基础上扩充至约 12 万条，重点加强百度、必应、搜狗、360 等站点的广告隐藏与动态广告请求拦截。",
-        "tw": "採用開源廣告攔截規則庫（Anti-AD、AdGuard 中文/基礎/行動規則），在內建 5.9 萬條主機規則基礎上擴充至約 12 萬條，重點加強百度、必應、搜狗、360 等站點的廣告隱藏與動態廣告請求攔截。",
-        "en": "Powered by open-source filter lists (Anti-AD, AdGuard Chinese/Base/Mobile). Expands the built-in 59k host rules to about 120k hosts, with stronger element hiding and dynamic ad-request blocking on Baidu, Bing, Sogou, 360 and other major sites."
+        "zh": "采用 10 个开源广告拦截规则库（Anti-AD、AdGuard 中文/基础/移动/追踪/骚扰、EasyPrivacy、Peter Lowe、AdRules、ADgk），与内置 5.9 万条主机规则去重协同后合计约 23.6 万条主机规则，重点加强百度、必应、搜狗、360 等站点的广告隐藏与动态广告请求拦截。",
+        "tw": "採用 10 個開源廣告攔截規則庫（Anti-AD、AdGuard 中文/基礎/行動/追蹤/騷擾、EasyPrivacy、Peter Lowe、AdRules、ADgk），與內建 5.9 萬條主機規則去重協同後合計約 23.6 萬條主機規則，重點加強百度、必應、搜狗、360 等站點的廣告隱藏與動態廣告請求攔截。",
+        "en": "Powered by 10 open-source filter lists (Anti-AD, AdGuard Chinese/Base/Mobile/Tracking/Annoyances, EasyPrivacy, Peter Lowe, AdRules, ADgk). Deduplicated and coordinated with the built-in 59k host rules for about 236k hosts in total, with stronger element hiding and dynamic ad-request blocking on Baidu, Bing, Sogou, 360 and other major sites."
       },
-      "size": "232 KB",
+      "size": "466 KB",
       "file": "adblockpro.js",
-      "sha256": "3a8f40906990941156904779a49149f08bb3d84088c47212d112ea280370175d"
+      "sha256": "4ab26ec0e33e0f4a8516519084b1a476d21156167ad0dc68a8d130c6f1a9ca96"
     },
     {
       "id": "unlock",
@@ -56,7 +56,7 @@
       "icon": "translate",
       "tone": "translate",
       "cat": "tool",
-      "ver": "1.1.02",
+      "ver": "1.1.03",
       "perms": [
         "web",
         "net"
@@ -67,13 +67,13 @@
         "en": "Web Translate"
       },
       "desc": {
-        "zh": "右下角「译」按钮一键双语对照翻译，自动识别中文 / English / 日本語 / 한국어 等语言；长段落自动拆分合并，网页动态加载的新内容会自动补译，译文本地缓存离线也能秒开，再次点击恢复原文。",
-        "tw": "右下角「譯」按鈕一鍵雙語對照翻譯，自動辨識中文 / English / 日本語 / 한국어 等語言；長段落自動拆分合併，網頁動態載入的新內容會自動補譯，譯文本機快取離線也能秒開，再次點擊恢復原文。",
-        "en": "One-tap bilingual translation with the floating button. Auto-detects Chinese, English, Japanese, Korean and more; splits and merges long paragraphs, auto-translates dynamically loaded content, caches translations locally for instant reuse, and restores the page on a second tap."
+        "zh": "右下角「译」按钮支持拖动并一键双语对照翻译，自动识别中文 / English / 日本語 / 한국어 等语言；长段落自动拆分合并，网页动态加载的新内容会自动补译，译文本地缓存离线也能秒开，再次点击恢复原文。",
+        "tw": "右下角「譯」按鈕支援拖曳並一鍵雙語對照翻譯，自動辨識中文 / English / 日本語 / 한국어 等語言；長段落自動拆分合併，網頁動態載入的新內容會自動補譯，譯文本機快取離線也能秒開，再次點擊恢復原文。",
+        "en": "Draggable floating button for one-tap bilingual translation. Auto-detects Chinese, English, Japanese, Korean and more; splits and merges long paragraphs, auto-translates dynamically loaded content, caches translations locally for instant reuse, and restores the page on a second tap."
       },
-      "size": "24 KB",
+      "size": "30 KB",
       "file": "translate.js",
-      "sha256": "4ea6341785fae13d960eebf5f24677f6de97c670f49c36e49828733e566e291d"
+      "sha256": "78a3800aa20fe8979446e1a4b55789dda4896bdaf530fca1a2a5644ef56f4d29"
     }
   ]
 }

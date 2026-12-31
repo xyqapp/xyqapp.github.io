@@ -1,14 +1,14 @@
 (function () {
   if (window.__yanExtTrans) {
-    if (window.__yanExtTrans < 1102) {
-      try { window.__yanExtTrans = 1102; } catch (e) {}
+    if (window.__yanExtTrans < 1103) {
+      try { window.__yanExtTrans = 1103; } catch (e) {}
     } else {
       return;
     }
   }
-  window.__yanExtTrans = 1102;
+  window.__yanExtTrans = 1103;
 
-  var VER = '1.1.02';
+  var VER = '1.1.03';
   var MAX_BLOCKS = 220;
   var SPLIT_CHARS = 380;
   var MAX_Q_LEN = 3300;
@@ -649,11 +649,58 @@
     pump();
   }
 
+  var POS_KEY = 'yan_ext_tr_btn_pos_v1';
+  var lastDragEnd = 0;
+
+  function viewportSize() {
+    var de = document.documentElement || {};
+    return {
+      w: Math.max(0, de.clientWidth || window.innerWidth || 0),
+      h: Math.max(0, de.clientHeight || window.innerHeight || 0)
+    };
+  }
+  function clampBtnPos(x, y) {
+    var bw = (btn && btn.offsetWidth) || 38, bh = (btn && btn.offsetHeight) || 38;
+    var vp = viewportSize(), m = 4;
+    if (!vp.w || !vp.h) return { x: x, y: y };
+    x = Math.max(m, Math.min(vp.w - bw - m, x));
+    y = Math.max(m, Math.min(vp.h - bh - m, y));
+    return { x: Math.round(x), y: Math.round(y) };
+  }
+  function applyBtnPos(x, y, save) {
+    if (!btn) return;
+    var p = clampBtnPos(x, y);
+    btn.style.left = p.x + 'px';
+    btn.style.top = p.y + 'px';
+    btn.style.right = 'auto';
+    btn.style.bottom = 'auto';
+    if (save) {
+      try { localStorage.setItem(POS_KEY, JSON.stringify({ l: p.x, t: p.y })); } catch (e) {}
+    }
+  }
+  function loadBtnPos() {
+    try {
+      var raw = localStorage.getItem(POS_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (o && typeof o.l === 'number' && typeof o.t === 'number' && isFinite(o.l) && isFinite(o.t)) return o;
+    } catch (e) {}
+    return null;
+  }
+  function keepBtnInView() {
+    if (!btn || !btn.style.left) return;
+    try {
+      var r = btn.getBoundingClientRect();
+      applyBtnPos(r.left, r.top, false);
+    } catch (e) {}
+  }
+
   function onClick(e) {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
     }
+    if (Date.now() - lastDragEnd < 350) return;
     if (busy) {
       clearTr('已停止翻译，已恢复原文');
       return;
@@ -665,6 +712,117 @@
     translatePage(false);
   }
 
+  function initBtnDrag() {
+    if (!btn || btn.__yanDragInit) return;
+    btn.__yanDragInit = 1;
+    function startDrag(clientX, clientY) {
+      var r = btn.getBoundingClientRect();
+      var sx = clientX, sy = clientY, ox = r.left, oy = r.top;
+      var moved = false;
+      return {
+        move: function (cx, cy, ev) {
+          var dx = cx - sx, dy = cy - sy;
+          if (!moved && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+            moved = true;
+            btn.style.cursor = 'grabbing';
+            btn.style.transform = 'scale(1.06)';
+            try { var sel = window.getSelection && window.getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges(); } catch (e) {}
+          }
+          if (!moved) return;
+          if (ev && ev.cancelable) { try { ev.preventDefault(); } catch (e) {} }
+          var p = clampBtnPos(ox + dx, oy + dy);
+          btn.style.left = p.x + 'px';
+          btn.style.top = p.y + 'px';
+          btn.style.right = 'auto';
+          btn.style.bottom = 'auto';
+        },
+        end: function () {
+          if (!moved) return;
+          lastDragEnd = Date.now();
+          btn.style.cursor = 'grab';
+          btn.style.transform = '';
+          try {
+            var r2 = btn.getBoundingClientRect();
+            applyBtnPos(r2.left, r2.top, true);
+          } catch (e) {}
+        }
+      };
+    }
+    if (window.PointerEvent) {
+      btn.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.isPrimary === false) return;
+        var pid = e.pointerId;
+        var d = startDrag(e.clientX, e.clientY);
+        function onMove(ev) {
+          if (ev.pointerId !== pid) return;
+          d.move(ev.clientX, ev.clientY, ev);
+        }
+        function onUp(ev) {
+          if (ev.pointerId !== pid) return;
+          cleanup();
+          d.end();
+        }
+        function onCancel(ev) {
+          if (ev.pointerId !== pid) return;
+          cleanup();
+          d.end();
+        }
+        function cleanup() {
+          try {
+            window.removeEventListener('pointermove', onMove, true);
+            window.removeEventListener('pointerup', onUp, true);
+            window.removeEventListener('pointercancel', onCancel, true);
+          } catch (err) {}
+        }
+        window.addEventListener('pointermove', onMove, true);
+        window.addEventListener('pointerup', onUp, true);
+        window.addEventListener('pointercancel', onCancel, true);
+      }, false);
+    } else {
+      btn.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        var d = startDrag(e.clientX, e.clientY);
+        function onMove(ev) { d.move(ev.clientX, ev.clientY, ev); }
+        function onUp() { cleanup(); d.end(); }
+        function cleanup() {
+          try {
+            window.removeEventListener('mousemove', onMove, true);
+            window.removeEventListener('mouseup', onUp, true);
+          } catch (err) {}
+        }
+        window.addEventListener('mousemove', onMove, true);
+        window.addEventListener('mouseup', onUp, true);
+      }, false);
+      btn.addEventListener('touchstart', function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        var t0 = e.touches[0];
+        var tid = t0.identifier;
+        var d = startDrag(t0.clientX, t0.clientY);
+        function findTouch(list) {
+          for (var i = 0; i < list.length; i++) if (list[i].identifier === tid) return list[i];
+          return null;
+        }
+        function onMove(ev) {
+          var tt = findTouch(ev.touches || []);
+          if (!tt) return;
+          d.move(tt.clientX, tt.clientY, ev);
+        }
+        function onEnd() { cleanup(); d.end(); }
+        function cleanup() {
+          try {
+            window.removeEventListener('touchmove', onMove, true);
+            window.removeEventListener('touchend', onEnd, true);
+            window.removeEventListener('touchcancel', onEnd, true);
+          } catch (err) {}
+        }
+        window.addEventListener('touchmove', onMove, { capture: true, passive: false });
+        window.addEventListener('touchend', onEnd, true);
+        window.addEventListener('touchcancel', onEnd, true);
+      }, { passive: true });
+    }
+  }
+
   function mk() {
     if (!document.body) return;
     if (btn && btn.parentNode) return;
@@ -673,11 +831,19 @@
     btn.setAttribute('role', 'button');
     btn.setAttribute('data-ver', VER);
     btn.setAttribute('title', '网页翻译 v' + VER);
-    btn.style.cssText = 'position:fixed;right:12px;bottom:148px;z-index:2147483647;width:38px;height:38px;box-sizing:border-box;border-radius:50%;background:linear-gradient(145deg,#2F6BFF,#5B8CFF);color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px/1 -apple-system,sans-serif;box-shadow:0 6px 18px rgba(47,107,255,.4);user-select:none;-webkit-user-select:none;cursor:pointer;border:2px solid rgba(255,255,255,.75);touch-action:manipulation;';
+    btn.style.cssText = 'position:fixed;right:12px;bottom:148px;z-index:2147483647;width:38px;height:38px;box-sizing:border-box;border-radius:50%;background:linear-gradient(145deg,#2F6BFF,#5B8CFF);color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px/1 -apple-system,sans-serif;box-shadow:0 6px 18px rgba(47,107,255,.4);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;border:2px solid rgba(255,255,255,.75);touch-action:none;-webkit-tap-highlight-color:transparent;';
     setBtn('译', shown);
     btn.addEventListener('click', onClick, false);
     document.body.appendChild(btn);
+    initBtnDrag();
+    var saved = loadBtnPos();
+    if (saved) applyBtnPos(saved.l, saved.t, false);
   }
+
+  window.addEventListener('resize', keepBtnInView, false);
+  window.addEventListener('orientationchange', function () {
+    setTimeout(keepBtnInView, 120);
+  }, false);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mk);
