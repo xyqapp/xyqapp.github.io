@@ -1,37 +1,38 @@
 {
   "version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "extensions": [
     {
       "id": "clean",
       "icon": "clean",
       "tone": "clean",
       "cat": "tool",
-      "ver": "1.0",
+      "ver": "1.1.01",
       "perms": [
         "web",
-        "style"
+        "style",
+        "net"
       ],
       "name": {
-        "zh": "网页净化",
-        "tw": "網頁淨化",
-        "en": "Clean Page"
+        "zh": "广告拦截 Pro",
+        "tw": "廣告攔截 Pro",
+        "en": "AdBlock Pro"
       },
       "desc": {
-        "zh": "隐藏“回到顶部”、分享浮条、扫码下载等悬浮干扰元素，让页面更清爽。",
-        "tw": "隱藏「回到頂部」、分享浮條、掃碼下載等懸浮干擾元素，讓頁面更清爽。",
-        "en": "Hide floating clutter like back-to-top buttons, share bars and app-download prompts."
+        "zh": "采用开源广告拦截规则库（Anti-AD、AdGuard 中文/基础/移动规则），在内置 5.9 万条主机规则基础上扩充至约 12 万条，重点加强百度、必应、搜狗、360 等站点的广告隐藏与动态广告请求拦截。",
+        "tw": "採用開源廣告攔截規則庫（Anti-AD、AdGuard 中文/基礎/行動規則），在內建 5.9 萬條主機規則基礎上擴充至約 12 萬條，重點加強百度、必應、搜狗、360 等站點的廣告隱藏與動態廣告請求攔截。",
+        "en": "Powered by open-source filter lists (Anti-AD, AdGuard Chinese/Base/Mobile). Expands the built-in 59k host rules to about 120k hosts, with stronger element hiding and dynamic ad-request blocking on Baidu, Bing, Sogou, 360 and other major sites."
       },
-      "size": "2 KB",
-      "file": "clean.js",
-      "sha256": "d84fff9c1847ecf134abcb3a8141435ae0d38c33a2affe0a8ce0d64fe38fb5f4"
+      "size": "232 KB",
+      "file": "adblockpro.js",
+      "sha256": "3a8f40906990941156904779a49149f08bb3d84088c47212d112ea280370175d"
     },
     {
       "id": "unlock",
       "icon": "unlock",
       "tone": "unlock",
       "cat": "tool",
-      "ver": "1.0",
+      "ver": "1.1.01",
       "perms": [
         "web",
         "style"
@@ -42,13 +43,13 @@
         "en": "Web Unlock"
       },
       "desc": {
-        "zh": "解除网页的复制、选择文字、长按菜单限制，并屏蔽离开页面时的确认弹窗。",
-        "tw": "解除網頁的複製、選取文字、長按選單限制，並封鎖離開頁面時的確認彈窗。",
-        "en": "Remove copy, text-selection and context-menu restrictions, and skip leave-page prompts."
+        "zh": "解除网页的复制、剪切、选字、右键/长按菜单与拖拽限制，屏蔽离开页面时的确认弹窗，并自动清理禁止选字样式与复制限制脚本。",
+        "tw": "解除網頁的複製、剪下、選取文字、右鍵/長按選單與拖曳限制，封鎖離開頁面時的確認彈窗，並自動清理禁止選字樣式與複製限制腳本。",
+        "en": "Remove copy, cut, text-selection, right-click/long-press menu and drag restrictions, suppress leave-page prompts, and automatically neutralize selection-blocking styles and copy-blocking scripts."
       },
-      "size": "1 KB",
+      "size": "3 KB",
       "file": "unlock.js",
-      "sha256": "647866c845bd662a292ea8b82932ee41f05e09d5c6f78f1fcfe9051d15331823"
+      "sha256": "2764cabf040bf2568223def51cf2c1248007779638b6b0b4b56945dfe9f38c80"
     },
     {
       "id": "translate",
