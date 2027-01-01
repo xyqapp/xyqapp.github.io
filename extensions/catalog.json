@@ -202,7 +202,7 @@
       "icon": "mark",
       "tone": "mark",
       "cat": "tool",
-      "ver": "0.6.6",
+      "ver": "0.6.7",
       "perms": [
         "web",
         "style"
@@ -213,17 +213,17 @@
         "en": "Web Highlighter"
       },
       "desc": {
-        "zh": "框选网页文字即可高亮，支持多色、笔记、撤销和按页面自动保存。",
-        "tw": "框選網頁文字即可高亮，支援多色、筆記、復原和按頁面自動儲存。",
-        "en": "Highlight selected text on any web page with colors, notes, undo and per-page saving."
+        "zh": "点开工具栏开关后框选文字即可高亮，支持多色、笔记、撤销和按页面自动保存。",
+        "tw": "點開工具列開關後框選文字即可高亮，支援多色、筆記、復原和按頁面自動儲存。",
+        "en": "Turn on the toolbar switch, then select text to highlight with colors, notes, undo and per-page saving."
       },
       "size": "20 KB",
-      "file": "web-highlighter-0.6.6-yan.zip",
-      "sha256": "7248ee3a07f96415fb2f201c467311ee93703e9a0c5c89bb67a2e2e048fb31ae",
+      "file": "web-highlighter-0.6.7-yan.zip",
+      "sha256": "4bebeb998bdb2cf2250ea320ef2b9a6c4384a1d511f94ad37057f51aed481964",
       "author": "shyenx",
       "license": "MIT",
       "source": "https://github.com/shyenx/web-highlighter",
-      "note": "在雁浏览器中补充了触屏选择文字自动高亮与点击展开工具栏适配；所有标注仅保存在本机，不上传服务器。",
+      "note": "在雁浏览器中补充了触屏高亮与点击展开工具栏适配；自动高亮默认关闭，避免干扰选字复制，可在工具栏开关中开启；所有标注仅保存在本机，不上传服务器。",
       "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAA1UlEQVR4nO3XPQ6CQBAF4DcjvVFCL6WFvSfQxNpjmth7Aguv4E9vQmmMJmJHR3YRsu7A++ph9i3LJgxARERENFziW1jeVncEJrND5qrRWMP7rittmyw2l/Tx/FR9jru8yKajT139fH1OX++yqj/t82Iyrq93nYTG+Oab5NDYw7vyeN2BmCmMUxinME5hXNJ1w+X2OkVACuMUximMS7pu2PRfCEM/AYVxCuMUximMU/R1A+IxUIckNXlaz8QhyK8zsevhEMSxvtcd+NcmJLLPmIiIiHrnC1kMPbG7wjkbAAAAAElFTkSuQmCC"
     },
     {
@@ -285,6 +285,93 @@
       "source": "https://github.com/aktoriukas/bionic_reading",
       "note": "雁浏览器兼容适配版：沿用上游 1.1.0 的仿生阅读加粗算法，重写为触屏可用的内容脚本：左下角 B 按钮开关、安全遍历文本节点（不改写 innerHTML）、自动跳过中文与代码块，并记住开关状态；保留原始 LICENSE 与作者信息。",
       "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAASsSURBVHgB1VpNKDVfGH/u3/e3UKIwdqKwQVj4p8SGbkqUxSWRWHhTKBtTdkrZoFjcd4MlCyslH1kq9/WxIFxfRaFr5XNx3nmumdPMvHdmzty5c+/7/urXNTPPec7vmfOcc56Z4YDQIF2gU2C5wALxN12khCuRvwR6BG6LxxEDipsQuCWQBMkDgV0COQgjJOE+CF54ILohDIHYIVzNCbABHHznLQkTvRDC0XCB/Xc9ELFPJ1jEBEDYhYcspf4G8UEH4QSASItW0wWM4CAyOW9EHzBObK8dAqampkh1dTVxOBxW/BwYiZ8ItXBkRkYG+fr6Iojt7W0SGxtrxR+vJZ6zQzyyp6eHSDg7O7PqD1OJ1lj/yQLgwSZUVlbSv1dXV8EiUPwP9UkOTN6JlJQUMjw8bGiXlJREbm5u6Ag0Nzcrro+MjAQzLxSjgOgyG8Di4qJf0NjYmK5dQ0MDFX93d6fIf2yLmJ2dDSYIXh7AgZnGAwMDVNTb2xupqanRtJ2enqa2S0tL9HxTUxM9jxO8r6/PbABbEEz6NDY2kvf3d9r51dUVycvL07Q/Pz+ntu3t7fR8bm6uv608iLKyMrNBpJtKn/z8fHJ9fU07xUBqa2s17bOzs4kcuJyqb4a0vCIuLi5IUVGRmQBQO8ywGGOOnpycKAQZDfvQ0BC1PTo6CmgjzQMJGxsbJDk5mTUA1G78SIjil5eXFR1NTk4adrC7u0vt+/v7Ne3m5+cVvldWVlgDWMMAvEaGo6Ojig5wN8VlVK9NWloa+fj4oG1KSko0bdGXx+NR9NHb28sSAGrXN8I8lQMnZU5OjqFzl8ulyO2oqChde5wfDw8PtA3Ojbq6OqN+fLoBFBQUkKenJ+oUJy3rSiFPC1xKWdrggiCf1I+PjyQzM1O3jbyU+ANCCsDz8zM9jouLg9LSUjBCQkICtLS00OO9vT1ggbzkQFxeXkJMTIxhO93av7i4WDEKLy8vROhI967U19dTe5wHLNUnjqz67mMGGLXDALxGRq2trQrnuAHpzQP57ru5uWkoorCw0D9P5Kmqt7+AahKvMRiS8fFxol6JtOqX09NTatfd3a3rF1egnZ0dhW/si0UTiOUE80am3gsCFWFZWVkKm8TERF2/ap9zc3Os4omonb2USE1NJcfHx7QzTCssh+U2uDtLODw81PWH5bgc+/v7hvuLiqjdXxAxN8J6SL20yvN1fX2dXuN5XtNPeXm5qaJQgxyI2DLTUL5e+3w+WoBhDSMsu1RUVVWVpg9sc39/H/AmMFLxgM+bbEwGBwf9zwJOp5Oe6+zspOLx2Tc6OlrXR0dHh/9G4POF2f6l9JGAaWT6XVBFRYXieGFhgQYwMzPD5MPCqxYOVOCDcKLg7e0tDUA+MjbQDQEQ1ChIxN3W7XaT19dX8vn5SeLj4+0MgAMN8FadY/HV1tZmp3geDGDqAT/M9AIDOPjHX+4iugAg0oLVNP21hgeASIuWyEOQ4AGAwD8qXgIOXaQ+8nVBiMCBTR8+NOgBmz568wC2CveBja/5JXACfwLYIjwdwggOvnPUysa3BRaFOyA04AT+D9//ZlMmHnOy6y8iMbevxd818Zwl/AY1BSaZfPKEEQAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "jsonviewer",
+      "type": "crx",
+      "icon": "code",
+      "tone": "code",
+      "cat": "tool",
+      "ver": "1.1.01",
+      "perms": [
+        "web"
+      ],
+      "name": {
+        "zh": "JSON Viewer JSON 美化",
+        "tw": "JSON Viewer JSON 美化",
+        "en": "JSON Viewer"
+      },
+      "desc": {
+        "zh": "打开 API 接口或 .json 链接时自动识别并美化页面上的 JSON/JSONP：语法高亮、行号、折叠/展开、原始内容切换，方便在手机上查看接口返回和配置文件。",
+        "tw": "開啟 API 介面或 .json 連結時自動辨識並美化頁面上的 JSON/JSONP：語法高亮、行號、摺疊/展開、原始內容切換，方便在手機上檢視介面回傳與設定檔。",
+        "en": "Automatically detects and beautifies JSON/JSONP pages with syntax highlighting, line numbers, fold/unfold and raw view toggle, making API responses and config files easy to read on mobile."
+      },
+      "size": "97 KB",
+      "file": "json-viewer-1.1.01-yan.zip",
+      "sha256": "cdea3ac55847a4e69302d6ee6e8e942d3ae668bed656819aa4a914348a5dd5af",
+      "author": "Túlio Ornelas（tulios/json-viewer 作者及贡献者）",
+      "license": "MIT",
+      "source": "https://github.com/tulios/json-viewer",
+      "note": "雁浏览器兼容适配版：基于 JSON Viewer 0.18.1（原 Chrome 扩展 100 万+ 用户），将原版的内容脚本、CodeMirror 高亮/折叠引擎和默认主题打包为单文件内容脚本，样式内嵌注入，不依赖后台页与远程资源；移除设置页入口，保留 JSON/JSONP 自动识别、语法高亮、折叠/展开、原始视图切换；保留原始 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "copymd",
+      "type": "crx",
+      "icon": "mark",
+      "tone": "mark",
+      "cat": "tool",
+      "ver": "1.1.01",
+      "perms": [
+        "web"
+      ],
+      "name": {
+        "zh": "Copy as Markdown 复制为 Markdown",
+        "tw": "Copy as Markdown 複製為 Markdown",
+        "en": "Copy as Markdown"
+      },
+      "desc": {
+        "zh": "选中网页文字后点“复制为 Markdown”，把标题、加粗、列表、链接、表格、代码块等格式转成 Markdown 并复制；没有选中文字时，点右下角 MD 按钮复制当前页面的 [标题](链接)。适合记笔记、整理资料和发帖。",
+        "tw": "選取網頁文字後點「複製為 Markdown」，把標題、粗體、清單、連結、表格、程式碼區塊等格式轉成 Markdown 並複製；沒有選取文字時，點右下角 MD 按鈕複製目前頁面的 [標題](連結)。適合做筆記、整理資料和發文。",
+        "en": "Select text and tap “Copy as Markdown” to convert headings, bold, lists, links, tables and code blocks into Markdown on your clipboard; with no selection, tap the floating MD button to copy the page as [title](url). Great for notes and research."
+      },
+      "size": "18 KB",
+      "file": "copy-as-markdown-1.1.01-yan.zip",
+      "sha256": "b5c946afab08ff2f65f9116513974bc1d77c527f115adbd1b84c25669fa56704",
+      "author": "Yu-Cheng Chuang（yorkxin/copy-as-markdown 作者及贡献者）",
+      "license": "MIT",
+      "source": "https://github.com/yorkxin/copy-as-markdown",
+      "note": "雁浏览器兼容适配版：沿用 Copy as Markdown 3.x（MIT）的选区 HTML 提取器与 Turndown GFM 转换规则，改造成触屏可用的内容脚本：右下角 MD 按钮一键复制，选中文字后出现“复制为 Markdown”气泡，无选区时复制当前网页标题和链接为 Markdown 链接；不依赖后台页、快捷键与多标签导出；保留原始 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "pageruler",
+      "type": "crx",
+      "icon": "code",
+      "tone": "code",
+      "cat": "tool",
+      "ver": "1.1.01",
+      "perms": [
+        "web"
+      ],
+      "name": {
+        "zh": "Page Ruler 页面标尺",
+        "tw": "Page Ruler 頁面標尺",
+        "en": "Page Ruler"
+      },
+      "desc": {
+        "zh": "点右下角「尺」进入测量模式，在页面上按住拖动即可画出像素标尺，查看宽高和位置；拖动标尺或四角可移动、缩放，也能直接输入宽高数值、切换参考线和颜色。适合做网页排版、截图比对和检查元素尺寸。",
+        "tw": "點右下角「尺」進入測量模式，在頁面上按住拖動即可畫出像素標尺，查看寬高與位置；拖動標尺或四角可移動、縮放，也能直接輸入寬高數值、切換參考線與顏色。適合做網頁排版、截圖比對與檢查元素尺寸。",
+        "en": "Tap the floating ruler button to start measuring: drag on the page to draw a pixel ruler with width/height/position readouts, then drag or resize it, type exact size values, and toggle guides or color. Useful for web design and layout checks."
+      },
+      "size": "44 KB",
+      "file": "page-ruler-1.1.01-yan.zip",
+      "sha256": "9f30b134a17d08f5000882cc94ef88c3e4a1092f373a3e3c6eba00c86a55d2d8",
+      "author": "Peter Newnham / Esteban Rocha / nathanpixodeo（Page Ruler Redux 作者及贡献者）",
+      "license": "MIT",
+      "source": "https://github.com/nathanpixodeo/page-ruler-redux",
+      "note": "雁浏览器兼容适配版：基于 Page Ruler Redux 2.0.0（MIT，原 Page Ruler 系列在 Chrome 商店有 50 万+ 用户），把样式与图标内嵌进单文件内容脚本，不依赖后台页；新增触屏手势转鼠标事件与右下角「尺」悬浮按钮，支持触摸拖动画框、拖动/缩放标尺、调整宽高位置、辅助线和颜色；隐藏依赖桌面悬停与屏幕截图的元素悬停、边界搜索、帮助和停靠按钮，保留原始 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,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"
     }
   ]
 }
