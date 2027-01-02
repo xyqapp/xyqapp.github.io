@@ -611,6 +611,397 @@
       "source": "https://github.com/DanielZenFlow/Pynseq-Weibo",
       "note": "雁浏览器兼容适配版：基于 DanielZenFlow 的 Pynseq for Weibo 3.0.0（MIT），面向微博桌面版网页（weibo.com / s.weibo.com），提供按时间排序、屏蔽热搜与推荐、本地用户/关键词屏蔽、广告过滤与精简导航等功能；为轻量扩展引擎内置 GM_* 存储、GM_addStyle、GM_notification 等兼容层并改为右下角「设」按钮打开设置面板，降级到 Chrome 69 可执行语法；保留 MIT LICENSE 与作者信息。",
       "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "githubcn",
+      "type": "crx",
+      "icon": "translate",
+      "tone": "translate",
+      "cat": "tool",
+      "ver": "1.9.2.4",
+      "perms": [
+        "web",
+        "style",
+        "net"
+      ],
+      "name": {
+        "zh": "GitHub 中文化插件",
+        "tw": "GitHub 中文化外掛",
+        "en": "GitHub Chinese Localization"
+      },
+      "desc": {
+        "zh": "将 GitHub 核心界面、菜单、通知与常见说明翻译为简体中文，覆盖仓库、议题、Pull Request、通知、个人设置、搜索、Gist 与探索页等常用页面（轻量词库版）。",
+        "tw": "將 GitHub 核心介面、選單、通知與常見說明翻譯為簡體中文，涵蓋倉庫、議題、Pull Request、通知、個人設定、搜尋、Gist 與探索頁等常用頁面（輕量詞庫版）。",
+        "en": "Translates core GitHub UI, menus, notifications and common strings into Simplified Chinese, covering repositories, issues, pull requests, notifications, personal settings, search, Gists and Explore pages (lightweight dictionary build)."
+      },
+      "size": "440 KB",
+      "file": "githubcn-1.9.2.4-yan.zip",
+      "sha256": "02653cf05b089ed43841e9d50becb6e9bfdcf170f4a4a99b47681f53a48721c6",
+      "author": "maboloshi（github-chinese）",
+      "license": "GPL-3.0",
+      "source": "https://github.com/maboloshi/github-chinese",
+      "note": "雁浏览器兼容适配版：基于 maboloshi/github-chinese 1.9.2.4（GreasyFork 版，GPL-3.0）。为适配雁浏览器单扩展 716KB 脚本上限，将简体中文词典去重后用 Z85 + raw DEFLATE 压缩内联（以 MIT 许可的 tiny-inflate 1.0.3 解压，无需远程词典），并精简了企业/组织管理、仓库设置、Copilot、Marketplace 等低频管理页词库，保留仓库、议题、PR、通知、个人设置、搜索、Gist、探索等常用页面；主脚本用 esbuild 降级到 Chrome 69；内置 GM_getValue/GM_setValue/GM_xmlhttpRequest/GM_notification 兼容层；保留 GPL-3.0 LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUwNDoQFRv9/f0AAAAWGyEjKC0JCgw1OkEyNz0QExpbrf8dIicrS3CkpqhydXkvVH3T1NXFxsjr6+wXGyFFSU4XGiMRFRsvNDtkZ2tRVFlVVVWIio1eYmUPEhZZXWEOERgyNjwzOD4aIyUOEhgvNTxetP8zOD0nLDINExgyNzwMDxY9QUe9vsEzM0QqKioAf38eIig4ZZo6aqG9wMF/f38AAH9gt/8QFRqys7ULDxcAAAAAAAAAAAAAAAAAAAAAAAAESWQ/AAAAQHRSTlP+/f8A/v7//tIc//7/////////1P8dzxj//wP//zb/lJVzHa01/6XUXFwy//8PBgLU////AgL/av9BAAAAAAAAjMe8HwAAActJREFUeNqt1gmTgiAUB3AIEFut1WpTu6zt2O3Y+/7+X2x5iAqFaTP9Z5qBfD8f6JQiIjMitVElSE2j7dw9k80iIuQrB58kWiDOOXwqg+aRbCI7RC5HteHuCgRqWi8EWpEXAUbPzeohYiNoRBaN6/mGjBB5QhdkJZa0tR1gIrYWcwHmlgP7sYhtpa4AruX8SUtkYOsRXQegDKA6wPLQAQBOiy/sgM06eX4BFLNOwnTwkI+9casi3RLca4B16wFrI/JadGgI+kwHQRJP4pmk3RkMAx0wKpbU93RwoOVV8mAYAihKJKCeBkJm3jimA0bpHQAlNDCwAlGvAPVYPWAeLYEkEnzAwj0J9nCPPQWycg0IguW1CWTMUYxVuQGoE1fdh4lDrwh6MuboHAhpsensxsEm4gLgI9BrdRyMsYMAMAzDThAGiQGGFKvIHwyGrzkAhGWJGQMUsAAwMREAXAksaV8FqE1fAi7okF08FIbhganJWeBYcgyW+pz7p9GPD8Wf8Y92fn99c5L1m9YjFaBdA77fNTCFh2KqtfRvT+JTfUXyKdp809MMTHHDPOYP9mnzevWu0V7Wly93xsvJLh2eqx6mf8R8m5F9qlMW/QPsSyqozxfy+QAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "refinedgithub",
+      "type": "crx",
+      "icon": "mark",
+      "tone": "mark",
+      "cat": "tool",
+      "ver": "0.1.0",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "Refined GitHub 增强",
+        "tw": "Refined GitHub 增強",
+        "en": "Refined GitHub Userscript"
+      },
+      "desc": {
+        "zh": "为 GitHub 增加图片 Lightbox 预览、通知增强、记住议题与讨论上次阅读位置、快捷键及界面细节优化。",
+        "tw": "為 GitHub 增加圖片 Lightbox 預覽、通知增強、記住議題與討論上次閱讀位置、快捷鍵及介面細節優化。",
+        "en": "Adds image lightbox previews, enhanced notifications, last-read position memory for issues and discussions, shortcuts and UI refinements to GitHub."
+      },
+      "size": "26 KB",
+      "file": "refinedgithub-0.1.0-yan.zip",
+      "sha256": "f8ccc56ea05c9290fa3702cfa0773eb4c2ea42eea492803831a34ae00c026fec",
+      "author": "Anthony Fu",
+      "license": "MIT",
+      "source": "https://github.com/antfu/refined-github-userscript",
+      "note": "雁浏览器兼容适配版：基于 Anthony Fu 的 refined-github-userscript 0.1.0（MIT），保留图片灯箱、通知增强、阅读位置记忆与快捷键；内置 GM_getValue/GM_setValue/GM_registerMenuCommand 兼容层，并补齐 Chrome 69 缺失的 String.replaceAll、Element.replaceChildren、Array.prototype.at 等 API；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUZcC8fdjQikDlTqWsbczI8p1g8plnfyl9/f39V/1Xd7uIAqlUA/38cdzM2mVE7pFcjgzv8/f0AAAAWbS8ni0L92Gc8qFkhfDYaaStik0J4tolZqm8hhjwVdjQjhjwdeTU2m1UzmVCDvZNSqlUAfwAdgDfM5NNAs2AAVVU3p1aq0bVGiD0Af3+62sJGmlwaay47pllkr3g/sF1Mm2GWyqQbczE9qVoA/wA6o1cjjEYZbi9//3+Hw5gZby/A28dAsl6cTfhPAAAAQHRSTlNYKRX/l1yl/wID/wMC/v7+/v8A+v7/0v8c////1BYd0RvS/wQC+///AxX//wL//zWV/////61zATUdkAL/x///gf77HAAAAfBJREFUeNqVlmd7mzAURpU0o0sg3SiQotK4Ztv1ns38//8qunggQAQ4H7DGe8SVHj8AgZwAWgl2+Q/Byz+A7HrufMLNNgN4PgnPcLm1k2RpN5Mk9nyQ16GEnzBwEruVxNmjQVQ9mfNud2IPX4HsgsxZ2h3JdiH5Btv3rvnlDQQEArsHe7WH6z7CXAlz04QlpWUad5Tw17Zq2NZ6YhnHB2bBsr5z03Cz8IVzz7ROozDiPO4jqBtwLnsILyi89BBiFIw1XSqh6MmFlN5w6K15zhrbUg2Whd9Fb8GNLIqE+F8SxDSux+OpqAqifJ5lRtqkEOIPCkxfYljOD/U5JhgKgpUMqedlKV8IqnmeYZohWVENy0GBHREHIq8QvOg4eMqUhCNU2/eIViZNgtD3INoFujqczqGwFW0XMBmvKLUmuIkOgsoNqcpRVCcVIaoJVPA3QU/tNy5oTXhUa51hdOqpq3vsUG9K9emIVgXEdeuts3BRF9zGDoJCRHvgK6FST5UWoe8d3OpfgY3dqrDR87f3NW7HWuBRPYyJLtwb0IUrJfj6HdmvGuPSqQJJ4UofuaujV5SGJAz97md0ASm+dmdd8wRSfLGnaNy1gnn/8OnwAx427ctvZpg/f5zMnl4/W/71KS/lJEAYqovvPzTg+3koj34AbOWd+DpIHvIAAAAASUVORK5CYII="
+    },
+    {
+      "id": "tidyurl",
+      "type": "crx",
+      "icon": "clean",
+      "tone": "clean",
+      "cat": "tool",
+      "ver": "1.18.3",
+      "perms": [
+        "web"
+      ],
+      "name": {
+        "zh": "Tidy URL 链接净化",
+        "tw": "Tidy URL 連結淨化",
+        "en": "Tidy URL"
+      },
+      "desc": {
+        "zh": "自动清理当前页面 URL 与页面内链接中的 utm、fbclid、gclid 等跟踪参数与冗余跳转，保留干净的直达链接。",
+        "tw": "自動清理目前頁面 URL 與頁面內連結中的 utm、fbclid、gclid 等追蹤參數與冗餘跳轉，保留乾淨的直達連結。",
+        "en": "Cleans tracking parameters such as utm_*, fbclid and gclid from the current page URL and links on the page, keeping clean destination links."
+      },
+      "size": "18 KB",
+      "file": "tidyurl-1.18.3-yan.zip",
+      "sha256": "aaa1ce1d342659c0d1f2034e6d1869c6c71bb56c2a63e6c5877ecccf0385c071",
+      "author": "Kain (DrKain)",
+      "license": "MIT",
+      "source": "https://github.com/DrKain/tidy-url",
+      "note": "雁浏览器兼容适配版：基于 DrKain/tidy-url 1.18.3（MIT），将原 @require 的 tidyurl 规则库（约 35KB）完整内联进 content.js，不需要远程脚本；用 esbuild 降级到 Chrome 69 可执行语法；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUjp5ye0s0myqwOgndV/6onwK9V//8A/39+x8DB3txjrKYOgXgAqlUmqJsltKUNhHoRlYgNe3IAAAD6/PwNjIElrqALe3UowrEql40luqmKy8VYtawYopTQ6ucPmYut2dUQlolAnpVpurMA//8PenIirZ0PhXskq50Rh3oAVVURjIMPjIFVqqpGpJtPraQmtaZ2wrsOeHAmu6sOenIOenEksaUotaMmuaoPfHMpjoUmuKkYopS64N0Aqqrc8O7B4d6UbyyzAAAAQHRSTlMR/xGfA5oDAv///2oD/v7+/vwA//7+FP7/0v///f8d/9T//wE1HNLUHAMd1AP//5P/U3OSxjUXXLH/pdT/A///zrZQmQAAAhJJREFUeNq1lmtjmjAUhrN29w1OcggYEecE7eqmtV57Wdv9/3+1c7gZkCp86PsBYnifnHNIMBGY6j2e1XOS3gRfAsT93Yf+CT2uLxCTAkhQrHvn5C6nOM+ABKf9nntWvf6OCUH57Nv4WTv8hCKZX7T1u+4+CcRHXLf29x5xLlC4HbSjGu46+HtLApZdIvQJ6Le3+64vBP5y/dZynSkDTmv5bw443QEq+q/fwR/9qAJRdKqVAz8PHdHt0Ms1PLRCC5BVYETPw5oIHDqFJcoAmdPsfwINljSEHKQYX+ZASsiYHr3jzoocJkKZ+1Mg608DjGSDPlMI4zhGVgApDWU7kObI7zgUogxsAfLF6q/oFUBTSiEc22HgeS+yAQAuOj4Gbjx7IDslyXM1Al0R3PLkmaYIUjMxHGSK4+x+88QVlAE0AX9kPhgRodegkYGD5bcFcAKyWCVam4U3WvB0wSHLI0CX64Ja9NYMQK2megRLVG1c0jZwZdnMQfQ2/+VNba3F6yowbCo6TaxQDfC6AmZsxuOxWRgqOOYmy/angPVTpQK1oC9DlaoBl5V3kwWiGYdGXdGf8bcjQFFCD6rJry95jyNHDXj48lVBA6FggmKGG1AtBdtZIIIgUG0JCjDjbXcC7QhY4Yw39u84aRMD1IrPGHx0eMbg/hwC6n7C/vJwMtlsT/m3mxVSPgWAQZBeXlc+LCL+Bx36pEcO3JWiAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "remove-redirect",
+      "type": "crx",
+      "icon": "unlock",
+      "tone": "unlock",
+      "cat": "tool",
+      "ver": "2.27.0",
+      "perms": [
+        "web",
+        "net"
+      ],
+      "name": {
+        "zh": "跳转链接修复",
+        "tw": "跳轉連結修復",
+        "en": "Remove Redirect"
+      },
+      "desc": {
+        "zh": "自动解析并跳过百度、知乎、微博、豆瓣、简书、CSDN、YouTube、Twitter、Instagram 等 35+ 网站的跳转中转页，直接打开目标外链。",
+        "tw": "自動解析並跳過百度、知乎、微博、豆瓣、簡書、CSDN、YouTube、Twitter、Instagram 等 35+ 網站的跳轉中轉頁，直接開啟目標外鏈。",
+        "en": "Bypasses redirect and tracking interstitials on 35+ sites including Baidu, Zhihu, Weibo, Douban, Jianshu, CSDN, YouTube, Twitter and Instagram so external links open directly."
+      },
+      "size": "16 KB",
+      "file": "remove-redirect-2.27.0-yan.zip",
+      "sha256": "73f0d933719fd133e2c77c884d5b25ed787e63341dda4ad02f2a3c6fe87a2ecf",
+      "author": "maomao1996",
+      "license": "MIT",
+      "source": "https://github.com/maomao1996/tampermonkey-scripts",
+      "note": "雁浏览器兼容适配版：基于 maomao1996/tampermonkey-scripts 的 remove-redirect 2.27.0（MIT），支持百度、知乎、Bing、微博、豆瓣、简书、CSDN、QQ 邮箱、腾讯文档、语雀、YouTube、Twitter、Instagram 等站点；内置 GM_xmlhttpRequest 与 GM.xmlHttpRequest、unsafeWindow 兼容层，用 esbuild 降级到 Chrome 69；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVfJbyPZu2PY/GOY+RiVetRErtdILc/P79/AH+/p+uQY/NiK8FhKMAAAP9/f39+UNGqqv/e0vZiK8CHWeZsNs2QY/FkK8MAAABdJLn9/f6BUdxgKL15R9iSZvVXI7elhdxuONJtN87u6fp8SOFWGryPZdpdI8OoiOSHWeazlueLZe/XyfJ/f/9/AP9VAKp2Q9uqVf9jJ8SYc9tYHMHj2fZcI7eHV+b/AP/KtuxkLMOSZfRdJLl7Rtuhf95dI7uRY/EMNfHLAAAAQHRSTlOeJZX0CusbBAL/XJ81AQL/A/9q/v7+/gD7//7+/tIc/x3U////////0P8X/wICA9QDGf///zUdAf/Rc1Md/8elALsmtAAAAfpJREFUeNrVltl62jAQRsWWZutqaQbZAloMOBhwWUtCmuT936ojWRgMthGX/S8Aj84RGqHPmKHO5zlezHxr3ph++YIY39c7FfnYxYjTvTDF5k5cTL2G81SYYtwRDukYgznzlBrBbNusufJCxNsp+4Y74bnhnvjAOcNYuArE1aiHe+E5R9RJqF8jPJHwdIXgeTEJ1/Den/9NCBsTEeZLTYaNIrQRhqEnGn3ZP9nDnwx/F+23iO4mfamzzn2FMoJ/yqux3KcvjkZ9T/0lIfTPcjAilaungqowhMrxVjg31NCuyFc5XvfwK1RcK+oQ4tOO5Xdl63qcW0Fxiirk5bPKJjIU1wK3yQTu981qIuqZH2iTYyGL4dc+h0gOT8eKBMPLMSgy/MsCpPz53GXCngcnAZZr+wOX8KeCb3fzrYzPCQAreyDeRtxBgOXEnuhJOX8kwNfsSMslOAijoT4Hfm/sj2U0chPuWqvVYNBayl6l8ELdAmhh0jN5lr2VqZ2Hw4KE/cU660FBaUh4sB9HvGej2qX8C92Mf2RXA5tyHh5IWAAEFAgO5cBUzkL1R2QJsuLhIqOVzNjtbBFA2wWnlT5iwnCGG4C2QwJ4xUT/sSduBhD/KX10aGKXBdUO7QTbaD59OJkhbth7lfDOXvVS9gLekoLdRbckNzd2WkT8B7Nu1LGlFBmOAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "kill-watermark",
+      "type": "crx",
+      "icon": "clean",
+      "tone": "clean",
+      "cat": "look",
+      "ver": "0.13.3",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "杀死水印",
+        "tw": "殺死浮水印",
+        "en": "Kill Watermark"
+      },
+      "desc": {
+        "zh": "隐藏腾讯视频、爱奇艺、优酷、B 站直播、腾讯课堂、腾讯文档、飞书、语雀、金山文档、CSDN、FreeBuf 等站点的播放器角标、暂停广告、文档水印与图片水印。",
+        "tw": "隱藏騰訊視頻、愛奇藝、優酷、B 站直播、騰訊課堂、騰訊文件、飛書、語雀、金山文件、CSDN、FreeBuf 等站點的播放器角標、暫停廣告、文件浮水印與圖片浮水印。",
+        "en": "Hides player watermarks, pause ads, document watermarks and image overlays on Tencent Video, iQiyi, Youku, Bilibili Live, Tencent Docs, Feishu, Yuque, KDocs, CSDN, FreeBuf and more."
+      },
+      "size": "13 KB",
+      "file": "kill-watermark-0.13.3-yan.zip",
+      "sha256": "66e5dbefd7bc4820a30fca77d1c92254ffc17576e1d766c56eaad7df8908441f",
+      "author": "maomao1996",
+      "license": "MIT",
+      "source": "https://github.com/maomao1996/tampermonkey-scripts",
+      "note": "雁浏览器兼容适配版：基于 maomao1996/tampermonkey-scripts 的 kill-watermark 0.13.3（MIT），保留全部 13 个站点匹配与 GM_addStyle 样式隐藏规则；内置 GM_addStyle 兼容层并用 esbuild 降级到 Chrome 69；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXkTU3rT0+iHx+gGxvgenqvJSXVRkbkTEz+/f0AAACkHR3KNTWdHBzCLS31U1PsUVH45+fRWVmcGhq0JyfOaGjwyMjdlZXz2Njmlpa0Jyd/AAD/AAD8VFTNNTXqpqaqAADquLjLNDTEKyvYhobbRUXaR0eoGxvXdXX/f3/pTEyaHBzjSkrCLS28RESkISGeHBzlTEylICCeHBzyUlLyUlLli4ucHh7gZ2e9UFC6NzeiHR2qVVWqIyPfqKioISHiS0uvMXiuAAAAQHRSTlOcasRB//7+/v8A/v76/v3T//8c0///////HQIBBhj/A//UHf8Z0hf/Ahk1NdT/NcfHl5Bwl/9c////sQOl/2pbU4LeZAAAAkhJREFUeNqVlgl7ojAQhtPdDjBJQdKCuELFra5n7X3v0f//r3YmIEJBwY9Hkzx+7xxBJQJZcYKtSmIzCH4bIi5PnnoHJB6XiIstsMDLR69VT1NMMmCBy57n2S3yvN6aCUH1kN/uIM9bU3AR/07uOvmJsJM4FgmedPQTITAROLWP0Jp6+PS6+ykFXUcA9h0Bv2yrs2zrshFQytKahgZg2gAoPQh9x/HD0Ws9Rx1QeuwUCl9VG6AGTkUDVQca/NHo+XkUmumoSlDTP2v+UFPbJD2q57iqAjqLr3OPOuVlUCJUFVB5v35BzJkvl8Alqd0GcT1+heCq5jtHBqhyB1pXCItW48KwBbbhaF8i6rVMcAp/588BN0d8s4sVQk04qzJ2NwOuaeLyXFn02URZJYKuINsnxX66rgxgpFwG5oy6liEsmru8EdotPCWAlmTrS04HOQEKOIMFWwsDFy5kcoGaDsHc5IIA2jlfQWEpAyD7JpokgVSRISQNY9gDADcxeO8bTcxd9znGXBYO+FEBuCbHd77IB6gCpaXlNCiQ+wE5Md/WudZBQK9xLcFXIOvbifrBZqMn2S8oOAjkOUoNVApqAEDqcGePquEbAZCg/0Ym+DgA2QEgRML729uGR+gEGKbJTZoJ/ANH6IL+jP8dA9wTMDsGuEGR4j3Ibm4J39JYDIczaXpsF8gbTPmxu+pkP5Pwgik/2FMi4KxVUr7wGYOPDimef5gYB8xSfqzYnx1O6Jyyerg9FP724TsH3gI45KPNbHa+V/mZBxH/A4EJXbDaG8sVAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "color-restore",
+      "type": "crx",
+      "icon": "dark",
+      "tone": "dark",
+      "cat": "look",
+      "ver": "0.2.0",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "黑白网页颜色还原",
+        "tw": "黑白網頁顏色還原",
+        "en": "Color Restore"
+      },
+      "desc": {
+        "zh": "当网站因悼念日等原因给全站加上灰色滤镜时，自动移除 grayscale 滤镜，还你一个五彩斑斓的网页。",
+        "tw": "當網站因悼念日等原因給全站加上灰色濾鏡時，自動移除 grayscale 濾鏡，還你一個五彩斑斕的網頁。",
+        "en": "Removes site-wide grayscale filters automatically, restoring full color on pages that dim themselves for memorial days or similar events."
+      },
+      "size": "7 KB",
+      "file": "color-restore-0.2.0-yan.zip",
+      "sha256": "12ca3fdac11c9d9d00591b62b141a1f37536a5889a6813d27dc39154f52bf113",
+      "author": "maomao1996",
+      "license": "MIT",
+      "source": "https://github.com/maomao1996/tampermonkey-scripts",
+      "note": "雁浏览器兼容适配版：基于 maomao1996/tampermonkey-scripts 的 color-restore 0.2.0（MIT），监听 DOM 变化并检测 computed filter，若含 grayscale 则以 filter: initial !important 还原；用 esbuild 降级到 Chrome 69；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXvoFjymRroIhjhVCSX1+zf6uvkb0ziNxzhTRj2zrPgMSP0miCroZ/qs4v1nR/3nyD901jdMCP//wCqVQC8knuYvcv/qlW/Px9/AAD/VVV/fwDyliLviSTiRxwAAADeNCHmVxnsdyfhOyD+/f3+4mfcKyP+jqLpZRj9piLhLCXynB/iQyH1oh7qbCjaIyP/kqr+3WSD2vvuhRr7h5B65P75ewZ72f3tdBr2d2/xVg37yFbuiCP649PrZRfpZxblVxkUMEE2AAAAQHRSTlP/GBvo////4Rr/npr//2nX/1gBA///AwQCAwL+/v4A/v7+/v//+P/9/v78/tP/HP///////wv//P8Q/9D/HdTUJqt9uwAAAnlJREFUeNqV1ol2ojAYBeCwV9y17XQmJAPoCMpQF1yqte37v9X8SYAER4XeejDE+5G4nCqiLLpGa6ON+B1ih19w2mv/vZN2Dy65K8COPvTiuvTbGtUE2FGtH8eLmuC4zwUS/QWuzSKONSij0RH6uGG00Q49017jftymz4hq+BvR4Dn0vgPaANrYU8Omr43FxDuA9+rcBqKceFXgaRdgs0EQL+/hOK5ezeNA7ePWBHJGTODTFDLAd8AGTfKAwKvpdLWCA76zwrkAE88bTFdshdV0dRMcygUmky4WfSZQIMEOUcMLRLxDSwILSXAKZEUFgQrOFVDm8IHopzzrStCKr4IIVvg8lEB5DsiTAMtLchBFpS/3dA4C2BN/YZUFDlH0wUEpglbZZ4JH9qFYgCjN59IuvBXnbsDP8WkwOKEgVfolAMISpFGAkA0e/tIUPXYRzPCHREsAHwa+L1i2nM1mWeqnPrLg3djuTVs8kh8BfEG5iOjPlrPUt8WzWW/Xtq+EAeVU9JnwLQHMvbk2lMaxAuy8D+Kt+Ijs19sOuQXeJMgsCZ78BuCtVWxpvTVvAaKCjpUvUN3SA3xafVLEkMC2TdOy4PoAEDHygk8YIDL5EtkyI6Sz3e95/0kpXAIQPFlCmDChvjWNe4DYGcRO+PgRgNkxSHIBkoogSQIT/OYQw0icSv9/kAiTU8cpxgpwklANLJBcG+fnOqJuFdzL79CBf8ZDuG8MXAA6DJoFgE7RkbpNAexovEMveuMlQlhgzL52G4owHNIx+2I/Un0e/qlNOB/SH+Knw0/66s5r4+qsL36c6HBznXuXd9wh20oB6IvOmP56I7qeX5ZS+g+cKSM6k/6H8QAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "githubhelper",
+      "type": "crx",
+      "icon": "code",
+      "tone": "code",
+      "cat": "tool",
+      "ver": "1.1.0",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "GitHub 小助手",
+        "tw": "GitHub 小幫手",
+        "en": "GitHub Helper"
+      },
+      "desc": {
+        "zh": "在 GitHub 仓库页直接显示 Star、Watch、Fork 的精确数量，并支持点击 Markdown 图片放大查看。",
+        "tw": "在 GitHub 倉庫頁直接顯示 Star、Watch、Fork 的精確數量，並支援點擊 Markdown 圖片放大檢視。",
+        "en": "Shows exact Star, Watch and Fork counts on GitHub repositories and lets you click Markdown images to zoom in."
+      },
+      "size": "15 KB",
+      "file": "githubhelper-1.1.0-yan.zip",
+      "sha256": "0d73585008a870a7f4441d0ce6c39c1bf2902c7f7b4b84fefae8a6afd26193cc",
+      "author": "maomao1996",
+      "license": "MIT",
+      "source": "https://github.com/maomao1996/tampermonkey-scripts",
+      "note": "雁浏览器兼容适配版：基于 maomao1996/tampermonkey-scripts 的 github-helper 1.1.0（MIT），保留仓库计数展开与 Markdown 图片点击放大；内置 GM_addStyle 兼容层并用 esbuild 降级到 Chrome 69；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUfY9vs0mmen5geRaU1a+WWreQ1bOgAGX8ePZJ6l9sdRJoePJJgerMkPY8YUdcAAP9Vqv8eQJt/f//Oun5VVaofQJlSfeEA//80ZNQgSa8ePJIeQZsAAAA1a+MeRKX9/f4tW8Y3cfE0bekoU7kaPItmh9MiSa4RPKdFasMgSrHk6vczZtX71mVNdM9EZ7y4x+sAf38AVaoyZNTT2/EgQZrnynEjVMUdPI9xh7Pc4/ODm9SpuuOWq9xVVf8eO5A1at73NIHwAAAAQHRSTlMV///Smv9pAp7/INT/Gv8BA58C/wNq/wH+/vz+AP3+//7+0v8c/x3//9T/F/////8CA9D//P/UM///////A1M1GCjhPwAAAjFJREFUeNqVlut6ojAQhuP5XNvd7i7RkAYjC1XQUmU96/3f1c4AkWitxO9HMpDvTSZDHoAwVP+ZFerwJ+kINh/Q16ujO6rWSebF5geb1m2nQHZ1yg4pQNh05NiFckYnJAjkY+QHwjlBMqT/Ssz8KNIn5JnVHcvQ71TZATZg2Zap7BPsoW7ut2AJwqoPAPYnAJ+FwDrM4ykAhfPGa1EIiEwYrkvlIkBYbm0OqrXCdSmOgyCOy3cAYdUmb0q/uwHqvMYNQISLt1zu0zoISuUnNUoI+3ftz6afTFKgXPoZxOfRr4C1Qd+i5UMYbheugC13S12hAeJigRr653mVfF/ArmYiK14CCH3DmMjGElqBVaMD5wmFiwu08jvaYBIBUBFUu7VHIITQzaShYKQAvAtKpQLkDuuDKai6hme7pDkAiJQ5gJF6dmE6mZQ00V8FpIzkSUowKBXgc7xPlRDIryj1WqmJUt/3XRVrQkC/5iGa9p6knHszE4AmqfgeJMV9DGcXAL8GqLdNzxz3shWKAMrTs7rZ1XYbM0Dqp9sAgG3sNf9cFgKUe3I7h3Qmi/l25l0W6SaAiEfxYXnQ0y9ABUp+JRzRe023gW/M94HbGibA0Fh82Sbs5QGAVuBl/OsR4AWAtrl/QNuMRKxJB4ZadqIP0mi0B0NTYsUi/OyuDInhkUX4YY+AWBrkMziyRvrrELFxswhZdpor9J9/TlbNzj1/p3nEiRXAGoCwXm/8jXrjbFrG2H+UBv9tlAamTgAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "xiaohongshu",
+      "type": "crx",
+      "icon": "read",
+      "tone": "read",
+      "cat": "look",
+      "ver": "0.2.2",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "小红书 Web 增强",
+        "tw": "小紅書 Web 增強",
+        "en": "Xiaohongshu Web Enhancer"
+      },
+      "desc": {
+        "zh": "自动开启小红书网页版「只看图文」模式，并支持按标题关键词无感过滤首页信息流，提供菜单设置屏蔽词。",
+        "tw": "自動開啟小紅書網頁版「只看圖文」模式，並支援按標題關鍵詞無感過濾首頁資訊流，提供選單設定屏蔽詞。",
+        "en": "Automatically enables the image-and-text-only feed mode on Xiaohongshu Web and silently hides feed cards matching your title keyword blocklist."
+      },
+      "size": "22 KB",
+      "file": "xiaohongshu-0.2.2-yan.zip",
+      "sha256": "478e6ae6ec5074bfbe5db70f76bf4381938065d9425e14c19a84501969185713",
+      "author": "Onlydreams",
+      "license": "MIT",
+      "source": "https://github.com/Onlydreams/xiaohongshu-web-enhancer",
+      "note": "雁浏览器兼容适配版：基于 Onlydreams/xiaohongshu-web-enhancer 0.2.2（MIT），保留自动只看图文、标题关键词屏蔽与设置面板；内置 GM_getValue/GM_setValue/GM_registerMenuCommand 兼容层并降级到 Chrome 69；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEX5VHLxSGjkKU3+/f3aHELqNFYAAADdIkfcFTz8WHb85+vwh5vZGj3jHUP1t8P5prX3ws3xepDuaoPjKEzlKE3rNFfuNFf0mar7VHH/AH/xYn3/f3/zSmrxPmD63OL1Tmz/VarzOmH5VXT1jaD61Nv/AFX3VHDTGkH9V3aqAFXZG0HiHEbbHEH/AAD/VVXgG0K/AD/6V3XcIET6VXTdIUR/AADdG0DdIUjXHUTaGj7eI0feIkf2sr//AP/lGT8AAAAEQNeJAAAAQHRSTlP+/v7//P4A/v/S//8c/P//////0x3UHf8VAv8C1P3/GwMXlf//AzU2cwNTGMYBA7EEpZdcNQKQahoxpc//ARQA5r+JqwAAAj1JREFUeNqVlgl7ojAQhieBGRUaOXZbEFdqvar16Pbce///z2oSoCZUKL4+ignfG2bgQQFS7Kf0KYd/egPqY0yUPs0GLTysUx0rhDHdrOFTZilNC2FM1wPowGClDJD5tFNespJh2B865wHS/QimtO6chwc6AKVwBivZw9M5wkwKs3OEgRQGwIwZxlircQ30TYVKgGVz+KgY+9O6EDhekLFmakdg4Ehi5gcmfk0whpNE5gPGho5JOGkUwHMcjzG0haEh3FgCBnJ3BGGWeAo50NvAEK6ALu0Ohmr5UPUVydF8Yvc8sQQMVUGxWlgKqAQfbQFlSZfVHKqOvVBVEuFpAQuhnMT5e5dq5oSAiFdaqGbLvKevzEcBjwKWNQV+XhZ0QkBTKBzkcVVQXShDpiDhqqgF51wPlOxztLEEjguZyVgcya+FELUJnOW6ZfluFb4g18iQV56mhRpUAjdA/vUocBRJdR30vhMC18JxBPlfP2ZYLqYF0SoI+UKIk7keZFrgLQIEYe6VPVhNNwgier9lvOp+KL5l4vQRmNNA3CBgng8TPwaedBTkmXH7fVe44NuwWg+92pngvb5NFejxXiGYuDV0sIL3tkC/LcGNQwvfNffyP/LH+IcteLWG0TT4oxR+WhX1YWgR2Ud4JljSIzdKrvfbt/rZbUbwMtq6llHDFMQzbYBGdCuE2wVxRxv1x77sZgiZ/148Oizp4t5td4QQ97cqXzycjIh+ve7ahN3rnVq4EuhFKvR/e9FIuSwRvQFLeDa76OQxNAAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "douyin",
+      "type": "crx",
+      "icon": "speed",
+      "tone": "speed",
+      "cat": "media",
+      "ver": "6.3",
+      "perms": [
+        "web",
+        "style",
+        "net"
+      ],
+      "name": {
+        "zh": "网页抖音体验增强",
+        "tw": "網頁抖音體驗增強",
+        "en": "Douyin Web Enhancer"
+      },
+      "desc": {
+        "zh": "自动跳过直播与广告、屏蔽不想看的内容、切换最高清晰度、净化直播间、分辨率筛选、AI 智能筛选、极速模式与每日观看统计。",
+        "tw": "自動跳過直播與廣告、遮蔽不想看的內容、切換最高清晰度、淨化直播間、解析度篩選、AI 智慧篩選、極速模式與每日觀看統計。",
+        "en": "Auto-skips live streams and ads, filters unwanted content, selects the highest quality, cleans up live rooms, filters by resolution, adds AI smart filtering, speed mode and daily watch stats."
+      },
+      "size": "57 KB",
+      "file": "douyin-6.3-yan.zip",
+      "sha256": "aed74ec9336127f019565be8a798f02fe0f1685eaffeb58c57e297076edbb37f",
+      "author": "Frequenk",
+      "license": "GPL-3.0",
+      "source": "https://github.com/Frequenk/douyin-enhancer-userscript",
+      "note": "雁浏览器兼容适配版：基于 Frequenk 的「网页抖音体验增强」6.3（GPL-3.0），保留自动跳过直播/广告、内容屏蔽、最高清晰度、直播净化、分辨率筛选、AI 筛选、极速模式与统计；内置 GM_xmlhttpRequest/unsafeWindow/GM_info 兼容层，并补齐 Chrome 69 缺失的 Object.fromEntries、Array.prototype.at、replaceChildren、queueMicrotask、crypto.randomUUID 等 API；用 esbuild 降级；保留 GPL-3.0 LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUYHzYOEl3c1NrtnrAjpakRGi5FUGInMkYXITRb2tlzc3qe5uanS2c9S15Tr7ORGzwRGSzDO1ssYG5CT2JCT2E8SFpiLkeaOle6m6k9SVy8dYmcv8TBu8L+b4pVVao7R1kSGy4ZJDf8/v4AAAAvOkxDUWQRGStBTmBp9/L95usgKz7+w9AiLUH7c43Y/v6yV3NJ2tlImqS1tb0aJDcZJDg1FC19PVi7usFBTmE8RlhUFjIZtLX6uslVVVU6RliVIUL439H9AAAAQHRSTlMhC////5791M3/BP//L///WP//apqa////af////8D/v3+/wD+/hzT///+//z////////THf////sa////A8//eYgAVAAAAgxJREFUeNq1lut2ojAURsN1vNdbte1cICRigZTWTmcKA9r3f6ueECioAeOP2bgwWfk2OTEqIFKwJxcpI4ifNELSxXLbwXIxJmRQCQOCFsnmEsu0mATxfLrdJI7tdGDbyWY75gaCeiDvKJAkY14M2e8PSnkwnJRo6Be5V8yDcUv2iAycKxhDSfeJeh6mQOQ2kX4qK6lxAOEgG5jPzbnU0KQCtR+Hwz6VCal8BtvzvHh+UaC7/ougr4Px1ZnQNuHVk6IfC9+uErQj4S6KojwPvCiPeCvyRMuoBfp2JKw+Pm7WPDa6gdYoL1urE6HqUtPMsmwHgjfMMtPs82ommQnNrwjlJVHqwAGv73EMn2ZQVh7zUwBvcTwU4yAwIRQ49N3zWlctEkwIrBTughaM8pqMMYRIj7FQKOvZbPR8xmg2W4t8WAkhC8PyGpPHMybV5UN+CAHAGHyKf0gWgKEUPg4wDMJvhjHv8pMr2et3N6zGAS6UzUoInmp+BpVQwQV8Iuwa6KfC27kAG1VTlIRbBSxfwyUhqslVBP1vA11lhuau/Z81nPDaKfBveGPjnviPqVN4MAzjTwPoPnQILv4HNMeLftPwEbGwW1No7X3cgz/j6VGiG2yB4LtXgAjSiKWe7xW3Xf+aCYrbLlLNT3mYqBtTgsSjg0Z8hXVYqAij8lkFWb3O1VrT4hmmFgC/gzr1CVS7MHipK8YJAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "bilibetter",
+      "type": "crx",
+      "icon": "toc",
+      "tone": "code",
+      "cat": "media",
+      "ver": "1.3.1",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "Make Bilibili Better",
+        "tw": "Make Bilibili Better",
+        "en": "Make Bilibili Better"
+      },
+      "desc": {
+        "zh": "隐藏 B 站首页广告与空白推荐卡，提供动态宽屏/裁切、播放器裁切模式、专栏正文复制恢复、跟踪参数清理、CDN 优化与内置设置面板。",
+        "tw": "隱藏 B 站首頁廣告與空白推薦卡，提供動態寬螢幕/裁切、播放器裁切模式、專欄正文複製恢復、追蹤參數清理、CDN 優化與內建設定面板。",
+        "en": "Hides Bilibili home ads and empty recommendation cards, adds wide/crop modes for the feed and player, restores article copy, cleans tracking parameters, optimizes CDN selection and includes an in-page settings panel."
+      },
+      "size": "33 KB",
+      "file": "bilibetter-1.3.1-yan.zip",
+      "sha256": "a7aa3bc6050ec4337e11987b7f58a0b4f2442a63f69da4e64c1873480b1180b2",
+      "author": "W-ArcherEmiya",
+      "license": "MIT",
+      "source": "https://github.com/W-ArcherEmiya/make-bilibili-better",
+      "note": "雁浏览器兼容适配版：基于 W-ArcherEmiya/make-bilibili-better 1.3.1（MIT），保留首页净化、动态宽屏、播放器裁切、专栏复制、CDN 优化与内置控制面板；内置 unsafeWindow/GM_addStyle/GM_notification/GM_info 兼容层并补齐 Chrome 69 缺失的 Object.fromEntries/replaceChildren；用 esbuild 降级；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUsquVNyvpHwvlEu+654PM/ufFGw/jb8fs8tu4AVf8AAP8Sltc7te0Hisz5/P4tquRCu/EAAABGxv5uxe0BhMqy3fJFwPeEzO4couIdoN4Ul9diu+bJ5/YUmdgsotyV0vAAf/8pqOYFh8kmqOY9tus6tOwPqO4GisxFruIFic1V//9///8GjM8A//9Vqv8Af38mm9VEvvUAf78douAEh8kWnuE9t+88wvJJq9xDu/FGw/pGxPkAqqoAVaoanuQzmczKRw7fAAAAQHRSTlNpEV0P/6mi/y4DAf7+/f/+/gD9/xz/0//9/dP//x3//wIbNdQb0BLI/5QDAq0BAwL/zwzUU/+TFf85cJcDAx0F7exnFgAAAftJREFUeNrN1tl6mzAQBWClezsIGDBY1NQQmnjfkqZJkzTt+79VZ1hsNgX5ruciWOj8AhF/tgVyvqxwMLttfhD8Z4/48OY5DG/C3tDpD08XiOsKrPHvkzeY50tcFWCNV6HnuUPxwkcWAlPuuwbxvEdaXGx3FzdGfRYP21SsUBj2SbzHncC3lmuZxvtEexCeZQ7uCdyfA64JXFvn5Or/B05PGuBS4Pda3fJ74jo64Ph2bxLnuKAzY1BeWdfPRdWpAcf5aNuBP27FT0i4xw3xLVWvXeqr7p7V2LZ9HUiKF+WC5dFvgR+OaoKArsRHWjluAuUoBkqpBuBt8jEub/4IVKTUjEFEGQbcUtEfgV8VcCJYEAAHChBNIQd0YmLbE5rmKDgB4OaYJqYMpjQuQFQAKMG3NoA2gDoALYASLAwATIIgLyyCoBi3wc8WaMfVAbqXuA8kxVa6AN6RCDqJyy2dwHEw1b29FxoAhyTuqQdTqQMg3eJfcEpsj2V93AKd+XwFqQWSHjk0AMjADrRAAr0vm32Q9CR+1c6NBG5AVqFHfhqUp+gSBKrRnD/uoTHfyeFQm14SGEnzQIbiMy7BuD9/ScU+PeMSGb7w125m2r/D3/zFPiMBZv3b4qfDDG83QwTkJuN+8eMkRcyW89f68+Ud0v1UAPdEcPRKymUR8R+GSo/5hy4K7wAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "han-simplify",
+      "type": "crx",
+      "icon": "translate",
+      "tone": "translate",
+      "cat": "tool",
+      "ver": "1.7",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "网页繁体转简体",
+        "tw": "網頁繁體轉簡體",
+        "en": "Han Simplify"
+      },
+      "desc": {
+        "zh": "自动把网页中的繁体中文转换为简体中文，跳过日文、韩文、越南文以及代码、输入框、可编辑区域，适合阅读港台站点。",
+        "tw": "自動把網頁中的繁體中文轉換為簡體中文，跳過日文、韓文、越南文以及程式碼、輸入框、可編輯區域，適合閱讀港台站點。",
+        "en": "Automatically converts Traditional Chinese text on web pages to Simplified Chinese while skipping Japanese, Korean, Vietnamese, code, inputs and editable areas."
+      },
+      "size": "53 KB",
+      "file": "han-simplify-1.7-yan.zip",
+      "sha256": "78bfb884222f2322c33dc9dda6759487c698c64c36d3903f2cf405bfa6638941",
+      "author": "tiansh（田生）",
+      "license": "MIT",
+      "source": "https://github.com/tiansh/us-han-simplify",
+      "note": "雁浏览器兼容适配版：基于 tiansh/us-han-simplify 1.7 的 HanSimplify（MIT），将原 @resource 的 t2s 转换表（约 147KB）内联进 content.js 并移除远程资源依赖，默认全站启用；用 esbuild 降级到 Chrome 69；保留 MIT LICENSE 与作者信息。与「网页简体转繁体」互斥使用请勿同时开启。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUjVtYeT9gjWN690vkAf38NTuBHhfIiVtz8/f4qZeUAAABCe+w7dusdUdokXOJsl+9IiPUYTdna5PqYtvMaTtqwx/YZVuEoZObk7PsqZuZ3ofLK2vmkvfNPkf0Af/9ki+lFhfCMq/AJVfUiV904du5Vqv9KfO8lXeBHh/R/f/8dU9YhU9oAVao4detHhfBJifdIh/QiVuRHh/RVVf8gVNseUdseTtsA//8AAH8AAP8eU+BBfe0dUNwdUd0AP78hVt2Ei0zdAAAAQHRSTlMZXaX/Av/+/v/+AP7+/v7/0vb//xz//h3/1P////8C/xn/Cc8bAxXUlQIZNQPUNXNcHaUDl041AQIBsdTHkARqVUbctwAAAmlJREFUeNqVlutimzAMhdnNIGHsJNSU5Z60ydLL2q73du32/m81yWADC03I+eFY4XyW5JhAgKyXFe7V6sl+BDx8RZzfbHo7dHs9RzxzwBkG12IyETtEVzdrXBXAGc57O90l07tiIsAprrv4WVdczMvduie6av40DVZ4PekM3OJdgHNxgK6oh5tDgA0Bm+ZXUsqWqVOPgEbLsdBab01rOm0CscijaCRZQo6iyMhCtX1iIHYS8ksURakeDodaDv10KKQzxAT8FpU/jbw4l1MqhQPWdcAuWmpgojrgi6AefoqGX3MWMxnxKGjMuXUPSAuUoeRFNbBrJNOcBtBcG8gqgTwmIHaAID/ZU0O7KcVYx0KYlHfW2y3wnT6sKEUKnCUGLsg2nfNonENKOGWgEgAMyCUHUV0GmgCAC4Ux4wV1IMzAqwEAHFvAEYK7XmioJDmZB8ADUAFD0OPUqw7YFRxgESiA+k9WAWXKCmDZkrLa+RjYTTC1GptA7ACjAJT2QLYXGNF50GMHjD8CVNxe0h7g26FAf6uHLUCVQeaBEZ27eNECKAJ+gCpUA3xJWZZbwFkagNoGck4TpYm3tAK8nWLGKm9r/T8QlkFSAGKxmPUTUr84JLk3hCok4ESFpSwwI2M/sQUnXE9u4sQZCPhVB0JFtyGElYBCSCr/FhAm9astsQrPA/ysws5SJ/Rn/PcQ4J6A8/AA4AKDJd6r7hVdToPn6TJU3RNc8mP3IlNJB4XqAS/5wb7ER9WBUOoT/ileHZZ49JqobJc7U+o1YH/xcjJFfHx/4zPRrqT/9v7ACzsAn6c8XR59pPNyWUT8B5q9bLTKaMFIAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "han-traditional",
+      "type": "crx",
+      "icon": "translate",
+      "tone": "mark",
+      "cat": "tool",
+      "ver": "1.7",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "网页简体转繁体",
+        "tw": "網頁簡體轉繁體",
+        "en": "Han Traditionalize"
+      },
+      "desc": {
+        "zh": "自动把网页中的简体中文转换为繁体中文，跳过日文、韩文、越南文以及代码、输入框、可编辑区域。",
+        "tw": "自動把網頁中的簡體中文轉換為繁體中文，跳過日文、韓文、越南文以及程式碼、輸入框、可編輯區域。",
+        "en": "Automatically converts Simplified Chinese text on web pages to Traditional Chinese while skipping Japanese, Korean, Vietnamese, code, inputs and editable areas."
+      },
+      "size": "389 KB",
+      "file": "han-traditional-1.7-yan.zip",
+      "sha256": "b7cc0098f7231128bdf85f25d71ef369fc8fefcc1a1efb79d6991c97fbaec2de",
+      "author": "tiansh（田生）",
+      "license": "MIT",
+      "source": "https://github.com/tiansh/us-han-simplify",
+      "note": "雁浏览器兼容适配版：基于 tiansh/us-han-simplify 1.7 的 HanTraditionalize（MIT），将原 @resource 的 s2t 转换表（约 1.4MB 原文）以 Z85 + raw DEFLATE 压缩内联进 content.js（用 MIT 许可的 tiny-inflate 1.0.3 解压，压缩后约 476KB，满足雁浏览器 716KB 单脚本限制，无需远程资源），默认全站启用；用 esbuild 降级到 Chrome 69；保留 MIT LICENSE 与作者信息。与「网页繁体转简体」互斥使用请勿同时开启。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXebhbevKGdOACYRAu4YA9/HwDPdxneghnegRqbRgzlwJy+gE++fEfReRnEaxTPhjyZWwXSnGv//wD/AADbgxrAf0vPdxqaRgyvVgr+/fwAAACjTArDbBa9aBfihBvoyavZgBqUPQjy5NfYpHHGeC3t2cjIhkvs0rn27OPPmWqtVQO1aCmwVwnju5TatJXLdhrPdxm8czbdgRvXqoJ/fwCnTgiWQwz/fwDBYQTUkk6ZRAyZRAuaRQyiTQr/qgC4YAjxHmxhAAAAQHRSTlMa//9Y3gOammqt////adT/D/8BAR3//v3+/wD+/v7+/9Mc//////////8P/9T//xnQ//j/Ah01Ah3/yJQZ0wMdY7hazgAAAp1JREFUeNqVlol6ojAUhaPd7DbdZiALNAohbAOKdnRcpn3/t5p7AVO0UvF8H1s4/81JggLhqJd3flTkuTrg7o3z8eBqOJwMDwqarwY/OV9sgQV/HExfj2h6NebvFbDg4+Hr1Dqm1yFBgkAe8FsdNJ0SKE5eEjLp5AfCGj+/kXd+39EPqS45IZxYJwjs/H7a3Y9d8MsTAGsCwKT9tuN8aRrvASoMQvChLGuZPS2PAI5kjMlKSydkzK/ZFsDJ2KdiBbsQJVULgH7P30pJwz44TeDHTqAgk9mNhE3pqgPGIqkM4PxFwDGTkkWmqo+nDzSGM2rsJXBezwrIdT3mw6YgvsZEnvIYU+Z+DZhLLctMHsMgMsz9sqvMbRBuE3B9tiOXBtiJ6zb8FIDfkKSSUhmE8FmgZhBJ6ZuSk9o1ovQDAWquJUwrmH2INsPyrNx5S+MvATzWLd5noCDA4hQnK1LGb4AaUSotyukJYtfN/AwINfM03dorgDaU+rhSOcQudLkomu4q2QN0mTn0qgWMejE9AsBMRrUbYhW9KBbfA8JVcQ+HHsap6MNzwfJvAeVLLO/luih07M8QDVLRCgjJDijS7QCO2fOCIMQFy+M41gWuoWiNJNL0Vy5TIQoA0r4O8juaN/30zy5QxCGmFv07BGg1tTtLUQJiW756MvJc5niWiqIcNfOo6UMA8I+KSlTk+JtO+7fVWKHdprcwBlgLY2kCoN4TtYU4D0C9tDTYdhqLhvYA2/562mirAXGKHgm/praRqA9l4QMSK/gzPjt87zCwBmBjnwDMOUn4unMXYpUsyMXbxu5MzHmCr915V/8ZT/DFngAhuvkvqk+HhI+ujyHCvp6j33yczNer7/yr9RkW3gL8Aj9URptRizajuizn/D/F2/L0ztYxJwAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "autoscroll",
+      "type": "crx",
+      "icon": "speed",
+      "tone": "speed",
+      "cat": "tool",
+      "ver": "20260727",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "自动滚动 Auto Scroll",
+        "tw": "自動滾動 Auto Scroll",
+        "en": "Auto Scroll Down"
+      },
+      "desc": {
+        "zh": "按 Alt+S 或点击悬浮按钮让网页自动匀速向下滚动，支持再次点击加速/切换、回到顶部与失焦暂停，适合长文、漫画与信息流。",
+        "tw": "按 Alt+S 或點擊懸浮按鈕讓網頁自動勻速向下滾動，支援再次點擊加速/切換、回到頂部與失焦暫停，適合長文、漫畫與資訊流。",
+        "en": "Toggles continuous auto-scrolling with Alt+S or a floating button; supports speed switching, back-to-top and pausing when the page loses focus."
+      },
+      "size": "8 KB",
+      "file": "autoscroll-20260727-yan.zip",
+      "sha256": "1240ad6669f55a30c225399e26eb96bb6d1cbea68839cbf21843d2bfc7706869",
+      "author": "Rami S Ejailat",
+      "license": "MIT",
+      "source": "https://openuserjs.org/scripts/RamiEjailat/Auto_Scroll_Down",
+      "note": "雁浏览器兼容适配版：基于 Rami S Ejailat 的 Auto Scroll Down 20260727（MIT，OpenUserJS），保留 Alt+S、悬浮播放/回到顶部按钮、进度条与失焦暂停；用 esbuild 降级到 Chrome 69；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUfqeggottbstyu2e0gp+YEcq1Vqv8xj78Af8FV//8doN0Ec60AAP8Fd7IbmNMDbKb7/f4AAAAKh8UepeEeod0Hgb0hqukkmdEgqemr1OkAaJ0qo9tLp9UGh8YFeLLO5/QhsvQrjcAFeLQHiMYZmdZotdsTm9aMyOUAf/8A//8Af38KqPQAVapiuuMDaqN3w+gCbKUCbaYDbaYHgL0Cb6kmrPaGwd4gre0AaqYeoN0fpd8EcqsAqqoeqOZct+JDruBrbxw2AAAAQHRSTlNpHf//pZ8D//8Dx2oB/v78/wD+/v7+/f/T/xz//x0Z////09TS/xj/AgECCQP/Nf9TxpLUsRH/lxuTOTUD0P//ymIbBwAAAjBJREFUeNqtlmt3ojAQhuO23XtiJkgixUW3u1pRa6vb+3bb//+vOgMhhKCWnrPvB2Bm3mcmgaPAgPR9CW9qmRcnRocFhuxueEDH7AYgr4AcZkxPJhO9V1S8m8GyBHLoDQ+YHTR8JILhenr/JlGkdXRImhyPMAeWP92Qv4t0tMzn7Auwjv4omhzDRwa9SHcFBrqHe2B64JSmg5b8nH5A4MEDhGgRqRB1EH1F4HfkMiJ9EejwGmCkdV2PxKwArIx4kZc4RDjh5TOmTBUPQiCVcpwKZ8BEIuVFDYgmIMRIoi4tgYcLilvAIADkUVq3fwMQ54WFhtj2UiaevQT8WIzGhWucmrK9fG6UxY8AMG6Ia29C4JdoEsoOIX1QgV8FAFZNPSQxhd+0AFXvoPSUQ6g9hsnU1ZWyQJVR+OCmSpHtvEYdoCxAZ+UAu5AipcyRlA5QDaA0lA+OhuDSld0+AZWnAZDGdrefKbB7N74hBCrTlHN7d5NGuQ1wY32WHPE4BP6o2JPi8a33oBVXflnFLQBVDaH2vFnaDcSc39r2cUsInCkeCAkcMiouwkq2CyhKMd8pAvaU/iPQSv506gYk9XMYdwL8n+inLsAocZrumnAS5vqewtoZ/hl/e89NOkHg/j3AX2Ar2Hb3b1ZztphnuOzGwveJBqwYvknXvJO/z69gRS/2VTeCo39Rfjo8wel1/zCD679eQ1Z9nMwB1tvNIWCzvaKlVAAsEIEsO92j+8x+8wDAKyWRpfoHVS96AAAAAElFTkSuQmCC"
     }
   ]
 }
