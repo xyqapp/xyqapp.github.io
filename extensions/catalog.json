@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "extensions": [
     {
       "id": "clean",
@@ -372,6 +372,95 @@
       "source": "https://github.com/nathanpixodeo/page-ruler-redux",
       "note": "雁浏览器兼容适配版：基于 Page Ruler Redux 2.0.0（MIT，原 Page Ruler 系列在 Chrome 商店有 50 万+ 用户），把样式与图标内嵌进单文件内容脚本，不依赖后台页；新增触屏手势转鼠标事件与右下角「尺」悬浮按钮，支持触摸拖动画框、拖动/缩放标尺、调整宽高位置、辅助线和颜色；隐藏依赖桌面悬停与屏幕截图的元素悬停、边界搜索、帮助和停靠按钮，保留原始 MIT LICENSE 与作者信息。",
       "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "bilicleaner",
+      "type": "crx",
+      "icon": "clean",
+      "tone": "clean",
+      "cat": "tool",
+      "ver": "4.6.0",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "bilibili 页面净化大师",
+        "tw": "bilibili 頁面淨化大師",
+        "en": "Bilibili Cleaner"
+      },
+      "desc": {
+        "zh": "深度净化 B 站桌面版网页：隐藏首页/播放页/评论区广告与推荐、精简页面模块、净化播放器、过滤视频与评论、设置黑白名单，提供 300+ 可开关选项；点右下角「净」按钮打开设置面板。适合用桌面模式浏览 B 站的用户（手机版页面自动跳过）。",
+        "tw": "深度淨化 B 站桌面版網頁：隱藏首頁/播放頁/評論區廣告與推薦、精簡頁面模組、淨化播放器、過濾影片與評論、設定黑白名單，提供 300+ 可開關選項；點右下角「淨」按鈕開啟設定面板。適合用桌面模式瀏覽 B 站的用戶（手機版頁面自動跳過）。",
+        "en": "Deep-clean desktop Bilibili pages: hide ads and recommendations, simplify page modules, clean up the player, filter videos and comments, and manage allow/block lists with 300+ toggles. Tap the pink button at the bottom right to open its settings panel. Designed for desktop-mode Bilibili pages (mobile m.bilibili.com pages are skipped)."
+      },
+      "size": "228 KB",
+      "file": "bilibili-cleaner-4.6.0-yan.zip",
+      "sha256": "0dc7020322022f015dac67b8fdb9901f779ccede883e2b15fac1e81abf0754be",
+      "author": "festoney8（bilibili-cleaner 作者及贡献者）",
+      "license": "MIT",
+      "source": "https://github.com/festoney8/bilibili-cleaner",
+      "note": "雁浏览器兼容适配版：基于 bilibili 页面净化大师 4.6.0（MIT，GitHub 1,100+ 星，B站深度净化脚本），内置 Vue 3.5.48 与 GM_* 本地存储兼容层，并按扩展运行时限制拆分为 guard.js / gm_shim.js / Vue / bili.js 多文件注入；不依赖后台页与远程资源；把油猴菜单命令改为右下角粉色「净」悬浮按钮，点按即可打开页面净化、视频过滤、评论过滤等设置面板；手机版页面（m.bilibili.com）自动跳过以节省流量；保留原始 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "csdngreener",
+      "type": "crx",
+      "icon": "code",
+      "tone": "code",
+      "cat": "tool",
+      "ver": "5.0.5",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "CSDNGreener CSDN 绿化",
+        "tw": "CSDNGreener CSDN 綠化",
+        "en": "CSDNGreener"
+      },
+      "desc": {
+        "zh": "专治 CSDN 广告与弹窗：过滤首页/文章页广告、推荐和浮窗，免登录看全文与复制代码，屏蔽强制跳转登录页，提供多种个性化排版与 HD 阅读模式；点右下角「绿」按钮打开绿化设置。",
+        "tw": "專治 CSDN 廣告與彈窗：過濾首頁/文章頁廣告、推薦和浮窗，免登入看全文與複製程式碼，封鎖強制跳轉登入頁，提供多種個人化排版與 HD 閱讀模式；點右下角「綠」按鈕開啟綠化設定。",
+        "en": "Cleans up CSDN: blocks ads, popups and sponsored recommendations, unlocks full articles and code copying without login, stops forced login redirects, and offers multiple reading layouts and an HD mode. Tap the green button at the bottom right to open settings."
+      },
+      "size": "75 KB",
+      "file": "csdn-greener-5.0.5-yan.zip",
+      "sha256": "546e30a08ef793f40ba59db1b5853606e5a6ec790836a4ab674956f135fd59da",
+      "author": "Adler（adlered/CSDNGreener 作者及贡献者）",
+      "license": "MIT",
+      "source": "https://github.com/adlered/CSDNGreener",
+      "note": "雁浏览器兼容适配版：基于 CSDNGreener 5.0.5（GitHub 4,200+ 星，老牌 CSDN 绿化脚本），将原脚本与内嵌 jQuery Cookie、NProgress、Clipboard.js 打包为单文件内容脚本；内置 GM_* 本地存储与剪贴板兼容层，不依赖后台页和远程资源；右下角新增绿色「绿」悬浮按钮随时打开绿化设置，保留原脚本全部净化、免登录复制、排版与 AI 智能模式功能；保留原始 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "killsticky",
+      "type": "crx",
+      "icon": "unlock",
+      "tone": "unlock",
+      "cat": "tool",
+      "ver": "1.7.0",
+      "perms": [
+        "web"
+      ],
+      "name": {
+        "zh": "Kill Sticky 悬浮克星",
+        "tw": "Kill Sticky 懸浮剋星",
+        "en": "Kill Sticky"
+      },
+      "desc": {
+        "zh": "网页上吸顶导航、悬浮广告、固定工具栏和回顶按钮挡住内容时，点右下角「隐」按钮一键清理所有 fixed/sticky 元素并解除滚动锁定；再点一次即可恢复，适合小屏阅读长文和查资料。",
+        "tw": "網頁上吸頂導覽、懸浮廣告、固定工具列和回頂按鈕擋住內容時，點右下角「隱」按鈕一鍵清理所有 fixed/sticky 元素並解除捲動鎖定；再點一次即可恢復，適合小螢幕閱讀長文和查資料。",
+        "en": "When sticky headers, floating ads, fixed toolbars or back-to-top buttons block the content, tap the floating button to remove every fixed/sticky element and release scroll locks; tap again to restore. Useful for reading long pages on a small screen."
+      },
+      "size": "19 KB",
+      "file": "kill-sticky-1.7.0-yan.zip",
+      "sha256": "7d3747b529b8c052298d83844ec3befda01748471471245060490e86950da323",
+      "author": "Eemeli Aro（eemeli/kill-sticky 作者及贡献者）/ Alisdair McDiarmid（Kill sticky headers bookmarklet 作者）",
+      "license": "MIT",
+      "source": "https://github.com/eemeli/kill-sticky",
+      "note": "雁浏览器兼容适配版：基于 Kill-Sticky-Shortcut 1.7.0（MIT）及 Kill sticky headers 书签脚本思路，把桌面快捷键改成触屏右下角「隐」悬浮按钮：点一下移除页面中 position 为 fixed/sticky 的固定导航、悬浮广告、吸顶栏和回顶按钮，同时解除 html/body 的滚动锁；再次点按（按钮变为「↺」）可恢复被移除的元素与原始样式。支持遍历开放的 Shadow DOM，不依赖后台页与快捷键；保留原始 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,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"
     }
   ]
 }
