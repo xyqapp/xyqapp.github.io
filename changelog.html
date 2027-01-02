@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>雁浏览器更新日志 - 版本历史与每次改动</title>
-<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.262 扩展中心全新改版：支持分类搜索、安装更新与开关管理，扩展代码全部从服务器按需下载并校…，以及更早版本的全部改动。">
+<meta name="description" content="雁浏览器（Yan Browser）全部版本的更新日志：V1.4.1.0.299 启动更快：冷启动改为 Logo 加加载转圈，并在转圈阶段预热主页与高频页面，缩短进入…，以及更早版本的全部改动。">
 <link rel="canonical" href="https://xyqapp.github.io/changelog.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="雁浏览器更新日志 - 版本历史与每次改动">
-<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.262，雁浏览器每个版本改了什么，一页看完。">
+<meta property="og:description" content="从 713KB 的首个公开版本到 V1.4.1.0.299，雁浏览器每个版本改了什么，一页看完。">
 <meta property="og:url" content="https://xyqapp.github.io/changelog.html">
 <meta property="og:image" content="https://xyqapp.github.io/og.png">
 <meta name="theme-color" content="#2563eb">
@@ -83,7 +83,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <p class="lead">每个版本改了什么，按时间倒序排。安装包始终指向最新版，老版本只做记录。</p>
 
   <div class="rel">
-    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.262.apk">下载最新版 1006 KB</a>
+    <a class="pri" href="https://xyqapp.github.io/apk/yan-1.4.1.0.299.apk">下载最新版 1142 KB</a>
     <a href="/">官网首页</a>
     <a href="about.html">开发故事</a>
     <a href="https://github.com/xyqapp/yan-browser/releases">全部发布页</a>
@@ -92,7 +92,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   <ul class="route">
 
     <li>
-      <div class="ver"><b>V1.4.1.0.262</b><span class="tag">最新</span><span class="date">2027-01-01</span></div>
+      <div class="ver"><b>V1.4.1.0.299</b><span class="tag">最新</span><span class="date">2027-01-02</span></div>
+      <p class="note">启动更快：冷启动改为 Logo 加加载转圈，并在转圈阶段预热主页与高频页面，缩短进入浏览器的等待。</p>
+      <ul class="ch">
+        <li>全界面原生重构：更多、标签页、收藏夹、历史、下载、设置、密码与密钥管理、拓展及拓展控制台、扫一扫和壁纸设置全部改为原生界面，补齐统一转场动画。</li>
+        <li>拓展能力增强：完善 tabs、scripting、contextMenus、notifications、alarms 等扩展接口；常用功能新增类 Edge 拼图“拓展”图标，拓展中心更名为“拓展”，修复拓展图标加载与返回按钮样式。</li>
+        <li>密码与安全：新增登录密码自动填充与保存提示；完善用户协议和隐私政策；签名校验失败时禁止进入拓展页、扩展详情与登录页。</li>
+        <li>网页与播放器：常用功能新增广告元素选取器；播放器新增高级功能并调整按键布局、重绘全屏图标；提升下载稳定性并完善更新通知。</li>
+        <li>稳定性与体积：修复 WebView 渲染进程崩溃后的恢复问题，优化本地页面绘制稳定性；清理废弃页面与桥接代码、去除调试信息并优化压缩，安装包缩小约 78KB。</li>
+        <li>安装包 1,169,393 字节（1142 KB），versionCode 441</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="ver"><b>V1.4.1.0.262</b><span class="date">2027-01-01</span></div>
       <p class="note">扩展中心全新改版：支持分类搜索、安装更新与开关管理，扩展代码全部从服务器按需下载并校验 SHA-256，APK 不内置任何扩展。</p>
       <ul class="ch">
         <li>新增轻量 CRX 扩展引擎：支持内容脚本与样式注入、扩展独立弹窗/设置页和页面内兼容层，扩展中心上架官方扩展及 Wide GitHub 宽屏、Bionic Reading 仿生阅读、Dark Reader、盘古之白、视频倍速控制器、智能目录、网页高亮标注等开源扩展，全部标注作者与许可证。</li>
@@ -266,7 +279,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word
   </ul>
 
   <h2>关于版本号</h2>
-  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 404）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
+  <p>版本号写在 <code>versionName</code> 里，形如 <code>1.4.1.0.1</code>（主.次.修订.功能.补丁）；安卓另外用一个整数 <code>versionCode</code>（当前 441）比较新旧，它必须单调递增，否则系统会把新包装成「旧的」，覆盖安装时直接拒绝。</p>
   <p>早期发布页的标签曾写作 <code>v1.4.00.0</code>，为了让 <code>v1.4.0.0.111</code> 排序正确，已统一改回 <code>v1.4.0.0</code>，安装包内容没有变化。</p>
 
   <h2>更新是怎么下发的</h2>
