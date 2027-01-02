@@ -461,6 +461,156 @@
       "source": "https://github.com/eemeli/kill-sticky",
       "note": "雁浏览器兼容适配版：基于 Kill-Sticky-Shortcut 1.7.0（MIT）及 Kill sticky headers 书签脚本思路，把桌面快捷键改成触屏右下角「隐」悬浮按钮：点一下移除页面中 position 为 fixed/sticky 的固定导航、悬浮广告、吸顶栏和回顶按钮，同时解除 html/body 的滚动锁；再次点按（按钮变为「↺」）可恢复被移除的元素与原始样式。支持遍历开放的 Shadow DOM，不依赖后台页与快捷键；保留原始 MIT LICENSE 与作者信息。",
       "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "searchclean",
+      "type": "crx",
+      "icon": "clean",
+      "tone": "clean",
+      "cat": "tool",
+      "ver": "72.0.0",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "搜索引擎去广告",
+        "tw": "搜尋引擎去廣告",
+        "en": "Search Ads Cleaner"
+      },
+      "desc": {
+        "zh": "屏蔽百度（含手机百度）、搜狗、神马、360、必应、头条、抖音搜索以及 Google 搜索中的广告和推广结果，支持电脑与手机版搜索页面，让搜索结果更干净。",
+        "tw": "遮蔽百度（含手機百度）、搜狗、神馬、360、必應、頭條、抖音搜尋以及 Google 搜尋中的廣告和推廣結果，支援電腦與手機版搜尋頁面，讓搜尋結果更乾淨。",
+        "en": "Hide ads and promoted results in Baidu (desktop and mobile), Sogou, Shenma, 360, Bing, Toutiao, Douyin and Google search, with rules for both desktop and mobile search pages."
+      },
+      "size": "44 KB",
+      "file": "searchclean-72.0.0-yan.zip",
+      "sha256": "a6b688370921ad275e830f3c4feea80b208559a84eaffe49d379a9bb7a9132ee",
+      "author": "Lemon399",
+      "license": "GPL-3.0",
+      "source": "https://greasyfork.org/zh-CN/scripts/437351",
+      "note": "雁浏览器兼容适配版：基于 Lemon399 的「搜索引擎去广告」r72（GPL-3.0，GreasyFork 437351），使用其 AdGuard 风格规则引擎与内置规则库，覆盖百度（含 m.baidu.com）、搜狗、神马、360、必应、头条、抖音及 Google 搜索；为轻量扩展引擎内置 GM_addStyle 兼容层，并用 esbuild 降级至 Chrome 69 可执行语法，额外补齐 String.replaceAll 兼容；不依赖后台页、远程脚本与远程规则；保留 GPL-3.0 许可证与作者信息。",
+      "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "autounfold",
+      "type": "crx",
+      "icon": "read",
+      "tone": "read",
+      "cat": "tool",
+      "ver": "1.3.87",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "自动展开",
+        "tw": "自動展開",
+        "en": "Auto Unfold"
+      },
+      "desc": {
+        "zh": "自动点开知乎、简书、百家号、百度知道、百度百科、百度贴吧、CSDN、微博文章、豆瓣、今日头条等 60 多个网站的「展开阅读全文／展开剩余内容」按钮，隐藏折叠遮罩，支持手机和电脑页面。",
+        "tw": "自動點開知乎、簡書、百家號、百度知道、百度百科、百度貼吧、CSDN、微博文章、豆瓣、今日頭條等 60 多個網站的「展開閱讀全文／展開剩餘內容」按鈕，隱藏折疊遮罩，支援手機和電腦頁面。",
+        "en": "Automatically click expand / read-more buttons and remove fold masks on 60+ sites such as Zhihu, Jianshu, Baijiahao, Baidu Zhidao/Baike/Tieba, CSDN, Weibo articles, Douban and Toutiao."
+      },
+      "size": "29 KB",
+      "file": "autounfold-1.3.87-yan.zip",
+      "sha256": "2a9e422b082d390d50ea02f29f7064ea8db6a00403da0038efabfb8c846812f9",
+      "author": "airbash",
+      "license": "GPL-3.0",
+      "source": "https://github.com/AirBashX/UserScript",
+      "note": "雁浏览器兼容适配版：基于 airbash（AirBashX/UserScript）的「自动展开」1.3.87（GPL-3.0），沿用其 60+ 站点自动展开规则（手机版与电脑版），通过 CSS 隐藏折叠提示并点击展开按钮；为轻量扩展引擎加入 GM_addStyle 兼容层，并降级到 Chrome 69 可执行语法；不依赖后台页与远程资源；保留 GPL-3.0 许可证与作者信息。",
+      "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "annoyance",
+      "type": "crx",
+      "icon": "unlock",
+      "tone": "unlock",
+      "cat": "tool",
+      "ver": "1.5.9",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "骚扰拦截",
+        "tw": "騷擾攔截",
+        "en": "Annoyances Interception"
+      },
+      "desc": {
+        "zh": "自动拦截或删除手机/电脑网站上的下载弹窗、引导打开 App 浮层、悬浮按钮、登录弹窗和禁止滚动的遮罩；长期适配 CSDN、简书、知乎、百度、微博、小红书、豆瓣、B 站、腾讯视频、淘宝系等 60 多个站点。",
+        "tw": "自動攔截或刪除手機/電腦網站上的下載彈窗、引導開啟 App 浮層、懸浮按鈕、登入彈窗和禁止捲動的遮罩；長期適配 CSDN、簡書、知乎、百度、微博、小紅書、豆瓣、B 站、騰訊視頻等 60 多個站點。",
+        "en": "Automatically block or remove download popups, app-opening overlays, floating buttons, login walls and scroll-locking masks on 60+ mobile and desktop sites."
+      },
+      "size": "27 KB",
+      "file": "annoyance-1.5.9-yan.zip",
+      "sha256": "c93d2a63b3dbc26d262ca69e152f54e1ac78b137a889f502e67e372da07b4ee8",
+      "author": "airbash",
+      "license": "GPL-3.0",
+      "source": "https://github.com/AirBashX/UserScript",
+      "note": "雁浏览器兼容适配版：基于 airbash（AirBashX/UserScript）的「骚扰拦截」1.5.9（GPL-3.0），沿用其 60+ 站点规则与登录弹窗观察器，自动隐藏/关闭下载弹窗、悬浮按钮、打开 App 蒙层并解除页面滚动锁定；纯 DOM 处理，无需后台页与远程资源；降级到 Chrome 69 可执行语法；保留 GPL-3.0 许可证与作者信息。",
+      "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "zhihuplus",
+      "type": "crx",
+      "icon": "read",
+      "tone": "code",
+      "cat": "tool",
+      "ver": "2.3.32",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "知乎增强",
+        "tw": "知乎增強",
+        "en": "Zhihu Enhancement"
+      },
+      "desc": {
+        "zh": "移除知乎登录弹窗，屏蔽指定类别（视频/盐选/文章/想法等）、低赞低评、指定用户和关键词，默认收起回答，展开问题描述，显示问题作者，默认高清原图，站外直链直达，支持一键回到顶部与多项个性化设置。",
+        "tw": "移除知乎登入彈窗，遮蔽指定類別（影片/鹽選/文章/想法等）、低讚低評、指定用戶和關鍵詞，預設收起回答，展開問題描述，顯示問題作者，預設高清原圖，站外直連，支援一鍵回到頂部與多項個人化設定。",
+        "en": "Removes Zhihu login popups, blocks unwanted content types, low-vote answers, users and keywords, collapses or expands answers in bulk, loads HD images, bypasses outbound redirects and offers many personalization toggles."
+      },
+      "size": "39 KB",
+      "file": "zhihuplus-2.3.32-yan.zip",
+      "sha256": "fdd592b3046dc62a5261c35b2161418a582164522c7d06a414a687685165b7b2",
+      "author": "X.I.U（XIU2/UserScript）",
+      "license": "GPL-3.0",
+      "source": "https://github.com/XIU2/UserScript",
+      "note": "雁浏览器兼容适配版：基于 X.I.U（XIU2/UserScript）的「知乎增强」2.3.32（GPL-3.0），保留其全部功能开关与自动生效的登录弹窗移除、类别/用户/关键词屏蔽、原图查看、站外直链等；为轻量扩展引擎内置 GM_getValue/GM_setValue/GM_addStyle/GM_openInTab/GM_notification/GM_unregisterMenuCommand 兼容层，点右下角「设」按钮打开开关面板（含滚动列表），并降级到 Chrome 69 可执行语法；不依赖后台页与远程资源；保留 GPL-3.0 许可证与作者信息。",
+      "iconData": "data:image/png;base64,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"
+    },
+    {
+      "id": "pynseq",
+      "type": "crx",
+      "icon": "toc",
+      "tone": "code",
+      "cat": "tool",
+      "ver": "3.0.0",
+      "perms": [
+        "web",
+        "style"
+      ],
+      "name": {
+        "zh": "Pynseq 屏序·微博",
+        "tw": "Pynseq 屏序·微博",
+        "en": "Pynseq for Weibo"
+      },
+      "desc": {
+        "zh": "让微博网页版回到按时间排序的时间线：支持默认进入最新微博、屏蔽热搜/推荐关注/推荐卡片、按本地名单屏蔽用户与关键词、过滤广告、精简导航与侧栏，并提供本地屏蔽列表管理面板。",
+        "tw": "讓微博網頁版回到按時間排序的時間線：支援預設進入最新微博、遮蔽熱搜/推薦關注/推薦卡片、按本地名單遮蔽用戶與關鍵詞、過濾廣告、精簡導覽與側欄，並提供本地遮蔽清單管理面板。",
+        "en": "Restores a chronological Weibo web timeline: default to latest posts, hide hot searches and recommendations, filter ads, locally block users and keywords, simplify navigation, and manage the blocklist in a settings panel."
+      },
+      "size": "64 KB",
+      "file": "pynseq-3.0.0-yan.zip",
+      "sha256": "dc1d845521575ecebbca4b008225a6eb86d9a7dd4fadfd79980848a78f8b04b7",
+      "author": "DanielZenFlow",
+      "license": "MIT",
+      "source": "https://github.com/DanielZenFlow/Pynseq-Weibo",
+      "note": "雁浏览器兼容适配版：基于 DanielZenFlow 的 Pynseq for Weibo 3.0.0（MIT），面向微博桌面版网页（weibo.com / s.weibo.com），提供按时间排序、屏蔽热搜与推荐、本地用户/关键词屏蔽、广告过滤与精简导航等功能；为轻量扩展引擎内置 GM_* 存储、GM_addStyle、GM_notification 等兼容层并改为右下角「设」按钮打开设置面板，降级到 Chrome 69 可执行语法；保留 MIT LICENSE 与作者信息。",
+      "iconData": "data:image/png;base64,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"
     }
   ]
 }
